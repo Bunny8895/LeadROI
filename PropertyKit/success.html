@@ -159,7 +159,7 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
 
 /* Meta Pixel: Purchase (the only event on this page; fires once per payment) */
 (function () {
-  var PRICES = [149, 287, 487];      /* price comes only from ?p= set in each Razorpay button's redirect URL */
+  var PRICES = [149, 287, 487, 987];      /* price comes only from ?p= set in each Razorpay button's redirect URL */
   var CURRENCY = 'INR';
   try {
     var q = new URLSearchParams(location.search);

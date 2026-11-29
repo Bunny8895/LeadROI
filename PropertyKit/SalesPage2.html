@@ -814,7 +814,7 @@ var CONFIG={
 };
 /* ===== PRICE TEST: paste the two new Razorpay button IDs below ===== */
 (function(){
-  var V={"149":{price:149,id:"pl_TwWoIlPXuFT4cm"},"287":{price:287,id:"pl_U5CgEcXPXHKUv1"},"487":{price:487,id:"pl_U5CjxnSUy25QwU"}};
+  var V={"149":{price:149,id:"pl_TwWoIlPXuFT4cm"},"287":{price:287,id:"pl_U5CgEcXPXHKUv1"},"487":{price:487,id:"pl_U5CjxnSUy25QwU"},"987":{price:987,id:"pl_U5CzCZY08bJI6Z"}};
   var v=V[new URLSearchParams(location.search).get("p")];
   if(!v||v.id.indexOf("pl_")!==0)return; /* no valid ID yet: stay at default */
   CONFIG.price=v.price;CONFIG.razorpayButtonId=v.id;
