@@ -157,32 +157,29 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
 
 <script>
 
-/* Meta Pixel: Purchase (the only event on this page; fires once per payment) */
+/* Meta Pixel: Purchase. Fires ONLY after a real Razorpay payment (razorpay_payment_id in the URL),
+   once per payment id. The payment id is the eventID, so it de-duplicates with the server-side
+   Purchase that the Razorpay webhook sends to the Conversions API. Opening /success without a
+   payment id fires nothing. */
 (function () {
-  var PURCHASE_VALUE = 149;          /* plain /success = the live 149 button */
   var PRICES = [149, 287, 487, 987];
   var CURRENCY = 'INR';
   try {
     var q = new URLSearchParams(location.search);
-    var payId = q.get('razorpay_payment_id') || q.get('payment_id') || '';
+    var payId = (q.get('razorpay_payment_id') || '').trim();
+    if (!/^pay_[A-Za-z0-9]+$/.test(payId)) return;            /* no real payment, no Purchase */
+    var status = q.get('razorpay_payment_link_status');
+    if (status && status !== 'paid') return;                   /* payment link came back unpaid */
     var value = Number(q.get('p') || q.get('value') || q.get('amount'));
-    if (PRICES.indexOf(value) < 0) value = PURCHASE_VALUE;
-    /* with a payment id: once ever; without one: once per price per browser in 24 hours (covers refresh and new tabs) */
-    var store, key = 'pk_purchase_' + (payId || value);
+    if (PRICES.indexOf(value) < 0) return;                     /* unknown price: leave it to the webhook */
+    var store = null, key = 'pk_purchase_' + payId;
     try {
       store = window.localStorage;
-      var last = Number(store.getItem(key));
-      if (last && (payId || Date.now() - last < 864e5)) return;
+      if (store.getItem(key)) return;                          /* already sent for this payment (reload/back) */
     } catch (e) {}
-    var opts = { eventID: payId || ('purchase_' + Date.now().toString(36)) };
-    var sent = false;
-    function send() {
-      if (sent || typeof window.fbq !== 'function') return;
-      sent = true;
-      fbq('track', 'Purchase', { value: value, currency: CURRENCY, content_name: 'PropertyKit Lifetime Access', content_type: 'product' }, opts);
-      try { store.setItem(key, String(Date.now())); } catch (e) {}
-    }
-    send();
+    if (typeof window.fbq !== 'function') return;
+    fbq('track', 'Purchase', { value: value, currency: CURRENCY, content_name: 'PropertyKit Lifetime Access', content_type: 'product' }, { eventID: payId });
+    try { store && store.setItem(key, String(Date.now())); } catch (e) {}
   } catch (e) {}
 })();
 
