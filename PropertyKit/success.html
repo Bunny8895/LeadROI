@@ -159,27 +159,28 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
 
 /* Meta Pixel: Purchase (the only event on this page; fires once per payment) */
 (function () {
-  var PURCHASE_VALUE = 149;          /* plain /success = the live 149 button */
-  var PRICES = [149, 287, 487, 987];
+  var PRICES = [149, 287, 487];      /* price comes only from ?p= set in each Razorpay button's redirect URL */
   var CURRENCY = 'INR';
   try {
     var q = new URLSearchParams(location.search);
-    var payId = q.get('razorpay_payment_id') || q.get('payment_id') || '';
-    var value = Number(q.get('p') || q.get('value') || q.get('amount'));
-    if (PRICES.indexOf(value) < 0) value = PURCHASE_VALUE;
-    /* with a payment id: once ever; without one: once per price per browser in 24 hours (covers refresh and new tabs) */
-    var store, key = 'pk_purchase_' + (payId || value);
+    var payId = q.get('razorpay_payment_id') || '';
+    /* no Razorpay payment id = not a real payment (test visit, refresh of a bare link): send nothing */
+    if (!payId) return;
+    var value = Number(q.get('p'));
+    var data = { currency: CURRENCY, content_name: 'PropertyKit Lifetime Access', content_type: 'product' };
+    if (PRICES.indexOf(value) >= 0) data.value = value;   /* unknown price: no guessed value */
+    /* once per payment id per browser (covers refresh and new tabs) */
+    var store, key = 'pk_purchase_' + payId;
     try {
       store = window.localStorage;
-      var last = Number(store.getItem(key));
-      if (last && (payId || Date.now() - last < 864e5)) return;
+      if (store.getItem(key)) return;
     } catch (e) {}
-    var opts = { eventID: payId || ('purchase_' + Date.now().toString(36)) };
+    var opts = { eventID: payId };   /* same id on every device lets Meta drop duplicates */
     var sent = false;
     function send() {
       if (sent || typeof window.fbq !== 'function') return;
       sent = true;
-      fbq('track', 'Purchase', { value: value, currency: CURRENCY, content_name: 'PropertyKit Lifetime Access', content_type: 'product' }, opts);
+      fbq('track', 'Purchase', data, opts);
       try { store.setItem(key, String(Date.now())); } catch (e) {}
     }
     send();
