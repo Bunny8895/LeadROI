@@ -886,12 +886,12 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
   },true)});
   window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&a.closest&&a.closest("#rzpSlot, #rzpForm"))track("InitiateCheckout",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,source:"razorpay_iframe"},"checkout",30000)},0)});
 
-  /* ---------- Purchase tracking on return from Razorpay ----------
+  /* ---------- Thank-you popup on return from Razorpay ----------
      In Razorpay, set the button/page "redirect URL" to this page with ?paid=1  (Razorpay also appends razorpay_payment_id). */
   (function(){
     var q=new URLSearchParams(location.search),pid=q.get("razorpay_payment_id"),paid=q.get("paid")==="1"||q.get("razorpay_payment_link_status")==="paid";
     if(!(pid||paid))return;
-    track("Purchase",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,content_type:"product"},"purchase_"+(pid||"x"),0,pid||undefined);
+    /* Purchase is sent only by success.html (real price + payment id), never here. */
     var t=$("#thanks");if(t){t.hidden=false;$("#thanksX").onclick=function(){t.hidden=true}}
   })();
 
