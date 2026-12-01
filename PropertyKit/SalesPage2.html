@@ -301,6 +301,61 @@ footer .brand{justify-content:center;margin-bottom:8px}
 .rzp-fb a{font-weight:800;color:var(--blue)}
 .sheet .secure{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
 .sheet .secure .i{color:var(--green)}
+.sheet .sh-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:0 46px 14px 0;padding:9px 10px 9px 12px;background:linear-gradient(90deg,#FFF1E6,#FFE3CC);border:1px solid #FFC9A3;border-radius:14px;color:#C2410C;font-weight:800;font-size:13px}
+.sheet .sh-offer[hidden]{display:none}
+.sheet .sh-offer .cd-b{display:flex;gap:5px}
+.sheet .sh-offer .cd-b div{min-width:38px;background:#C2410C;color:#fff;border-radius:8px;padding:4px 3px 3px;text-align:center;line-height:1}
+.sheet .sh-offer .cd-b b{font-size:16px;letter-spacing:0}
+.sheet .sh-offer .cd-b small{font-size:8.5px;color:#FFE3CC;letter-spacing:.04em}
+.sheet .sh-price{margin:12px 0 2px;border:2px solid var(--blue-100);border-radius:16px;overflow:hidden}
+.sheet .sh-price .reg{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;background:#F6F7FB;font-size:14px;font-weight:700;color:var(--muted)}
+.sheet .sh-price .reg s{font-size:18px;font-weight:800;color:var(--red);text-decoration-thickness:2px}
+.sheet .sh-price .now{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 12px;background:var(--blue-50)}
+.sheet .sh-price .lbl{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.sheet .sh-price .one{display:block;font-weight:800;color:var(--ink);font-size:14px;margin-top:2px}
+.sheet .sh-price .pr{text-align:right;line-height:1}
+.sheet .sh-price b{font-size:38px;font-weight:900;letter-spacing:-.04em;color:var(--blue)}
+.sheet .sh-price .off{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:var(--green);padding:4px 9px;border-radius:999px}
+.sheet .sh-price .off[hidden]{display:none}
+.sheet .mini{margin:12px 0}
+.sheet .ups-h{margin:4px 2px 8px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sheet .ups{position:relative;display:flex;align-items:center;gap:12px;padding:11px 12px;border:2px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.sheet .ups input{position:absolute;opacity:0;pointer-events:none}
+.sheet .ups .ck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #B8C1D6;display:grid;place-items:center;background:#fff}
+.sheet .ups input:checked+.ck{background:var(--green);border-color:var(--green)}
+.sheet .ups input:checked+.ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.sheet .ups input:focus-visible+.ck{outline:3px solid var(--blue-100)}
+.sheet .ups:has(input:checked){border-color:var(--green);background:var(--green-50)}
+.sheet .ups div{flex:1;min-width:0;line-height:1.3}
+.sheet .ups b{display:block;font-size:14px;color:var(--ink)}
+.sheet .ups small{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.35}
+.sheet .ups-h span{text-transform:none;letter-spacing:0;font-weight:700}
+.sheet .ups .tag{flex:none;font-style:normal;font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px;background:var(--blue-50);color:var(--blue)}
+.sheet .ups.free .tag{background:var(--green);color:#fff;text-align:center;line-height:1.1}
+.sheet .ups.free .tag s{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+.sheet .sh-total{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 10px;font-weight:800;color:var(--ink-2)}
+.sheet .sh-total b{font-size:24px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.sheet .sheet-help{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+.sheet .sheet-help a{font-weight:800;color:var(--blue)}
+.sheet .ups[hidden],.sheet .ups-h[hidden]{display:none}
+.gift{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:16px}
+.gift[hidden]{display:none}
+.gift .bd{position:absolute;inset:0;background:rgba(6,10,28,.72);animation:fade .2s both}
+.gift .box{position:relative;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:22px 20px 18px;text-align:center;animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+.gift .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:#F1F3F8;display:grid;place-items:center}
+.gift .g-badge{display:inline-block;background:var(--green-50);color:var(--green);font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
+.gift h3{margin:12px 6px 6px;font-size:22px;line-height:1.2}
+.gift h3 em{font-style:normal;color:var(--blue)}
+.gift .g-worth{display:inline-block;margin:2px 0 8px;padding:5px 12px;border-radius:999px;background:#FDECEB;font-size:14px;font-weight:800;color:var(--ink)}
+.gift .g-worth s{color:var(--red);text-decoration-thickness:2px}
+.gift .g-worth b{color:var(--green)}
+.gift .g-sub{font-size:14px;color:var(--ink-2);line-height:1.45}
+.gift .g-timer{margin:14px auto 12px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:16px;background:linear-gradient(90deg,#FFF1E6,#FFE3CC);border:1px solid #FFC9A3;color:#C2410C;font-weight:800;font-size:13px}
+.gift .g-timer b{font-size:34px;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.gift .g-sum{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:14px;background:var(--blue-50);font-weight:800;font-size:14px;text-align:left;margin-bottom:10px}
+.gift .g-sum b{font-size:26px;color:var(--blue)}
+.gift .secure{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.gift .secure .i{color:var(--green)}
 
 /* thanks banner */
 .thanks{position:fixed;left:12px;right:12px;top:12px;z-index:120;background:#0B7A55;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:flex-start;max-width:560px;margin:0 auto}
@@ -412,6 +467,8 @@ footer .brand{justify-content:center;margin-bottom:8px}
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
 </svg>
 
+
+<div class="ann">🔥 <b><span data-price>₹149</span> lifetime offer</b> <span class="ann-t" data-cd-text hidden>· ends in <b data-cd-short></b></span></div>
 
 <header class="hdr">
   <div class="wrap">
@@ -770,17 +827,39 @@ footer .brand{justify-content:center;margin-bottom:8px}
   <div class="bd" data-close></div>
   <div class="box">
     <button type="button" class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="sh-offer" data-cd-wrap hidden><span>🔥 Launch offer ends in</span><div class="cd-b" data-cd-boxes></div></div>
     <h3 id="shTitle">PropertyKit – Lifetime Access</h3>
-    <div class="sum"><span>One-time payment</span><b id="shPrice"><span data-price>₹149</span></b></div>
-    <div class="sheet-t" data-cd-wrap hidden>Offer ends in <b data-cd-short></b></div>
+    <div class="sh-price">
+      <div class="reg"><span>Regular price</span><s>₹1,000/month</s></div>
+      <div class="now"><div><span class="lbl">Offer price</span><span class="one">One-time · Lifetime access</span></div><div class="pr"><b><span data-price>₹149</span></b><em class="off" data-off>85% OFF</em></div></div>
+    </div>
     <ul class="mini">
       <li><svg class="i"><use href="#i-check"/></svg>25-file marketing kit for every property</li>
       <li><svg class="i"><use href="#i-check"/></svg>Posters, stories, brochure, catalogue &amp; captions</li>
-      <li><svg class="i"><use href="#i-check"/></svg>Lifetime access. No subscription.</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Instant access right after payment</li>
     </ul>
+    <div class="ups-h">Free bonus with your order <span>· instant PDF download</span></div>
+    <label class="ups free" id="giftRow"><input type="checkbox" data-ups="money" checked><span class="ck"></span><div><b>2nd Source of Income Guide</b><small>📘 PDF eBook · How agents turn PropertyKit into more deals &amp; extra income</small></div><em class="tag"><s>₹2,999</s>FREE</em></label>
+    <div class="sh-total"><span>Total today</span><b id="shTotal">₹149</b></div>
     <div class="rzp-slot" id="rzpSlot"><span class="rzp-load">Loading secure payment…</span></div>
     <p class="rzp-fb" id="rzpFb" hidden>The payment button did not load. Tap <a href="https://ig.me/m/leadroi.in" target="_blank" rel="noopener" data-ig>Chat with Admin on Instagram</a> and we will send you a payment link.</p>
-    <div class="secure"><svg class="i"><use href="#i-lock"/></svg>Payments processed securely by Razorpay</div>
+    <div class="secure"><svg class="i"><use href="#i-lock"/></svg>Secure payment by Razorpay · UPI · GPay · PhonePe · Cards</div>
+    <p class="sheet-help">Payment page shows <b>biourl.me</b> (our payment account) · <a href="https://ig.me/m/leadroi.in" target="_blank" rel="noopener" data-ig>Questions? Chat on Instagram</a></p>
+  </div>
+</div>
+<!-- exit gift popup: shown once, 1s after the checkout sheet is closed -->
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="giftT" hidden>
+  <div class="bd" data-gclose></div>
+  <div class="box">
+    <button type="button" class="x" data-gclose aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="g-badge">🎁 Wait! A gift for you</div>
+    <h3 id="giftT">Get the <em>2nd Source of Income Guide</em> FREE</h3>
+    <div class="g-worth">Worth <s>₹2,999</s> · <b>Yours FREE</b></div>
+    <p class="g-sub">📘 PDF eBook · How agents turn PropertyKit into more deals &amp; extra income. Free with your order if you buy in the next 5 minutes.</p>
+    <div class="g-timer"><span>Free gift expires in</span><b id="giftClock">05:00</b></div>
+    <div class="g-sum"><span>PropertyKit Lifetime + FREE eBook</span><b><span data-price>₹149</span></b></div>
+    <div class="rzp-slot" id="giftSlot"></div>
+    <div class="secure"><svg class="i"><use href="#i-lock"/></svg>Secure payment by Razorpay · UPI · GPay · PhonePe · Cards</div>
   </div>
 </div>
 <!-- Razorpay payment button script is added on demand (see loadRzp) so it is not a third-party request during page load -->
@@ -808,7 +887,7 @@ var CONFIG={
   instagram:"https://ig.me/m/leadroi.in",
   /* OFFER TIMER: real deadline (IST). When it passes the timer disappears and, if "after" is set, the page switches to
      the new price + Razorpay button. Set "after" to your real post-offer price, otherwise the page keeps ₹149. */
-  offerEnds:"2026-11-26T23:59:59+05:30",
+  offerEnds:"2026-12-02T23:59:59+05:30",
   after:null,   /* e.g. {price:249,razorpayButtonId:"pl_XXXXXXXX"} */
   /* REVIEWS: paste REAL reviews only. {text:"...",name:"Name",role:"City / role",img:"optional screenshot URL or data URI"}
      While empty, the section is hidden. Open the page with ?preview=1 to see placeholder cards. */
@@ -857,7 +936,7 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
   var sheet=$("#sheet"),lastFocus=null,fbTimer=null;
   function hasBtn(){return !!slot.querySelector(".razorpay-payment-button, button, input[type=submit]")}
   function openCheckout(src){
-    track("InitiateCheckout",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,source:src||""},"checkout",30000);
+    track("ViewCheckout",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,source:src||""},"viewcheckout",30000);  /* sheet opened; InitiateCheckout = Razorpay button tapped (below) */
     lastFocus=document.activeElement;
     sheet.hidden=false;document.body.classList.add("lock");
     fb.hidden=true;
@@ -873,6 +952,7 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
     setTimeout(function(){var c=$(".x",sheet);c&&c.focus()},30);
   }
   function closeCheckout(){
+    if(!sheet.hidden&&window.pkGift)setTimeout(window.pkGift,1000);
     sheet.hidden=true;document.body.classList.remove("lock");clearTimeout(fbTimer);
     if(rzpForm.parentNode===slot){rzpForm.hidden=true;document.body.appendChild(rzpForm)}
     slot.innerHTML='<span class="rzp-load">Loading secure payment…</span>';
@@ -886,7 +966,7 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden)closeCheckout()});
 
   /* Razorpay button click / iframe focus => InitiateCheckout (same detector as the demo build) */
-  var rzpSel=".razorpay-payment-button, #rzpForm, #rzpSlot form, #rzpSlot button, #rzpSlot input, #rzpSlot a, #rzpSlot iframe";
+  var rzpSel=".razorpay-payment-button, #rzpForm, #rzpSlot form, #rzpSlot button, #rzpSlot input, #rzpSlot a, #rzpSlot iframe, #giftSlot a";
   function inPath(ev,sel){try{return(ev.composedPath?ev.composedPath():[ev.target]).some(function(n){return n&&n.matches&&n.matches(sel)})}catch(x){return false}}
   ["pointerdown","click"].forEach(function(n){document.addEventListener(n,function(ev){
     if(inPath(ev,rzpSel))track("InitiateCheckout",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,source:"razorpay_button"},"checkout",30000);
@@ -903,6 +983,49 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
     var t=$("#thanks");if(t){t.hidden=false;$("#thanksX").onclick=function(){t.hidden=true}}
   })();
 
+
+  /* ---------- exit gift: once per visitor, 5 minutes, then the free eBook is gone for this visitor ---------- */
+  (function(){
+    var G=$("#gift"),slot=$("#giftSlot"),clock=$("#giftClock"),row=$("#giftRow"),KEY="pk_gift_until",iv;
+    if(/[?&]giftreset=1/.test(location.search))try{localStorage.removeItem(KEY)}catch(e){}   /* testing: show the popup again */
+    function until(){try{return +localStorage.getItem(KEY)||0}catch(e){return 0}}
+    function expired(){var u=until();return u&&Date.now()>u}
+    function hideGift(){if(row){row.hidden=true;var c=row.querySelector("input");if(c)c.checked=false}var h=$(".ups-h");if(h)h.hidden=true}
+    if(expired())hideGift();
+    function tick(){
+      var ms=until()-Date.now();
+      if(ms<=0){clearInterval(iv);hideGift();closeGift();return}
+      var s=Math.ceil(ms/1000);clock.textContent=(s<600?"0":"")+Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
+    }
+    function closeGift(){
+      if(!G||G.hidden)return;G.hidden=true;document.body.classList.remove("lock");
+      if(rzpForm.parentNode===slot){rzpForm.hidden=true;document.body.appendChild(rzpForm)}
+    }
+    window.pkGift=function(){
+      if(!G||until())return;                         /* shown only once per visitor */
+      try{localStorage.setItem(KEY,String(Date.now()+5*60*1000))}catch(e){return}
+      var c=row&&row.querySelector("input");if(c){c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}))}
+      G.hidden=false;document.body.classList.add("lock");
+      slot.innerHTML="";slot.appendChild(rzpForm);rzpForm.hidden=false;loadRzp();
+      track("ExitGiftShown",{value:CONFIG.price,currency:CONFIG.currency},"exitgift",0);
+      tick();iv=setInterval(tick,1000);
+    };
+    document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-gclose]"))closeGift()});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeGift()});
+  })();
+
+  /* ---------- order add-ons: total ---------- */
+  (function(){
+    var tot=$("#shTotal"),leads=$('[data-ups="leads"]');if(!tot)return;
+    var off=$("[data-off]");
+    function upd(){
+      tot.textContent="₹"+(CONFIG.price+(leads&&leads.checked?487:0)).toLocaleString("en-IN");
+      if(off){var pc=Math.floor((1-CONFIG.price/1000)*100);off.textContent=pc+"% OFF";off.hidden=pc<20}
+    }
+    document.addEventListener("change",function(e){if(e.target.matches&&e.target.matches("[data-ups]")){upd();if(e.target.checked)track("AddOnSelected",{content_name:e.target.getAttribute("data-ups")},"ups_"+e.target.getAttribute("data-ups"),0)}});
+    document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-buy]"))setTimeout(upd,0)});
+    upd();
+  })();
 
   /* ---------- offer timer + price switch ---------- */
   (function(){
