@@ -20,7 +20,7 @@ localStorage.setItem("pk_attr",JSON.stringify(a))}catch(e){}})();</script>
 <!-- Meta Pixel (same Pixel ID and safe tracker as the demo build) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1544394453870934');
+fbq('set','autoConfig',false,'1544394453870934');fbq('init','1544394453870934');
 fbq('track','PageView');
 /* Safe tracker: never throws, de-duplicates. key+gap=0 -> once per session; key+gap>0 -> at most once per gap (ms).
    Meta standard events use fbq('track'); anything else must use fbq('trackCustom'). */
@@ -921,7 +921,7 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
   (function(){
     var q=new URLSearchParams(location.search),pid=q.get("razorpay_payment_id"),paid=q.get("paid")==="1"||q.get("razorpay_payment_link_status")==="paid";
     if(!(pid||paid))return;
-    track("Purchase",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,content_type:"product"},"purchase_"+(pid||"x"),0);
+    track("Purchase",{value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName,content_type:"product"},pid||("purchase_x"),0);
     var t=$("#thanks");if(t){t.hidden=false;$("#thanksX").onclick=function(){t.hidden=true}}
   })();
 
