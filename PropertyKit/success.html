@@ -192,6 +192,18 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
   } catch (e) {}
 })();
 
+/* ad attribution: link this payment to the Meta ad the buyer came from (stored on the payment server) */
+(function () {
+  try {
+    var im = (location.search || '').match(/(?:razorpay_payment_id|payment_id)=(pay_[A-Za-z0-9]+)/);
+    var raw = localStorage.getItem('pk_attr');
+    if (!im || !raw || localStorage.getItem('pk_attr_sent_' + im[1])) return;
+    var body = JSON.stringify({ payment_id: im[1], attr: JSON.parse(raw), fbp: (document.cookie.match(/_fbp=([^;]+)/) || [])[1] || '', fbc: (document.cookie.match(/_fbc=([^;]+)/) || [])[1] || '' });
+    fetch('https://propertykit-pay.balasaiande.workers.dev/attr', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true })
+      .then(function () { localStorage.setItem('pk_attr_sent_' + im[1], '1'); }).catch(function () {});
+  } catch (e) {}
+})();
+
 (function () {
   var URL_GO = 'https://leadroi.in/PropertyKit/Full-Version';
   var TOTAL = 10, left = TOTAL;
