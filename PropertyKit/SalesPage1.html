@@ -861,12 +861,37 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
     slot.innerHTML='<span class="rzp-load">Loading secure payment…</span>';
     if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
   }
+  /* Facebook / Instagram in-app browsers often can't hand UPI over to GPay/PhonePe, so the payment
+     times out. Visitors inside those apps get one quick choice before paying: open in their real browser
+     (pay=now opens the payment straight away there) or continue here. Everyone else: no change. */
+  var UA=navigator.userAgent||"",inApp=/FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(UA),isAndroid=/Android/i.test(UA),inAppOk=false;
+  function payHereUrl(){var u=new URL(location.href);u.searchParams.set("pay","now");return u.toString()}
+  function showInApp(src){
+    var d=document.getElementById("iab");
+    if(!d){d=document.createElement("div");d.id="iab";
+      d.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center" data-iabx>'
+       +'<div style="background:#fff;color:#1d1d1f;width:100%;max-width:440px;border-radius:18px 18px 0 0;padding:22px 20px 26px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 -6px 30px rgba(0,0,0,.25)">'
+       +'<div style="font-size:18px;font-weight:700;margin-bottom:6px">Pay smoothly with UPI ⚡</div>'
+       +'<p style="margin:0 0 16px;color:#555">You\'re inside the '+(/Instagram/i.test(UA)?"Instagram":"Facebook")+' app, where GPay / PhonePe often don\'t open. For a 1-tap payment, open this page in your browser.</p>'
+       +(isAndroid?'<a id="iabGo" href="intent://'+payHereUrl().replace(/^https?:\/\//,"")+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(payHereUrl())+';end" style="display:block;text-align:center;background:#FFB800;color:#1B1300;font-weight:700;text-decoration:none;padding:14px;border-radius:12px;font-size:16px">Open in Chrome &amp; pay →</a>'
+         :'<div style="background:#FFF4D6;border-radius:12px;padding:12px 14px;font-size:14px">Tap <b>•••</b> at the top right → <b>Open in external browser</b>, then tap <b>Get PropertyKit</b>.</div>')
+       +'<button type="button" id="iabHere" style="display:block;width:100%;margin-top:10px;background:#f1f0ec;border:0;border-radius:12px;padding:13px;font:600 15px system-ui,sans-serif;color:#1d1d1f;cursor:pointer">Continue here (card, netbanking or UPI ID)</button>'
+       +'</div></div>';
+      document.body.appendChild(d);
+      d.addEventListener("click",function(e){if(e.target.hasAttribute("data-iabx"))d.hidden=true});
+      d.querySelector("#iabHere").onclick=function(){d.hidden=true;inAppOk=true;track("InAppContinue",{source:src||""},"iabhere",0);openCheckout(src)};
+      var g=d.querySelector("#iabGo");if(g)g.onclick=function(){track("InAppOpenBrowser",{source:src||""},"iabgo",0)};
+    }
+    d.hidden=false;track("InAppPrompt",{source:src||""},"iabprompt",30000);
+  }
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-buy]");
-    if(b){e.preventDefault();openCheckout(b.getAttribute("data-buy"));return}
+    if(b){e.preventDefault();if(inApp&&!inAppOk){showInApp(b.getAttribute("data-buy"));return}openCheckout(b.getAttribute("data-buy"));return}
     if(e.target.closest&&e.target.closest("[data-close]")){closeCheckout()}
   });
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden)closeCheckout()});
+  /* arrived from the in-app prompt (?pay=now): open the payment straight away */
+  if(/[?&]pay=now/.test(location.search)&&!inApp){loadRzp();setTimeout(function(){openCheckout("open_in_browser")},600)}
 
   /* Razorpay button click / iframe focus => InitiateCheckout (same detector as the demo build) */
   var rzpSel=".razorpay-payment-button, #rzpForm, #rzpSlot form, #rzpSlot button, #rzpSlot input, #rzpSlot a, #rzpSlot iframe";
