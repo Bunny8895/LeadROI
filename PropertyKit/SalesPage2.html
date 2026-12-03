@@ -286,6 +286,12 @@ footer .brand{justify-content:center;margin-bottom:8px}
 .rzp-slot form{margin:0;width:100%;display:grid;place-items:center}
 .rzp-slot .razorpay-payment-button,.rzp-slot button,.rzp-slot input[type=submit]{width:100%!important;min-height:58px!important;height:auto!important;border:0!important;border-radius:16px!important;font-size:18px!important;font-weight:800!important;font-family:inherit!important;color:#1B1300!important;background:linear-gradient(180deg,#FFD34D,var(--gold) 45%,var(--gold-2))!important;box-shadow:0 12px 26px -10px rgba(255,159,10,.8)!important;cursor:pointer;padding:0 20px!important}
 .rzp-slot .razorpay-payment-button:hover{filter:brightness(1.04)}
+.rzp-slot .razorpay-payment-button{padding:0!important;display:block!important}
+.rzp-slot a.PaymentButton{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px;width:100%!important;max-width:none!important;min-height:58px!important;margin:0!important;padding:0 20px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:16px!important;color:#1B1300!important;text-decoration:none!important}
+.rzp-slot a.PaymentButton svg,.rzp-slot a.PaymentButton::before,.rzp-slot a.PaymentButton::after{display:none!important;content:none!important}
+.rzp-slot a.PaymentButton .PaymentButton-contents{padding:0!important;text-align:center!important}
+.rzp-slot a.PaymentButton .PaymentButton-text{color:#1B1300!important;font:800 18px/1.2 inherit!important;font-style:normal!important}
+.rzp-slot a.PaymentButton .PaymentButton-securedBy{color:#5a4300!important;opacity:.75!important;font-size:11px!important;font-style:normal!important}
 /* Razorpay's new button is a small dark link inside the gold bar: stretch it so the whole gold bar is tappable */
 .rzp-slot .razorpay-payment-button{display:block!important;padding:0!important}
 .rzp-slot .razorpay-payment-button a.PaymentButton{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;max-width:none!important;min-height:58px!important;height:auto!important;margin:0!important;padding:8px 16px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:16px!important;color:#1B1300!important;text-decoration:none!important}
@@ -913,6 +919,9 @@ var CAPS={"en": "🏡 New Listing: Skyline Residences – 3 BHK Luxury Apartment
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var track=window.pkTrack||function(){};
+  /* the whole gold button is clickable, not only Razorpay's inner link */
+  document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".rzp-slot");if(!s||e.target.closest("a.PaymentButton"))return;var a=s.querySelector("a.PaymentButton");if(a){e.preventDefault();a.click()}});
+
   var val={value:CONFIG.price,currency:CONFIG.currency,content_name:CONFIG.productName};
 
   /* ---------- Razorpay (loaded on demand, same method as the demo build) ---------- */
