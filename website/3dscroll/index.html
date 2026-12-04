@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>3D Scroll Websites | LeadROI</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#07070c;color:#f4f3f8;font:400 16px/1.5 system-ui,sans-serif;overflow-x:clip}em{font-style:normal;color:#c8ff3d}
+.flight{height:950vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 60% at 50% 35%,#1c1838,#07070c 75%);--c:0}
+.prog{position:absolute;top:0;left:0;height:3px;background:#c8ff3d;z-index:4;width:0}
+.copy{position:absolute;left:6vw;right:6vw;top:7%;text-align:center;opacity:0;transform:translateY(18px);transition:.4s;z-index:3}.copy.on{opacity:1;transform:none}
+.copy h1,.copy h2{font-size:clamp(1.8rem,min(8.4vw,5.2vh),3.4rem);line-height:1.1}.copy p{margin-top:8px;opacity:.8;font-size:.95rem}
+.vz{position:absolute;left:0;right:0;top:calc(7% + 90px);bottom:100px;perspective:1100px}.vz>*{position:absolute;left:50%;top:50%}
+.aur{width:130vw;max-width:800px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;filter:blur(60px);opacity:calc(var(--c)*.5);background:conic-gradient(#6d3bff,#00c2a8,#c8ff3d,#ff5fa2,#6d3bff);animation:spin 14s linear infinite}@keyframes spin{to{rotate:360deg}}
+.ph{height:min(100%,480px);aspect-ratio:9/18.5;translate:-50% -50%;border-radius:12%/6%;padding:6px;background:linear-gradient(135deg,#d9dbe2,#4a4c55 22%,#15161b 50%,#6f727d 82%,#c9ccd4);box-shadow:0 40px 70px #000c;transform-style:preserve-3d}
+.scr{position:relative;height:100%;container-type:size;border-radius:11%/5.6%;background:#f2f2f2;transform-style:preserve-3d}.skin{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(165deg,#170f33,#082a2f);opacity:var(--c)}
+.isl{position:absolute;top:2%;left:35%;width:30%;height:3.2%;border-radius:99px;background:#000;z-index:3}
+.e{position:absolute;left:6%;right:6%;transform-style:preserve-3d;will-change:transform}.e>.b,.e>.n{position:absolute;inset:0;border-radius:inherit;transition:none}.e>.b{opacity:calc(1 - var(--k,0))}.e>.n{opacity:var(--k,0)}
+.scan{position:absolute;left:0;right:0;height:3px;background:#c8ff3d;box-shadow:0 0 18px 4px #c8ff3daa;opacity:0;z-index:4;transform:translateZ(80px)}
+.nav{top:7%;height:5%;border-radius:6px}.nav .b{background:#fff;border-bottom:1px solid #ccc;display:flex;align-items:center;justify-content:space-between;padding:0 6%;font:700 2.4cqh Times,serif;color:#333}.nav .n{background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:0 6%;font:800 2.4cqh system-ui;color:#fff;letter-spacing:.06em}.nav .n i{color:#c8ff3d;font-style:normal}
+.hero{top:14%;height:31%;border-radius:10px}.hero .b{background:#d6d6d6;display:grid;place-content:center;color:#888;font:2.6cqh Times,serif}.hero .b::before{content:"";width:34px;height:26px;margin:0 auto 4px;border:2px solid #999;border-radius:3px;background:linear-gradient(135deg,#0000 55%,#999 56% 62%,#0000 63%)}
+.hero .n{overflow:hidden;background:linear-gradient(#ff9a5c,#7b3cff 70%,#2a145e)}.hero .n u{position:absolute;bottom:0;border-radius:4px 4px 0 0;text-decoration:none}.hero .n u:nth-child(1){left:8%;width:22%;height:62%;background:linear-gradient(#3b2a7a,#1b1140);box-shadow:inset 0 0 0 3px #0000,inset 6px 8px 0 -3px #ffe3a3}.hero .n u:nth-child(2){left:34%;width:30%;height:84%;background:repeating-linear-gradient(#ffe3a355 0 3px,#22155a 3px 9px)}.hero .n u:nth-child(3){left:68%;width:24%;height:50%;background:linear-gradient(#2b1d6b,#140b38)}.hero .n s{position:absolute;right:12%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:#fff3c4;box-shadow:0 0 22px #ffd27a}
+.ttl{top:48%;height:10%}.ttl .b{background:#fff;color:#222;font:700 3.6cqh/1.15 Times,serif;padding:4px}.ttl .n{color:#fff;font:900 4.2cqh/1.05 system-ui;padding:2px}.ttl .n em{display:block}
+.cd{top:61%;height:20%;border-radius:9px}.c1{right:53%}.c2{left:53%}.cd .b{background:#fff;border:1px solid #ccc;color:#555;font:2.3cqh Times,serif;padding:8px 6px}.cd .b::before{content:"";display:block;height:45%;background:#ddd;margin-bottom:5px}.cd .n{padding:8px 6px;color:#fff;font:800 2.3cqh system-ui;overflow:hidden;box-shadow:0 14px 26px #0008}.c1 .n{background:linear-gradient(135deg,#00d4b4,#1668ff)}.c2 .n{background:linear-gradient(135deg,#ff5fa2,#ffb44d)}.cd .n b{display:block;font-size:5cqh;line-height:1.1}
+.go{top:85%;height:7%;left:22%;right:22%;border-radius:99px}.go .b{border-radius:3px;background:none;color:#1a4fd6;text-decoration:underline;font:2.8cqh Times,serif;display:grid;place-content:center}.go .n{background:linear-gradient(100deg,#c8ff3d,#6dffb0);color:#0a0a10;font:900 2.6cqh system-ui;white-space:nowrap;display:grid;place-content:center;box-shadow:0 0 22px #c8ff3d99}
+.glare{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#0000 35%,#ffffff2e 48%,#0000 60%) var(--g,0) 0/220% 100%;pointer-events:none}
+.bub{translate:-50% -50%;opacity:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;white-space:nowrap;color:#fff;background:linear-gradient(150deg,#1d1b33ee,#0c0c16ee);border:1px solid #ffffff26;backdrop-filter:blur(12px);box-shadow:0 18px 40px #000b,inset 0 1px 0 #ffffff1f}.bub .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:1rem;background:#c8ff3d1f;border:1px solid #c8ff3d55}.bub b{display:block;font-size:.88rem;font-weight:800}.bub small{display:block;font-size:.66rem;opacity:.6;font-weight:500}.bub svg{width:46px;height:16px;margin-left:2px}
+.it{translate:-50% -50%;opacity:0;width:min(84vw,340px);border-radius:22px;padding:22px;border:1px solid #ffffff44;background:linear-gradient(150deg,#ffffff26,#ffffff08);backdrop-filter:blur(14px);box-shadow:0 24px 50px #000b;text-align:center}
+.it b{display:block}.it .big{font-size:2.6rem;color:#c8ff3d;font-weight:800;line-height:1.1;margin:6px 0}.it small{letter-spacing:.12em;font-weight:800;opacity:.8}.it ul{list-style:none;text-align:left;margin-top:10px}.it li{padding:3px 0 3px 24px;position:relative}.it li::before{content:"✓";position:absolute;left:0;color:#c8ff3d;font-weight:800}
+.it.pm{border:2px solid #c8ff3d;background:linear-gradient(150deg,#6d3bffaa,#0d4f49aa)}.st{color:#ffc83d;letter-spacing:2px}.it q{display:block;margin:10px 0;font-size:.98rem}.it .who{opacity:.7;font-size:.85rem}
+.ring{--v:10;width:min(40vw,150px,18vh);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0d0c18 61%,#0000 62%),conic-gradient(#c8ff3d calc(var(--v)*1%),#ffffff22 0);font:800 1.6rem system-ui;filter:drop-shadow(0 0 24px #c8ff3d55)}
+.grd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.grd u{text-decoration:none;aspect-ratio:1;border-radius:9px;background:#ffffff16;display:grid;place-items:center;font:700 .75rem system-ui}.grd u{cursor:pointer;line-height:1.1;font-size:.7rem}.grd u small{display:block;font-size:.5rem;opacity:.7}.grd u.pick{background:#c8ff3d;color:#111;animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{scale:1.3;box-shadow:0 0 26px #c8ff3d}}
+.note{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:.72rem;opacity:.5;z-index:3}
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5vw;min-height:76px;background:#11111af5;border-top:1px solid #2b2b3c}
+.bar .t{font-size:.85rem;line-height:1.25;transition:opacity .3s}.bar .t b{display:block;font-size:1rem}.bar .bs{display:flex;gap:8px;flex-shrink:0}
+.btn,.ghost{border:2px solid #c8ff3d;border-radius:99px;padding:11px 16px;font:800 .9rem system-ui;cursor:pointer;white-space:nowrap}.btn{background:#c8ff3d;color:#0a0a10}.ghost{background:none;color:#fff}
+.wa{position:fixed;right:12px;bottom:88px;z-index:6;width:42px;height:42px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+dialog{margin:auto;max-width:min(92vw,400px);border:0;border-radius:18px;padding:24px;text-align:center;color:#111}dialog::backdrop{background:#000b}dialog p{margin:10px 0 16px}dialog .btn{border-color:#111;background:#111;color:#fff}
+@media(min-width:900px){.copy{left:6vw;right:56%;top:34vh;text-align:left}.vz{left:44%;top:60px;bottom:90px}.ph{height:min(100%,560px)}}
+@media(prefers-reduced-motion:reduce){.aur,.grd u{cursor:pointer;line-height:1.1;font-size:.7rem}.grd u small{display:block;font-size:.5rem;opacity:.7}.grd u.pick{animation:none}}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'990285774161974');fbq('init','990285774161974');fbq('track','PageView');
+window.lgEv=(n,d,o)=>{try{fbq(/^(PageView|ViewContent|InitiateCheckout|Contact|Schedule|Purchase|Lead)$/.test(n)?'track':'trackCustom',n,Object.assign({content_category:'3d-scroll'},d||{}),o||{})}catch(e){}};
+try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id','placement','site_source','fbclid'].forEach(k=>{if(q.get(k))a[k]=q.get(k)});if(Object.keys(a).length){a.at=Date.now();localStorage.setItem('lg_attr',JSON.stringify(a))}}catch(e){}</script>
+</head><body>
+<div class="flight"><div class="stage"><div class="prog"></div>
+<div class="vz" aria-hidden="true"><div class="aur"></div>
+<div class="ph"><div class="scr"><div class="skin"></div><div class="isl"></div><div class="scan"></div><div class="e nav" data-t="7" data-z="30"><div class="b"><span>MyHomes</span><span>Home · About · Contact</span></div><div class="n"><span><i>◆</i> MYHOMES</span><span>☰</span></div></div><div class="e hero" data-t="14" data-z="60"><div class="b">Image</div><div class="n"><s></s><u></u><u></u><u></u></div></div><div class="e ttl" data-t="48" data-z="45"><div class="b">Welcome to our website. We sell flats.</div><div class="n">Live above <em>the city.</em></div></div><div class="e cd c1" data-t="61" data-z="75"><div class="b">2 BHK flats<br>Call for price</div><div class="n"><b>2 BHK</b>Sky view</div></div><div class="e cd c2" data-t="63" data-z="95"><div class="b">3 BHK flats<br>Call for price</div><div class="n"><b>3 BHK</b>Pool deck</div></div><div class="e go" data-t="85" data-z="110"><div class="b">Contact us</div><div class="n">BOOK A VISIT →</div></div><div class="glare"></div></div></div>
+<div class="bub"><span class="ic">🎯</span><div><b>Qualified Leads</b><small>serious buyers</small></div><svg viewBox="0 0 60 18"><path d="M1 16 L12 13 L22 14 L33 8 L44 9 L59 2" fill="none" stroke="#c8ff3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="2" r="2" fill="#c8ff3d"/></svg></div><div class="bub"><span class="ic">💰</span><div><b>More Sales</b><small>from the same traffic</small></div><svg viewBox="0 0 60 18"><path d="M1 16 L12 13 L22 14 L33 8 L44 9 L59 2" fill="none" stroke="#c8ff3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="2" r="2" fill="#c8ff3d"/></svg></div><div class="bub"><span class="ic">📈</span><div><b>Higher Conversion</b><small>more visitors act</small></div><svg viewBox="0 0 60 18"><path d="M1 16 L12 13 L22 14 L33 8 L44 9 L59 2" fill="none" stroke="#c8ff3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="2" r="2" fill="#c8ff3d"/></svg></div>
+<!-- 4 reviews -->
+<div class="it" data-s="10" data-n="0"><span class="st">★★★★★</span><b>Exceptional Work</b><q>Absolutely loved the final result! The design is clean, modern, and incredibly smooth. It perfectly captures our brand's vision.</q><b>Rahul Sharma</b><span class="who">Founder, TechNova</span></div>
+<div class="it" data-s="10" data-n="1"><span class="st">★★★★★</span><b>Highly Recommended</b><q>The entire experience was seamless. From the initial concept to the final delivery, everything was handled with great attention to detail.</q><b>Priya Reddy</b><span class="who">Marketing Director, Elevate</span></div>
+<div class="it" data-s="10" data-n="2"><span class="st">★★★★★</span><b>Beyond Expectations</b><q>Our website now feels more professional, engaging, and intuitive. The creativity and execution exceeded our expectations.</q><b>Arjun Mehta</b><span class="who">CEO, PixelCraft</span></div>
+<div class="it" data-s="10" data-n="3"><span class="st">★★★★★</span><b>Outstanding Experience</b><q>Great communication, impressive creativity, and a fantastic outcome. I couldn't have asked for a better experience.</q><b>Sneha Kapoor</b><span class="who">Founder, Studio Eleven</span></div>
+<!-- plans -->
+<div class="it pm" data-s="4"><small>★ RECOMMENDED · 3D SCROLL PREMIUM</small><div class="big">₹49,876</div><ul><li>8 3D scroll scenes</li><li>Everything in 3D Scroll</li><li>Booking or payment on your site</li><li>3 change rounds</li><li>Delivery in 7 days</li></ul></div>
+<div class="it" data-s="5"><small>3D SCROLL</small><div class="big">₹29,876</div><ul><li>4 3D scroll scenes</li><li>Mobile-friendly sales page</li><li>Enquiry / WhatsApp button</li><li>2 change rounds</li><li>Delivery in 7 days</li></ul><p class="who" style="margin-top:10px">Domain, hosting and extra scenes billed separately.</p></div>
+<!-- how it works -->
+<div class="it" data-s="6"><div class="ring">10%</div><div class="hw"><b>1. Book</b><span class="who">Pay 10% to book your project (or pay full).</span></div></div>
+<!-- promise -->
+<div class="it" data-s="7" data-n="0"><div class="big">✓</div><b>Approve first</b><p class="who">You see and approve the design before we build your website.</p></div>
+<div class="it" data-s="7" data-n="1"><div class="big">₹</div><b>Fixed price</b><p class="who">The listed items are covered. Extras are told to you before work.</p></div>
+<div class="it" data-s="7" data-n="2"><div class="big">↺</div><b>Safe booking</b><p class="who">Your 10% is refundable until design work starts.</p></div>
+<!-- FAQ -->
+<div class="it" data-s="8" data-n="0"><small>QUESTION</small><b style="margin:8px 0">What do you need from me?</b><p class="who">Your logo, real photos, business details, prices and contact number.</p></div>
+<div class="it" data-s="8" data-n="1"><small>QUESTION</small><b style="margin:8px 0">How long does it take?</b><p class="who">7 days for both plans, counted from payment and receiving your details.</p></div>
+<div class="it" data-s="8" data-n="2"><small>QUESTION</small><b style="margin:8px 0">Can I get my 10% back?</b><p class="who">Yes, any time before design work starts.</p></div>
+<div class="it" data-s="8" data-n="3"><small>QUESTION</small><b style="margin:8px 0">What if the ₹48 meeting is missed?</b><p class="who">If we miss it, you get ₹48 back. If you miss it, you can reschedule once.</p></div>
+<div class="it" data-s="8" data-n="4"><small>QUESTION</small><b style="margin:8px 0">Will it bring me sales?</b><p class="who">It gives a stronger first impression. Sales also depend on your offer, ads and follow-up, so we do not promise a number.</p></div>
+<!-- calendar -->
+<div class="it" data-s="9"><b>Pick your date</b><div class="grd" id="cal"></div><p class="who" style="margin-top:12px">Tap a date · ₹48, adjusted in your package.</p></div>
+</div>
+<div class="copy on"><h1>Your website <em>today.</em></h1><p>Plain. Flat. Forgettable. Scroll ↓</p></div>
+<div class="copy"><h2>Watch it turn <em>3D</em></h2></div>
+<div class="copy"><h2>Scroll. <em>Wow.</em></h2></div>
+<div class="copy"><h2>Get noticed. <em>Get enquiries.</em></h2></div>
+<div class="copy"><h2>Go <em>Premium</em></h2></div>
+<div class="copy"><h2>Or start <em>simple</em></h2></div>
+<div class="copy"><h2>Pay in <em>3 steps</em></h2><p>Ready in 7 days.</p></div>
+<div class="copy"><h2>Our <em>promise</em></h2></div>
+<div class="copy"><h2>Still <em>confused?</em></h2></div>
+<div class="copy"><h2>Let’s <em>talk</em></h2></div>
+<div class="copy"><h2>Loved by <em>clients</em></h2><p>From clients of our website work.</p></div>
+<span class="note">LeadROI · Hyderabad · Animations are illustrations.</span>
+</div></div>
+<div class="bar"><div class="t"></div><div class="bs"></div></div>
+<a class="wa" onclick="lgEv('Contact',{content_name:'whatsapp'})" href="https://wa.me/918121197099" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></a>
+<div id="rzp" style="position:absolute;left:-9999px;top:0" aria-hidden="true"><form data-amt="48"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84YbCoUQ511GC" async></script></form><form data-amt="2988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84ebR3GjPPm2p" async></script></form><form data-amt="4988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84hKjJRzGwXVg" async></script></form></div>
+<dialog id="pay"><h3 id="pt"></h3><p>Preview only: payment is not switched on yet.</p><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(b){const amt=/4,988/.test(b.dataset.pay)?'4988':/2,988/.test(b.dataset.pay)?'2988':'48',rb=document.querySelector('#rzp form[data-amt="'+amt+'"] .razorpay-payment-button a, #rzp form[data-amt="'+amt+'"] .PaymentButton');try{if(b.dataset.date)localStorage.setItem('lg_meet_date',b.dataset.date)}catch(e){}{const n=Date.now();if(!window._ic||n-window._ic>3e4){window._ic=n;lgEv('InitiateCheckout',{value:+amt,currency:'INR',content_name:amt==='48'?'meeting':'booking'})}}if(rb){rb.click();return}$('#pt').textContent=b.dataset.pay;$('#pay').querySelector('p').textContent='Payment is loading. Please try again in a few seconds.';$('#pay').showModal()}});
+const M='<button class="btn" data-pay="Meeting slot: ₹48">Book a Meeting · ₹48</button>';
+const BAR=[
+['<b>Plans from ₹29,876</b>Not sure? Talk to us first',M],
+['<b>3D scroll website</b>Ready in 7 days',M],
+['<b>Stand out</b>from every normal website',M],
+['<b>More enquiries</b>with a site people remember',M],
+['<b>Premium ₹49,876</b>Book now with 10%','<button class="btn" data-pay="3D Scroll Premium: 10% booking ₹4,988">Book ₹4,988</button>'],
+['<b>3D Scroll ₹29,876</b>Book now with 10%','<button class="btn" data-pay="3D Scroll: 10% booking ₹2,988">Book ₹2,988</button>'],
+['<b>Start with 10%</b>40% after design, 50% at launch',M],
+['<b>Safe booking</b>10% refundable until design starts',M],
+['<b>Got a question?</b>Ask us in the meeting',M],
+['<b>Pick a date</b>₹48, adjusted in your package',M],
+['<b>★★★★★</b>4 client reviews',M]];
+const N=BAR.length,f=$('.flight'),S=$('.stage'),C=[...document.querySelectorAll('.copy')],q=x=>S.querySelector(x),ph=q('.ph'),P=[...S.querySelectorAll('.e')],scan=q('.scan'),Bb=[...S.querySelectorAll('.bub')],IT=[...S.querySelectorAll('.it')],vz=q('.vz'),ring=q('.ring'),hw=q('.hw'),bt=$('.bar .t'),bs=$('.bar .bs'),prog=q('.prog'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HW=[['1. Book','Pay 10% to book your project (or pay full).'],['2. Share and approve','Send photos and details. Pay 40% after you approve the design.'],['3. Go live','Pay the last 50% and your website goes live.']];
+const cnt={};IT.forEach(e=>{const s=e.dataset.s;cnt[s]=(cnt[s]||0)+1});
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+let g=0,on=-1,hs=-1,last=0;
+function tick(){const T=clamp(-f.getBoundingClientRect().top/(f.offsetHeight-innerHeight));
+ if(Math.abs(T-g)<.0002&&on>=0){requestAnimationFrame(tick);return}
+ g+=(T-g)*(still?1:.2);const x=g*N,i=Math.min(N-1,Math.floor(x)),H=vz.clientHeight,W=vz.clientWidth;
+ const w=(a,b)=>(a<=0?1:ease(a-.12,a+.12,x))-(b>=N?0:ease(b-.12,b+.12,x));
+ prog.style.width=g*100+'%';
+ const sp=clamp((x-.02)/1.4),col=ease(.02,1.3,x),open=still?0:ease(0,.9,x)*(1-ease(2.6,3.6,x)*.55),run=clamp(x-2);
+ S.style.setProperty('--c',Math.max(col,ease(4,4.3,x)*.6));
+ scan.style.top=sp*100+'%';scan.style.opacity=sp>0&&sp<1?1:0;
+ const pv=1-ease(3.85,4.15,x);ph.style.opacity=pv;ph.style.visibility=pv>0?'visible':'hidden';
+ ph.style.transform=`rotateY(${-open*20+Math.sin(x*2.2)*5*col}deg) rotateX(${open*10+3}deg) scale(${(1-open*.1)*(.8+pv*.2)})`;
+ P.forEach((p,k)=>{const kk=clamp((sp*100-p.dataset.t)/10);p.style.setProperty('--k',kk);const pop=Math.sin(kk*Math.PI);
+  p.style.transform=`translateZ(${kk*(4+open*p.dataset.z*.28)+pop*12}px) rotateX(${pop*-10}deg) scale(${1+pop*.04}) translateY(${Math.sin(run*Math.PI*2+k)*6*(i===2?1:0)}px)`});
+ ph.style.setProperty('--g',(1-(x%1))*100+'%');
+ Bb.forEach((b,k)=>{const a=ease(3+k*.18,3.3+k*.18,x)*(1-ease(3.85,4.05,x));b.style.opacity=a;b.style.transform=`translate(${[-.16,.16,-.1][k]*Math.min(W,520)}px,${[-.3,-.02,.28][k]*H+(1-a)*60}px) scale(${.7+a*.3})`});
+ IT.forEach(e=>{const s=+e.dataset.s,n=cnt[s],j=+(e.dataset.n||0),t=x-s;let a=w(s,s+1);
+  if(n>1){const lo=j/n,hi=(j+1)/n;a*=(j?ease(lo-.04,lo+.04,t):1)-(j<n-1?ease(hi-.04,hi+.04,t):0)}
+  const d=n>1?(t*n-j-.5):(t-.5);e.style.opacity=a;e.style.visibility=a>.01?'visible':'hidden';
+  e.style.transform=`translateY(${(1-a)*50}px) rotateY(${clamp(Math.abs(d)-.25)*(d<0?40:-40)}deg) rotateX(${(1-a)*30}deg) scale(${.85+a*.15})`});
+ const t7=x-6,v=10+40*ease(.28,.38,t7)+50*ease(.61,.71,t7);ring.style.setProperty('--v',v);ring.textContent=Math.round(v)+'%';
+ const st=Math.max(0,Math.min(2,Math.floor(t7*3)));if(st!==hs){hs=st;hw.innerHTML=`<b>${HW[st][0]}</b><span class="who">${HW[st][1]}</span>`}
+ {const d=[25,50,75,100].filter(v=>g*100>=v-1);window._sd=window._sd||{};d.forEach(v=>{if(!_sd[v]){_sd[v]=1;lgEv('ScrollDepth',{percent:v})}});if((i===4||i===5)&&!_sd['p'+i]){_sd['p'+i]=1;lgEv('ViewContent',{content_name:i===4?'premium':'3d-scroll',value:i===4?49876:29876,currency:'INR'})}}
+ if(i!==on){C.forEach((c,k)=>c.classList.toggle('on',k===i));bt.innerHTML=BAR[i][0];bs.innerHTML=BAR[i][1];on=i}
+ requestAnimationFrame(tick)}
+{const c=document.getElementById('cal'),d=new Date(),W='SMTWTFS';let h='';for(let k=0;k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);h+=`<u class="${k?'':'pick'}" data-date="${x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}" data-pay="Meeting on ${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}: ₹48"><small>${k?W[x.getDay()]:'TODAY'}</small>${x.getDate()}</u>`}c.innerHTML=h}
+tick();
+</script></body></html>

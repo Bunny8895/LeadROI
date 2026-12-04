@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Thank you | LeadROI 3D Scroll Websites</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;min-height:100svh;background:radial-gradient(90% 60% at 50% 25%,#1c1838,#07070c 75%);color:#f4f3f8;font:400 16px/1.5 system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:28px 5vw 40px}
+em{font-style:normal;color:#c8ff3d}.aur{position:fixed;left:50%;top:22%;width:130vw;max-width:760px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;filter:blur(70px);opacity:.4;background:conic-gradient(#6d3bff,#00c2a8,#c8ff3d,#ff5fa2,#6d3bff);animation:spin 14s linear infinite;z-index:-1}@keyframes spin{to{rotate:360deg}}
+main{width:100%;max-width:460px;text-align:center;perspective:900px}
+.tick{width:110px;height:110px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0d0c18 60%,#0000 61%),conic-gradient(#c8ff3d var(--v,0%),#ffffff22 0);filter:drop-shadow(0 0 26px #c8ff3d66);animation:ring 1.1s .2s ease-out forwards}@property --v{syntax:'<percentage>';inherits:false;initial-value:0%}@keyframes ring{to{--v:100%}}
+.tick svg{width:48px;stroke:#c8ff3d;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s 1.1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+h1{font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.1}.sub{opacity:.8;margin:10px 0 22px}
+.card{border-radius:22px;padding:20px;border:1px solid #ffffff3a;background:linear-gradient(150deg,#ffffff22,#ffffff08);backdrop-filter:blur(14px);box-shadow:0 24px 50px #000a;text-align:left;margin-bottom:16px;opacity:0;transform:rotateX(35deg) translateY(30px);animation:in .7s ease-out forwards}
+.card:nth-of-type(2){animation-delay:.35s}.card:nth-of-type(3){animation-delay:.55s}@keyframes in{to{opacity:1;transform:none}}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff14;font-size:.92rem}.row:last-child{border:0}.row span{opacity:.65}.row b{text-align:right;word-break:break-all}
+.step{display:flex;gap:12px;padding:8px 0;align-items:flex-start}.step i{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;font:800 .85rem system-ui;font-style:normal;background:#c8ff3d1f;border:1px solid #c8ff3d66;color:#c8ff3d}.step p{font-size:.92rem}.step small{display:block;opacity:.6}
+.lab{font-size:.72rem;letter-spacing:.12em;font-weight:800;opacity:.6;margin-bottom:6px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:99px;padding:15px 20px;background:#25d366;color:#fff;font:800 1rem system-ui;text-decoration:none;box-shadow:0 0 26px #25d36655;margin-top:6px}
+.note{font-size:.78rem;opacity:.5;margin-top:18px;text-align:center}
+@media(prefers-reduced-motion:reduce){.aur,.tick,.card,.tick svg{animation:none;opacity:1;transform:none;--v:100%;stroke-dashoffset:0}}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'990285774161974');fbq('init','990285774161974');fbq('track','PageView');
+window.lgEv=(n,d,o)=>{try{fbq(/^(PageView|ViewContent|InitiateCheckout|Contact|Schedule|Purchase|Lead)$/.test(n)?'track':'trackCustom',n,Object.assign({content_category:'3d-scroll'},d||{}),o||{})}catch(e){}};
+try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id','placement','site_source','fbclid'].forEach(k=>{if(q.get(k))a[k]=q.get(k)});if(Object.keys(a).length){a.at=Date.now();localStorage.setItem('lg_attr',JSON.stringify(a))}}catch(e){}</script>
+</head><body><div class="aur"></div>
+<main>
+<div class="tick"><svg viewBox="0 0 50 50"><path d="M13 26l8 8 17-18"/></svg></div>
+<h1 id="h">Payment <em>received!</em></h1><p class="sub" id="s">Thank you. Here is what happens next.</p>
+<div class="card"><div class="lab">YOUR PAYMENT</div><div id="det"></div></div>
+<div class="card"><div class="lab">NEXT STEPS</div><div id="steps"></div></div>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Message us on WhatsApp</a>
+<p class="note">Your payment ID is already in the WhatsApp message.<br>LeadROI · Hyderabad</p>
+</main>
+<script>
+// Razorpay redirect looks like ?p=48?payment_id=pay_X (two "?") → read with regex
+const u=location.href,g=k=>(u.match(new RegExp('[?&]'+k+'=([^?&#]+)'))||[])[1]||'',p=g('p'),pid=decodeURIComponent(g('payment_id')||g('razorpay_payment_id'));
+let date='';try{date=localStorage.getItem('lg_meet_date')||''}catch(e){}
+const PLANS={'48':{name:'Strategy meeting',h:'Meeting <em>booked!</em>',s:'Your ₹48 is adjusted in your package.',
+  steps:[['Message us on WhatsApp','Tap the green button below. We fix your meeting time there.'],['Meet on a call','We look at your business and show 3D scroll ideas.'],['Pick your plan','₹48 is taken off whichever plan you choose.']]},
+ '2988':{name:'3D Scroll · 10% booking',total:'₹29,876',h:'Project <em>booked!</em>',s:'Your 3D Scroll website is reserved.',
+  steps:[['Message us on WhatsApp','Tap the green button below and send your logo, photos, business details and prices.'],['Approve the design','Pay 40% after you approve the design.'],['Go live in 7 days','Pay the last 50% and your website goes live.']]},
+ '4988':{name:'3D Scroll Premium · 10% booking',total:'₹49,876',h:'Premium <em>booked!</em>',s:'Your 3D Scroll Premium website is reserved.',
+  steps:[['Message us on WhatsApp','Tap the green button below and send your logo, photos, business details and prices.'],['Approve the design','Pay 40% after you approve the design.'],['Go live in 7 days','Pay the last 50% and your website goes live.']]}};
+const P=PLANS[p]||{name:'LeadROI 3D Scroll',h:'Payment <em>received!</em>',s:'Thank you. Message us on WhatsApp to continue.',steps:[['Message us on WhatsApp','Tap the green button below.']]};
+const amt=p?'₹'+(+p).toLocaleString('en-IN'):'';
+document.title='Thank you | LeadROI';$=id=>document.getElementById(id);
+$('h').innerHTML=P.h;$('s').textContent=P.s;
+let r=[['For',P.name]];if(amt)r.push(['Paid',amt]);if(P.total)r.push(['Plan price',P.total]);if(p==='48'&&date)r.push(['Preferred date',date]);if(pid)r.push(['Payment ID',pid]);
+$('det').innerHTML=r.map(([a,b])=>`<div class="row"><span>${a}</span><b></b></div>`).join('');[...$('det').querySelectorAll('b')].forEach((b,i)=>b.textContent=r[i][1]);
+$('steps').innerHTML=P.steps.map((s,i)=>`<div class="step"><i>${i+1}</i><p><b>${s[0]}</b><small>${s[1]}</small></p></div>`).join('');
+const msg=`Hi LeadROI, I just paid ${amt||''} for ${P.name}.`+(p==='48'&&date?` Preferred meeting date: ${date}.`:'')+(pid?` Payment ID: ${pid}`:'');
+$('wa').onclick=()=>lgEv('Contact',{content_name:'whatsapp-thankyou'});
+// Schedule (₹48) / Purchase (bookings): only real amounts + payment id, once per payment; eventID = payment id
+try{if(PLANS[p]&&pid&&!localStorage.getItem('lg_ev_'+pid)){localStorage.setItem('lg_ev_'+pid,'1');lgEv(p==='48'?'Schedule':'Purchase',{value:+p,currency:'INR',content_name:P.name},{eventID:pid})}}catch(e){if(PLANS[p]&&pid)lgEv(p==='48'?'Schedule':'Purchase',{value:+p,currency:'INR',content_name:P.name},{eventID:pid})}
+$('wa').href='https://wa.me/918121197099?text='+encodeURIComponent(msg);
+</script></body></html>
