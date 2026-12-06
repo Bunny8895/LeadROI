@@ -23,11 +23,11 @@
 .it{translate:-50% -50%;opacity:0;width:min(84vw,340px);border-radius:22px;padding:22px;border:1px solid #ffffff44;background:linear-gradient(150deg,#ffffff26,#ffffff08);backdrop-filter:blur(14px);box-shadow:0 24px 50px #000b;text-align:center}
 .it b{display:block}.it .big{font-size:2.6rem;color:#c8ff3d;font-weight:800;line-height:1.1;margin:6px 0}.it small{letter-spacing:.12em;font-weight:800;opacity:.8}.it ul{list-style:none;text-align:left;margin-top:10px}.it li{padding:3px 0 3px 24px;position:relative}.it li::before{content:"✓";position:absolute;left:0;color:#c8ff3d;font-weight:800}
 .it.pm{border:2px solid #c8ff3d;background:linear-gradient(150deg,#6d3bffaa,#0d4f49aa)}.st{color:#ffc83d;letter-spacing:2px}.it q{display:block;margin:10px 0;font-size:.98rem}.it .who{opacity:.7;font-size:.85rem}
-.ring{--v:10;width:min(40vw,150px,18vh);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0d0c18 61%,#0000 62%),conic-gradient(#c8ff3d calc(var(--v)*1%),#ffffff22 0);font:800 1.6rem system-ui;filter:drop-shadow(0 0 24px #c8ff3d55)}
+.ring{--v:50;width:min(40vw,150px,18vh);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#0d0c18 61%,#0000 62%),conic-gradient(#c8ff3d calc(var(--v)*1%),#ffffff22 0);font:800 1.6rem system-ui;filter:drop-shadow(0 0 24px #c8ff3d55)}
 .grd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.grd u{text-decoration:none;aspect-ratio:1;border-radius:9px;background:#ffffff16;display:grid;place-items:center;font:700 .75rem system-ui}.grd u{cursor:pointer;line-height:1.1;font-size:.7rem}.grd u small{display:block;font-size:.5rem;opacity:.7}.grd u.pick{background:#c8ff3d;color:#111;animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{scale:1.3;box-shadow:0 0 26px #c8ff3d}}
 .note{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:.72rem;opacity:.5;z-index:3}
 .bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5vw;min-height:76px;background:#11111af5;border-top:1px solid #2b2b3c}
-.bar .t{font-size:.85rem;line-height:1.25;transition:opacity .3s}.bar .t b{display:block;font-size:1rem}.bar .bs{display:flex;gap:8px;flex-shrink:0}
+.bar .t{font-size:.85rem;line-height:1.25;transition:opacity .3s}.bar .t b{display:block;font-size:1rem}.bar .bs{display:flex;gap:8px;flex-shrink:0}.bar .pr{display:block;font-style:normal;font-weight:900;color:#c8ff3d;font-size:1.05rem;margin-top:2px}.bar .pp{display:block;font-weight:900;color:#c8ff3d;font-size:1.6rem;line-height:1.1}
 .btn,.ghost{border:2px solid #c8ff3d;border-radius:99px;padding:11px 16px;font:800 .9rem system-ui;cursor:pointer;white-space:nowrap}.btn{background:#c8ff3d;color:#0a0a10}.ghost{background:none;color:#fff}
 .wa{position:fixed;right:12px;bottom:88px;z-index:6;width:42px;height:42px;border-radius:50%;background:#25d366;display:grid;place-items:center}
 dialog{margin:auto;max-width:min(92vw,400px);border:0;border-radius:18px;padding:24px;text-align:center;color:#111}dialog::backdrop{background:#000b}dialog p{margin:10px 0 16px}dialog .btn{border-color:#111;background:#111;color:#fff}
@@ -52,19 +52,19 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <div class="it pm" data-s="4"><small>★ RECOMMENDED · 3D SCROLL PREMIUM</small><div class="big">₹49,876</div><ul><li>8 3D scroll scenes</li><li>Everything in 3D Scroll</li><li>Booking or payment on your site</li><li>3 change rounds</li><li>Delivery in 7 days</li></ul></div>
 <div class="it" data-s="5"><small>3D SCROLL</small><div class="big">₹29,876</div><ul><li>4 3D scroll scenes</li><li>Mobile-friendly sales page</li><li>Enquiry / WhatsApp button</li><li>2 change rounds</li><li>Delivery in 7 days</li></ul><p class="who" style="margin-top:10px">Domain, hosting and extra scenes billed separately.</p></div>
 <!-- how it works -->
-<div class="it" data-s="6"><div class="ring">10%</div><div class="hw"><b>1. Book</b><span class="who">Pay 10% to book your project (or pay full).</span></div></div>
+<div class="it" data-s="6"><div class="ring">50%</div><div class="hw"><b>1. Start</b><span class="who">Pay 50% to start your project.</span></div></div>
 <!-- promise -->
 <div class="it" data-s="7" data-n="0"><div class="big">✓</div><b>Approve first</b><p class="who">You see and approve the design before we build your website.</p></div>
 <div class="it" data-s="7" data-n="1"><div class="big">₹</div><b>Fixed price</b><p class="who">The listed items are covered. Extras are told to you before work.</p></div>
-<div class="it" data-s="7" data-n="2"><div class="big">↺</div><b>Safe booking</b><p class="who">Your 10% is refundable until design work starts.</p></div>
+<div class="it" data-s="7" data-n="2"><div class="big">↺</div><b>Safe booking</b><p class="who">Your advance is refundable until design work starts.</p></div>
 <!-- FAQ -->
 <div class="it" data-s="8" data-n="0"><small>QUESTION</small><b style="margin:8px 0">What do you need from me?</b><p class="who">Your logo, real photos, business details, prices and contact number.</p></div>
 <div class="it" data-s="8" data-n="1"><small>QUESTION</small><b style="margin:8px 0">How long does it take?</b><p class="who">7 days for both plans, counted from payment and receiving your details.</p></div>
-<div class="it" data-s="8" data-n="2"><small>QUESTION</small><b style="margin:8px 0">Can I get my 10% back?</b><p class="who">Yes, any time before design work starts.</p></div>
-<div class="it" data-s="8" data-n="3"><small>QUESTION</small><b style="margin:8px 0">What if the ₹48 meeting is missed?</b><p class="who">If we miss it, you get ₹48 back. If you miss it, you can reschedule once.</p></div>
+<div class="it" data-s="8" data-n="2"><small>QUESTION</small><b style="margin:8px 0">Can I get my advance back?</b><p class="who">Yes, any time before design work starts.</p></div>
+<div class="it" data-s="8" data-n="3"><small>QUESTION</small><b style="margin:8px 0">Do I pay to talk?</b><p class="who">No. Payment starts only when you book. Tell us about your business and we reply with a clear quote.</p></div>
 <div class="it" data-s="8" data-n="4"><small>QUESTION</small><b style="margin:8px 0">Will it bring me sales?</b><p class="who">It gives a stronger first impression. Sales also depend on your offer, ads and follow-up, so we do not promise a number.</p></div>
 <!-- calendar -->
-<div class="it" data-s="9"><b>Pick your date</b><div class="grd" id="cal"></div><p class="who" style="margin-top:12px">Tap a date · ₹48, adjusted in your package.</p></div>
+<div class="it" data-s="9"><b>Pick your date</b><div class="grd" id="cal"></div><p class="who" style="margin-top:12px">Tap a date · we confirm the call on WhatsApp.</p></div>
 </div>
 <div class="copy on"><h1>Your website <em>today.</em></h1><p>Plain. Flat. Forgettable. Scroll ↓</p></div>
 <div class="copy"><h2>Watch it turn <em>3D</em></h2></div>
@@ -72,7 +72,7 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <div class="copy"><h2>Get noticed. <em>Get enquiries.</em></h2></div>
 <div class="copy"><h2>Go <em>Premium</em></h2></div>
 <div class="copy"><h2>Or start <em>simple</em></h2></div>
-<div class="copy"><h2>Pay in <em>3 steps</em></h2><p>Ready in 7 days.</p></div>
+<div class="copy"><h2>Pay in <em>2 steps</em></h2><p>Ready in 7 days.</p></div>
 <div class="copy"><h2>Our <em>promise</em></h2></div>
 <div class="copy"><h2>Still <em>confused?</em></h2></div>
 <div class="copy"><h2>Let’s <em>talk</em></h2></div>
@@ -80,27 +80,54 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <span class="note">LeadROI · Hyderabad · Animations are illustrations.</span>
 </div></div>
 <div class="bar"><div class="t"></div><div class="bs"></div></div>
-<a class="wa" onclick="lgEv('Contact',{content_name:'whatsapp'})" href="https://wa.me/918121197099" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></a>
-<div id="rzp" style="position:absolute;left:-9999px;top:0" aria-hidden="true"><form data-amt="48"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84YbCoUQ511GC" async></script></form><form data-amt="2988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84ebR3GjPPm2p" async></script></form><form data-amt="4988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84hKjJRzGwXVg" async></script></form></div>
-<dialog id="pay"><h3 id="pt"></h3><p>Preview only: payment is not switched on yet.</p><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
+
+<style>#q{padding:0;width:min(94vw,400px);max-width:none;max-height:min(86vh,640px);overflow:hidden;text-align:left;font-family:system-ui,sans-serif}#q[open]{display:flex;flex-direction:column}
+#q .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#075e54;color:#fff}#q .hd i{width:36px;height:36px;border-radius:50%;background:#c8ff3d;color:#111;display:grid;place-items:center;font:800 15px system-ui;font-style:normal}#q .hd b{display:block;font-size:15px}#q .hd small{font-size:12px;opacity:.8}#q .x{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+#q .cb{flex:1;overflow-y:auto;padding:14px 14px 8px;background:#efeae2;display:flex;flex-direction:column;gap:14px}
+#q .g>b{display:block;font-size:13px;color:#333;margin-bottom:6px}#q .g.err>b{color:#d93025}#q .g.err>b::after{content:' · Please choose';font-weight:600}
+#q .ch{display:flex;flex-wrap:wrap;gap:6px}#q .ch button{border:1px solid #cfd8d3;background:#fff;color:#111;border-radius:16px;padding:6px 12px;font:500 13px system-ui;cursor:pointer}#q .ch button.on{background:#25d366;border-color:#25d366;color:#fff}
+#q .g.err .ch button,#q .g.err .tk{border-color:#d93025}
+#q .pl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#q .pl button{border:1.5px solid #cfd8d3;background:#fff;border-radius:12px;padding:10px 6px;font:600 13px system-ui;color:#111;cursor:pointer}#q .pl button span{display:block;font-size:16px;font-weight:900;margin-top:2px}#q .pl button.on{border-color:#25d366;background:#d9fdd3}
+#q .tk{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #cfd8d3;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.35;cursor:pointer}#q .tk input{width:18px;height:18px;accent-color:#25d366;margin:0;flex-shrink:0}
+#q .ft{display:flex;gap:8px;padding:8px;background:#f0f0f0;align-items:center}#q .ft input{flex:1;min-width:0;border:0;border-radius:20px;padding:10px 14px;font:14px system-ui;outline:none}#q .ft button{border:0;border-radius:20px;padding:10px 14px;background:#25d366;color:#fff;font:700 14px system-ui;cursor:pointer;white-space:nowrap}</style>
+<dialog id="q"><div class="hd"><i>L</i><div><b>LeadROI</b><small>We reply on WhatsApp</small></div><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+<div class="cb">
+<div class="g" data-g="plan"><b>Choose your plan</b><div class="ch pl" data-k="plan"><button data-v="3D Scroll (₹29,876)">3D Scroll<span>₹29,876</span></button><button data-v="3D Scroll Premium (₹49,876)">Premium<span>₹49,876</span></button></div></div>
+<div class="g" data-g="biz"><b>Your business</b><div class="ch" data-k="biz"><button>Real estate</button><button>Interiors</button><button>Resort / hotel</button><button>Other</button></div></div>
+<div class="g" data-g="when"><b>When do you want it?</b><div class="ch" data-k="when"><button>This week</button><button>This month</button><button>Just exploring</button></div></div>
+<div class="g" data-g="ok"><label class="tk"><input type="checkbox" id="qok"><span>I agree: 50% before we start work, 50% after the website goes live</span></label></div>
+</div><div class="ft"><input id="qmsg" placeholder="Add a message (optional)"><button id="qgo">Send on WhatsApp ➤</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(b){const amt=/4,988/.test(b.dataset.pay)?'4988':/2,988/.test(b.dataset.pay)?'2988':'48',rb=document.querySelector('#rzp form[data-amt="'+amt+'"] .razorpay-payment-button a, #rzp form[data-amt="'+amt+'"] .PaymentButton');try{if(b.dataset.date)localStorage.setItem('lg_meet_date',b.dataset.date)}catch(e){}{const n=Date.now();if(!window._ic||n-window._ic>3e4){window._ic=n;lgEv('InitiateCheckout',{value:+amt,currency:'INR',content_name:amt==='48'?'meeting':'booking'})}}if(rb){rb.click();return}$('#pt').textContent=b.dataset.pay;$('#pay').querySelector('p').textContent='Payment is loading. Please try again in a few seconds.';$('#pay').showModal()}});
-const M='<button class="btn" data-pay="Meeting slot: ₹48">Book a Meeting · ₹48</button>';
+let QA={},QF='';const qm=$('#qmsg'),qg=$('#qgo'),NEED=['plan','biz','when','ok'];
+const qgrp=k=>$('#q [data-g="'+k+'"]');
+$('#qok').onchange=e=>{QA.ok=e.target.checked?1:0;if(QA.ok)qgrp('ok').classList.remove('err')};
+document.addEventListener('click',e=>{const c=e.target.closest('#q .ch button');if(c){const g=c.parentNode;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));QA[g.dataset.k]=c.dataset.v||c.textContent;qgrp(g.dataset.k).classList.remove('err');return}
+ const b=e.target.closest('[data-pay]');if(b){e.preventDefault();QF=b.dataset.pay;try{if(b.dataset.date)localStorage.setItem('lg_meet_date',b.dataset.date)}catch(e){}
+ {const n=Date.now();if(!window._ic||n-window._ic>3e4){window._ic=n;lgEv('ViewContent',{content_name:'quote_form'})}}
+ QA={};$('#qok').checked=false;document.querySelectorAll('#q .ch button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#q .g').forEach(x=>x.classList.remove('err'));
+ const pre=/Premium/.test(QF)?1:/3D Scroll plan/.test(QF)?0:-1;if(pre>=0)document.querySelectorAll('#q [data-k="plan"] button')[pre].click();
+ $('#q').showModal()}});
+qm.onkeydown=e=>{if(e.key==='Enter')qg.click()};
+qg.onclick=()=>{const miss=NEED.filter(k=>!QA[k]);miss.forEach(k=>qgrp(k).classList.add('err'));if(miss.length){qgrp(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}const d=(()=>{try{return localStorage.getItem('lg_meet_date')}catch(e){}})();
+ const m=`Hi LeadROI, I want a 3D scroll website.\nBusiness: ${QA.biz}\nPlan: ${QA.plan}\nWhen: ${QA.when}\nPayment terms (50% before, 50% after launch): Agreed`+(d&&/Call on/.test(QF)?`\nPreferred call date: ${d}`:'')+(qm.value.trim()?`\nMessage: ${qm.value.trim()}`:'');
+ lgEv('Lead',{value:/Premium/.test(QA.plan)?49876:29876,currency:'INR',content_name:/Premium/.test(QA.plan)?'premium':'3d-scroll'});
+ location.href='https://wa.me/918121197099?text='+encodeURIComponent(m)};
+const M='<button class="btn" data-pay="Quote">Get Quote on WhatsApp</button>';
 const BAR=[
-['<b>Plans from ₹29,876</b>Not sure? Talk to us first',M],
+['Plans from<span class="pp">₹29,876</span>',M],
 ['<b>3D scroll website</b>Ready in 7 days',M],
 ['<b>Stand out</b>from every normal website',M],
 ['<b>More enquiries</b>with a site people remember',M],
-['<b>Premium ₹49,876</b>Book now with 10%','<button class="btn" data-pay="3D Scroll Premium: 10% booking ₹4,988">Book ₹4,988</button>'],
-['<b>3D Scroll ₹29,876</b>Book now with 10%','<button class="btn" data-pay="3D Scroll: 10% booking ₹2,988">Book ₹2,988</button>'],
-['<b>Start with 10%</b>40% after design, 50% at launch',M],
-['<b>Safe booking</b>10% refundable until design starts',M],
-['<b>Got a question?</b>Ask us in the meeting',M],
-['<b>Pick a date</b>₹48, adjusted in your package',M],
+['<b>Premium ₹49,876</b>Ask us on WhatsApp','<button class="btn" data-pay="Premium plan ₹49,876">Ask about Premium</button>'],
+['<b>3D Scroll ₹29,876</b>Ask us on WhatsApp','<button class="btn" data-pay="3D Scroll plan ₹29,876">Ask about this plan</button>'],
+['<b>Start with 50%</b>Other 50% after launch',M],
+['<b>Safe booking</b>Advance refundable until design starts',M],
+['<b>Got a question?</b>Ask us on WhatsApp',M],
+['<b>Pick a date</b>Book your call on WhatsApp',M],
 ['<b>★★★★★</b>4 client reviews',M]];
 const N=BAR.length,f=$('.flight'),S=$('.stage'),C=[...document.querySelectorAll('.copy')],q=x=>S.querySelector(x),ph=q('.ph'),P=[...S.querySelectorAll('.e')],scan=q('.scan'),Bb=[...S.querySelectorAll('.bub')],IT=[...S.querySelectorAll('.it')],vz=q('.vz'),ring=q('.ring'),hw=q('.hw'),bt=$('.bar .t'),bs=$('.bar .bs'),prog=q('.prog'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HW=[['1. Book','Pay 10% to book your project (or pay full).'],['2. Share and approve','Send photos and details. Pay 40% after you approve the design.'],['3. Go live','Pay the last 50% and your website goes live.']];
+const HW=[['1. Start','Pay 50% to start your project.'],['2. Go live','Pay the other 50% after your website goes live.']];
 const cnt={};IT.forEach(e=>{const s=e.dataset.s;cnt[s]=(cnt[s]||0)+1});
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 let g=0,on=-1,hs=-1,last=0;
@@ -122,11 +149,11 @@ function tick(){const T=clamp(-f.getBoundingClientRect().top/(f.offsetHeight-inn
   if(n>1){const lo=j/n,hi=(j+1)/n;a*=(j?ease(lo-.04,lo+.04,t):1)-(j<n-1?ease(hi-.04,hi+.04,t):0)}
   const d=n>1?(t*n-j-.5):(t-.5);e.style.opacity=a;e.style.visibility=a>.01?'visible':'hidden';
   e.style.transform=`translateY(${(1-a)*50}px) rotateY(${clamp(Math.abs(d)-.25)*(d<0?40:-40)}deg) rotateX(${(1-a)*30}deg) scale(${.85+a*.15})`});
- const t7=x-6,v=10+40*ease(.28,.38,t7)+50*ease(.61,.71,t7);ring.style.setProperty('--v',v);ring.textContent=Math.round(v)+'%';
- const st=Math.max(0,Math.min(2,Math.floor(t7*3)));if(st!==hs){hs=st;hw.innerHTML=`<b>${HW[st][0]}</b><span class="who">${HW[st][1]}</span>`}
+ const t7=x-6,v=50+50*ease(.45,.55,t7);ring.style.setProperty('--v',v);ring.textContent=Math.round(v)+'%';
+ const st=Math.max(0,Math.min(1,Math.floor(t7*2)));if(st!==hs){hs=st;hw.innerHTML=`<b>${HW[st][0]}</b><span class="who">${HW[st][1]}</span>`}
  {const d=[25,50,75,100].filter(v=>g*100>=v-1);window._sd=window._sd||{};d.forEach(v=>{if(!_sd[v]){_sd[v]=1;lgEv('ScrollDepth',{percent:v})}});if((i===4||i===5)&&!_sd['p'+i]){_sd['p'+i]=1;lgEv('ViewContent',{content_name:i===4?'premium':'3d-scroll',value:i===4?49876:29876,currency:'INR'})}}
- if(i!==on){C.forEach((c,k)=>c.classList.toggle('on',k===i));bt.innerHTML=BAR[i][0];bs.innerHTML=BAR[i][1];on=i}
+ if(i!==on){C.forEach((c,k)=>c.classList.toggle('on',k===i));bt.innerHTML=BAR[i][0]+(/₹/.test(BAR[i][0])||/class="pp"/.test(BAR[i][0])?'':'<i class="pr">From ₹29,876</i>');bs.innerHTML=BAR[i][1];on=i}
  requestAnimationFrame(tick)}
-{const c=document.getElementById('cal'),d=new Date(),W='SMTWTFS';let h='';for(let k=0;k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);h+=`<u class="${k?'':'pick'}" data-date="${x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}" data-pay="Meeting on ${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}: ₹48"><small>${k?W[x.getDay()]:'TODAY'}</small>${x.getDate()}</u>`}c.innerHTML=h}
+{const c=document.getElementById('cal'),d=new Date(),W='SMTWTFS';let h='';for(let k=0;k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);h+=`<u class="${k?'':'pick'}" data-date="${x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}" data-pay="Call on ${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}"><small>${k?W[x.getDay()]:'TODAY'}</small>${x.getDate()}</u>`}c.innerHTML=h}
 tick();
 </script></body></html>
