@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F4F8F6">
 <noscript><meta http-equiv="refresh" content="10;url=https://leadroi.in/PropertyKit/Full-Version"></noscript>
+<script>window.G3D=/item=3dguide/.test(location.search);</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -159,6 +160,7 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
 
 /* Meta Pixel: Purchase (the only event on this page; fires once per payment) */
 (function () {
+  if (window.G3D) return;
   var PRICES = [149, 287, 487, 987];      /* price comes only from ?p= set in each Razorpay button's redirect URL */
   var CURRENCY = 'INR';
   try {
@@ -205,6 +207,7 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
 })();
 
 (function () {
+  if (window.G3D) return;
   var URL_GO = 'https://leadroi.in/PropertyKit/Full-Version';
   var TOTAL = 10, left = TOTAL;
   var count = document.getElementById('count'), secs = document.getElementById('secs'),
@@ -247,6 +250,23 @@ h1{font-size:clamp(28px,7vw,34px);line-height:1.15;font-weight:800;letter-spacin
     }
     setTimeout(function () { box.remove(); }, 6500);
   }
+})();
+</script>
+<script>
+/* 3D Website Guide buyers (?p=487&item=3dguide): vault link, own pixel; PropertyKit purchase/redirect are skipped */
+if (window.G3D) (function () {
+  var late = false; try { late = localStorage.getItem('g3d_late') === '1'; } catch (e) {}
+  var go = late ? 'https://leadroi.in/PropertyKit/v3d-b72881c6dc/' : 'https://leadroi.in/PropertyKit/v3d-49b1dad816/';
+  document.title = 'Payment Successful – 3D Website Vault';
+  document.querySelector('.msg').innerHTML = 'Thank you! Your <b>3D Website Vault</b> is ready. Save the link after it opens.';
+  document.querySelector('.perks').innerHTML = '<li>Step-by-step main course</li>' + (late ? '' : '<li>All 6 bonuses included</li>') + '<li>Lifetime access</li>';
+  var c = document.getElementById('cta'); c.href = go; c.querySelector('span').textContent = 'Open My Vault';
+  document.querySelector('.redirect').remove();
+  document.querySelector('.note').innerHTML = 'Need help? Email <a href="mailto:support@leadroi.in">support@leadroi.in</a> with your payment ID.';
+  var m = location.search.match(/(?:razorpay_payment_id|payment_id)=(pay_[A-Za-z0-9]+)/);
+  if (!m) { c.remove(); document.querySelector('.msg').textContent = 'Open this page from your payment to see your vault.'; return; }
+  try { if (!localStorage.getItem('g3d_buy_' + m[1])) { fbq('init', '990285774161974'); fbq('trackSingle', '990285774161974', 'Purchase', { value: 487, currency: 'INR', content_category: '3d-scroll-guide' }, { eventID: m[1] }); localStorage.setItem('g3d_buy_' + m[1], '1'); } } catch (e) {}
+  fetch('https://propertykit-pay.balasaiande.workers.dev/guide', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ payment_id: m[1], late: late }), keepalive: true }).catch(function () {});
 })();
 </script>
 </body>
