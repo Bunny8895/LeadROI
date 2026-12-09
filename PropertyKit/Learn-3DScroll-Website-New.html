@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var q=new URLSearchParams(location.search),K=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ad_id","adset_id","campaign_id","placement","site_source","fbclid"],a={},has=false;
+K.forEach(function(k){var v=q.get(k);if(v){a[k]=v.slice(0,200);has=true}});if(!has)return;a.landing=location.pathname;a.at=new Date().toISOString();
+localStorage.setItem("pk_attr",JSON.stringify(a))}catch(e){}})();</script>
+<title>Learn 3DScroll Website</title>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'990285774161974');fbq('init','990285774161974');fbq('track','PageView',{content_category:'3d-scroll-guide'});</script>
+<style>
+:root{--navy:#0A1128;--navy-2:#111C45;--navy-3:#1B2A63;--ink:#0F172A;--muted:#5B6478;--line:#E4E8F2;--bg:#F6F8FD;--gold:#FFC21A;--gold-2:#FF9F0A;--green:#0E9F6E}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.w{max-width:560px;margin:auto;padding:0 20px}section:first-of-type{padding-top:18px}section{padding:44px 0;animation:up .7s ease both}
+section:nth-of-type(odd){background:var(--bg)}
+section.dark{background:radial-gradient(120% 80% at 50% 0%,var(--navy-3) 0%,var(--navy-2) 45%,var(--navy) 100%);color:#fff}
+h1{font-size:28px;line-height:1.12;margin:14px 0;letter-spacing:-.025em;font-weight:800}h2{font-size:25px;line-height:1.15;margin-bottom:14px;letter-spacing:-.02em;font-weight:800}
+.lime{color:var(--gold)}.mut{color:var(--muted)}.dark .mut{color:#B8C2E6}
+.tag{display:inline-block;background:rgba(255,194,26,.15);color:var(--gold);border:1px solid rgba(255,194,26,.4);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.vid{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:18px 0;background:#000}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;color:#1B1300;background:linear-gradient(180deg,#FFD34D 0%,var(--gold) 45%,var(--gold-2) 100%);box-shadow:0 12px 28px -10px rgba(255,159,10,.75),inset 0 1px 0 rgba(255,255,255,.6);font-weight:800;font-size:18px;text-align:center;padding:0 18px;border-radius:16px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out 1.2s infinite}
+@keyframes shine{0%{left:-50%}55%,100%{left:130%}}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.small{font-size:13px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 30px -12px rgba(15,23,42,.18)}
+ul.t{list-style:none}ul.t li{padding:7px 0 7px 28px;position:relative}ul.t li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.row b{white-space:nowrap}
+.price{text-align:center}.price .old{font-size:20px;color:#8893bb;text-decoration:line-through}.price .new{font-size:56px;font-weight:900;color:var(--gold)}
+.step{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+.step>.n{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#FFD34D,var(--gold-2));color:#1B1300;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step .d{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(10,17,40,.96);color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:10px 18px}.bar .w{display:flex;align-items:center;gap:12px;padding:0}
+.bar .btn{font-size:16px;min-height:50px;width:auto;flex:1}.bar s{color:#8893bb}.bar .mut{color:#B8C2E6}
+.note{background:var(--gold);color:#1B1300;font-size:12px;padding:8px;text-align:center;font-weight:700}
+.hl{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,194,26,.45);background:rgba(255,194,26,.10);border-radius:12px;padding:8px 12px;margin:12px 0;font-size:14px;line-height:1.3}.hl b{font-size:24px;font-weight:900;color:var(--gold);white-space:nowrap}
+section.hero{padding:0 0 22px;text-align:center;animation:none}
+.film{margin:0 -20px;height:min(42vh,360px);position:relative;background:#000}.film video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.film:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#14204C)}
+.hero h1{font-size:34px;margin:10px 0 6px}.hero h1 .lime{display:block;font-size:48px}
+.sub{font-size:18px;color:#D5DCF5}.sub b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 14px}.chips span{font-size:12px;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 9px}
+.hero .btn{min-height:68px}.btn small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.trust{font-size:12px;color:#B8C2E6;margin-top:8px}
+.bar{transform:translateY(110%);transition:transform .25s}.bar.on{transform:none}
+.film{height:auto;aspect-ratio:1/1;max-height:60vh}.film video{object-fit:contain}.film:after{display:none}
+.hero h1{font-size:23px;margin:8px 0 2px}.hero h1 .lime{display:inline;font-size:29px}.sub{font-size:15px;margin-bottom:10px}.hero .btn{min-height:60px}
+.of{margin:10px 0 0;font-size:13.5px;text-align:center}.of>div{border-radius:12px;padding:8px;margin-top:6px;border:1px solid rgba(255,255,255,.2);color:#fff}
+.of>div b{color:var(--gold);font-size:16px}.of em{display:inline-block;font-style:normal;color:#4ADE80;font-weight:800}.of .bz{border:1px dashed var(--gold);background:rgba(255,194,26,.12)}
+.of .tm{display:inline-block;background:#DC2626;color:#fff;border-radius:6px;padding:0 6px;font-variant-numeric:tabular-nums}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;background:#0A1128;color:#fff;border-bottom:1px solid var(--gold);text-align:center;padding:8px 6px;font-size:13.5px;white-space:nowrap;transform:translateY(-110%);transition:transform .25s}
+.top.on{transform:none}.top b{color:var(--gold)}.top .tm{background:#DC2626;color:#fff;border-radius:6px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.film{width:min(100% + 40px,60vh);max-height:none;margin:0 auto;left:50%;transform:translateX(-50%)}
+@media(min-width:600px){.film{width:min(100%,52vh);border-radius:18px;overflow:hidden;margin-top:18px}}
+@media(min-width:900px){section.hero{padding:36px 0}.hero .w{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;column-gap:40px;align-content:center}
+.film{grid-column:1;grid-row:1/span 5;align-self:center;width:100%;left:0;transform:none;margin:0}.hero .w>:not(.film){grid-column:2}.hero h1{font-size:34px}.hero h1 .lime{display:block;font-size:52px}}
+.film{left:0;transform:none;margin-left:calc(50% - min(100% + 40px,60vh)/2);margin-right:0}
+@media(min-width:600px){.film{margin-left:auto;margin-right:auto}}
+@media(min-width:900px){.film{margin:0}}
+.film{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 40px -6px rgba(255,194,26,.28);background:#000;isolation:isolate}
+.film video{border-radius:21px;transform:scale(1.01)}
+.film:after{display:block;content:"";position:absolute;inset:0;height:auto;border-radius:21px;background:none;box-shadow:inset 0 0 28px 10px rgba(10,17,40,.65);pointer-events:none}
+@media(max-width:599px){.film{width:min(100%,56vh);margin:14px auto 0}}
+@media(min-width:600px){.film{border-radius:22px}}
+.pl{font-size:15px;color:#fff;margin:0 0 8px}.pl b{color:var(--gold);font-size:22px}.pl em{font-style:normal;font-weight:800;color:#4ADE80;font-size:13.5px}
+.hero h1{margin:26px 0 10px;font-size:26px;line-height:1.3;text-wrap:balance}.hero h1 .lime{font-size:32px}
+.sub{margin-bottom:20px}.pl{margin-bottom:12px}.hero .of{margin-top:14px}
+@media(max-width:899px){.film{width:min(100%,48vh)}}
+@media(min-width:900px){.hero h1{margin-top:0}.hero h1 .lime{font-size:52px}}
+.of .miss{border:1px dashed #F87171;color:#FCA5A5;font-weight:800}
+</style></head><body>
+
+<div class="bz top">🎁 <b>₹6,294 bonuses FREE</b> ends in <b class="tm">15:00</b></div>
+<section class="dark hero"><div class="w">
+<div class="film"><video src="img/learn3d/hero.mp4" poster="img/learn3d/hero.jpg" autoplay muted loop playsinline></video></div>
+<h1>Clients pay <span class="lime">₹50,000+</span> for websites like this</h1>
+<p class="sub">Now you can build it with AI, <b>no coding</b></p>
+<p class="pl">Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></p>
+<a class="btn" href="#buy">Show Me How – ₹487 →</a>
+<div class="of"><div class="bz">🎁 Buy in <b class="tm">15:00</b> and get <b>₹6,294 bonuses FREE</b></div></div>
+</div></section>
+
+<section><div class="w">
+<span class="tag" style="color:#C2410C">📦 Your 3D Website Vault</span>
+<h2 style="margin-top:12px">Get instant access to your <span style="color:#C2410C">private learning portal</span></h2>
+<p style="font-weight:800;margin-bottom:6px">Open → Learn → Copy → Launch</p>
+<div class="card" style="border:2px solid var(--gold)"><b>⭐ Main course</b><p class="mut">Step-by-step 3D website system</p></div>
+<div class="card bz"><b>🎁 Bonuses</b><p class="mut">Prompts · Templates · Scripts · Pricing sheet · Checklist · Support</p></div>
+<ul class="t"><li>Instant access</li><li>Works on phone and laptop</li><li>Yours for life</li></ul>
+</div></section>
+
+<section class="dark"><div class="w">
+<span class="tag">The full AI stack</span>
+<h2 style="margin-top:12px">Learn the <span class="lime">whole system</span> of building it</h2><div class="step"><span class="n">1</span><div><b>Claude Code</b><span class="d" style="color:#B8C2E6">AI writes and edits your website</span></div></div><div class="step"><span class="n">2</span><div><b>Git repos</b><span class="d" style="color:#B8C2E6">Save your work and put it online</span></div></div><div class="step"><span class="n">3</span><div><b>Claude Skills</b><span class="d" style="color:#B8C2E6">Ready-made powers for better design</span></div></div><div class="step"><span class="n">4</span><div><b>Claude Connectors</b><span class="d" style="color:#B8C2E6">Link Claude to your other tools</span></div></div><div class="step"><span class="n">5</span><div><b>Google Flow / Higgsfield</b><span class="d" style="color:#B8C2E6">Create the 3D scroll videos</span></div></div>
+</div></section>
+
+<section data-bz><div class="w">
+<h2>🎁 6 bonuses worth <span style="color:#C2410C">₹6,294</span> – FREE today</h2>
+<p class="mut">You get the step-by-step 3D website guide, plus all of these with your purchase.</p><div class="card"><div class="row"><span><b style="color:#C2410C">Bonus 1</b><br>50 AI prompts for 3D scenes</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 2</b><br>3 website templates (real estate, interiors, resort)</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹2,999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 3</b><br>WhatsApp client pitch scripts</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 4</b><br>Pricing sheet: what to charge</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 5</b><br>Launch checklist</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹299</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 6</b><br>30 days email support</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row" style="border:0;font-size:18px"><b>Total bonus value</b><span><s class="mut">₹6,294</s> <b style="color:var(--green)">FREE</b></span></div></div><a class="btn" href="#buy">Get Guide + 6 Bonuses – ₹487 →</a></div></section>
+
+<section id="buy" class="dark price"><div class="w">
+<h2>Pre-launch offer</h2>
+<div class="hl"><b>₹50,000+</b><span>is what one such website can cost a business</span></div><p class="mut">Learn to make it for just ₹487</p>
+<div class="of"><div>Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></div>
+<div class="bz">🎁 Buy in <b class="tm">15:00</b> and get <b>₹6,294 bonuses FREE</b></div></div>
+<a class="btn" href="#buy">Lock My ₹487 Price →</a><p class="small mut" style="margin-top:10px">🔒 Secure Razorpay payment · UPI / Card</p>
+</div></section>
+
+<section><div class="w">
+<h2>4 simple steps. You just follow.</h2><div class="step"><span class="n">1</span><div><b>Make the scenes</b><span class="d">Paste our AI prompts to create your rooms and scroll video.</span></div></div><div class="step"><span class="n">2</span><div><b>Let Claude build it</b><span class="d">Copy-paste prompts that write the full page.</span></div></div><div class="step"><span class="n">3</span><div><b>Put it online</b><span class="d">Hosting and domain, click by click.</span></div></div><div class="step"><span class="n">4</span><div><b>Get a client</b><span class="d">Who to message, what to say, what to charge.</span></div></div>
+</div></section>
+
+<section><div class="w">
+<h2>Normal websites get ignored. <span class="lime">These get remembered.</span></h2>
+<p class="mut">The visitor scrolls and walks through the rooms, like a movie. Interior designers, builders and resorts can show their work in a way a plain page cannot.</p><div class="card"><ul class="t"><li>Win clients with a skill few freelancers offer</li><li>Give your own business a premium look</li></ul></div>
+<h2 style="margin-top:28px">This is for you if…</h2><div class="card"><ul class="t"><li>You are a student or freelancer who wants a skill to sell</li><li>You run a business and want this site for yourself</li><li>You make normal websites and want to charge more</li></ul></div><p class="small mut">This guide teaches a skill. We don't promise income; it depends on your effort and clients.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Questions</h2><details><summary>I don't know coding. Can I do it?</summary><p class="mut">Yes. Claude writes the code; you copy, paste and follow the steps.</p></details><details><summary>Do I need paid tools?</summary><p class="mut">Claude Code needs a paid Claude plan, and video tools may charge for more credits. The guide shows the cheapest way. These costs are not included in ₹487.</p></details><details><summary>When do I get it?</summary><p class="mut">Right after payment you get the access link on screen and by email.</p></details><details><summary>Laptop or phone?</summary><p class="mut">Read on phone, build on a laptop.</p></details>
+</div></section>
+
+<section class="price" style="padding-bottom:110px"><div class="w">
+<h2>Your first 3D website starts here</h2><p class="bz" style="margin-bottom:12px">🎁 Bonuses FREE for <b class="tm">15:00</b></p><a class="btn" href="#buy">Start Now – ₹487 →</a>
+</div></section>
+
+<div class="bar"><div class="w"><div><s>₹1,999</s> <b class="lime" style="font-size:20px">₹487</b><div class="small mut">pre-launch</div></div><a class="btn" href="#buy">Yes, Teach Me →</a></div></div>
+<script>window.PK_API="https://propertykit-pay.balasaiande.workers.dev";</script>
+<script>
+/* PropertyKit checkout: any cart -> exact Razorpay amount, no payment buttons.
+   Usage:  PK.buy(["kit","leads100"], {next:"upsell-leads.html", coupon:""})
+   Needs window.PK_API (Worker URL) set by the page. */
+(function () {
+  var API = window.PK_API || "";
+  function cookie(n) { var m = document.cookie.match("(^|; )" + n + "=([^;]*)"); return m ? decodeURIComponent(m[2]) : ""; }
+  function fb(type, name, data, id) { try { if (window.fbq) fbq(type, name, data, id ? { eventID: id } : undefined); } catch (e) {} }
+  function loadRzp() {
+    return new Promise(function (ok, bad) {
+      if (window.Razorpay) return ok();
+      var s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = ok; s.onerror = function () { bad(new Error("Could not load Razorpay")); }; document.head.appendChild(s);
+    });
+  }
+  function post(path, body) {
+    return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || d.error) throw new Error(d.error || "Server error"); return d; }); });
+  }
+  function savedAttr() { try { return JSON.parse(localStorage.getItem("pk_attr") || localStorage.getItem("lg_attr") || "{}"); } catch (e) { return {}; } }
+  /* pitch sheet: shows what the buyer gets + asks name/email/mobile (Razorpay would otherwise let them skip the email).
+     opt.pitch = {title, regular, price, bullets:[], bonus:"", cta, timerEnd: function->ms (0 = no timer), timerText} (all optional) */
+  function askBuyer(pitch) {
+    return new Promise(function (ok, no) {
+      pitch = pitch || {};
+      var sv = {}; try { sv = JSON.parse(localStorage.getItem("pk_buyer") || "{}"); } catch (e) {}
+      var inr = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
+      var inp = "width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 6px;border:1px solid #cfd4dc;border-radius:10px;font-size:16px;background:#fff;color:#111";
+      var h = "";
+      if (pitch.timerEnd) h += '<div class="pkt" style="display:none;background:#fff1e6;border:1px solid #ffc9a0;color:#b83c00;border-radius:10px;padding:6px 10px;margin:0 38px 8px 0;font-weight:700;font-size:13px"></div>';
+      if (pitch.title) h += '<div style="font-size:18px;font-weight:800;color:#0f172a;margin:0 0 8px;padding-right:36px;line-height:1.2">' + pitch.title + '</div>';
+      if (pitch.price) h += '<div style="border:1px solid #d6defa;background:#f3f6ff;border-radius:12px;padding:7px 12px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center">' +
+        '<div style="font-size:12px;color:#475569;line-height:1.35">' + (pitch.regular ? 'Regular <s style="color:#d32f2f;font-weight:700">' + inr(pitch.regular) + '</s> · ' : '') + '<b style="color:#0f172a">' + (pitch.priceNote || "One-time payment") + '</b></div>' +
+        '<div style="font-size:28px;font-weight:800;color:#2347f5;line-height:1">' + inr(pitch.price) + '</div></div>';
+      if (pitch.bullets && pitch.bullets.length) h += '<ul style="list-style:none;margin:0 0 8px;padding:0">' + pitch.bullets.map(function (x) { return '<li style="font-size:13px;color:#1f2937;margin:0 0 3px;padding-left:20px;position:relative;line-height:1.3"><span style="position:absolute;left:0;color:#10b981;font-weight:800">✓</span>' + x + '</li>'; }).join("") + '</ul>';
+      if (pitch.bonus) h += '<div style="border:2px dashed #f2b21c;background:#fffaf0;border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:13px;color:#1f2937">' + pitch.bonus + '</div>';
+      h += '<div style="background:#e8f8f1;border-radius:10px;padding:7px 10px;margin:0 0 8px;font-size:13px;color:#065f46;font-weight:700;line-height:1.3">Step 1 of 2 · Almost there! Fill in 3 quick details and your access is unlocked.</div>' +
+        '<input name="n" placeholder="Your name" autocomplete="name" style="' + inp + '"><input name="e" type="email" placeholder="Email (access is sent here)" autocomplete="email" style="' + inp + '"><input name="p" type="tel" placeholder="WhatsApp / mobile number" autocomplete="tel" style="' + inp + '">' +
+        '<div class="pkerr" style="color:#c00;font-size:12px;min-height:14px;line-height:14px"></div>' +
+        '<button type="submit" style="width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffd44d,#ffb000);color:#1b1300;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(255,176,0,.35)">' + (pitch.cta || "Continue to payment") + '</button>' +
+        '<div style="text-align:center;font-size:11px;color:#475569;margin:7px 0 0;line-height:1.35">Step 2: pay with UPI · GPay · PhonePe · Cards 🔒 Razorpay. Vault opens instantly.</div>';
+      var w = document.createElement("div");
+      w.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2147483000;display:flex;align-items:" + (innerWidth > 600 ? "center" : "flex-end") + ";justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
+      w.innerHTML = '<form style="background:#fff;border-radius:' + (innerWidth > 600 ? "18px" : "20px 20px 0 0") + ';padding:12px 14px 12px;max-width:420px;width:100%;box-sizing:border-box;max-height:97vh;overflow:auto;position:relative">' +
+        '<button type="button" class="pkx" aria-label="Close" style="position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#eef0f4;color:#333;font-size:18px;line-height:1">✕</button>' + h + '</form>';
+      document.body.appendChild(w);
+      var f = w.querySelector("form"); f.n.value = sv.name || ""; f.e.value = sv.email || ""; f.p.value = sv.phone || "";
+      var tm = null, tb = w.querySelector(".pkt");
+      function stop() { if (tm) clearInterval(tm); w.remove(); }
+      if (tb) { var tick = function () { var t = Math.ceil(((pitch.timerEnd() || 0) - Date.now()) / 1000); if (t <= 0) { tb.style.display = "none"; return; } tb.style.display = "block"; tb.textContent = (pitch.timerText || "🔥 Offer ends in") + " " + Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }; tick(); tm = setInterval(tick, 1000); }
+      w.querySelector(".pkx").onclick = function () { stop(); no(new Error("cancelled")); };
+      w.onclick = function (ev) { if (ev.target === w) { stop(); no(new Error("cancelled")); } };
+      f.onsubmit = function (ev) {
+        ev.preventDefault();
+        var n = f.n.value.trim(), e = f.e.value.trim(), ph = f.p.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+        var er = w.querySelector(".pkerr");
+        if (n.length < 2) return er.textContent = "Please enter your name";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return er.textContent = "Please enter a valid email";
+        if (ph.length !== 10) return er.textContent = "Please enter a 10-digit mobile number";
+        var b = { name: n, email: e, phone: ph };
+        try { localStorage.setItem("pk_buyer", JSON.stringify(b)); } catch (x) {}
+        stop(); ok(b);
+      };
+    });
+  }
+  var busy = false;
+  function buy(items, opt) {
+    opt = opt || {};
+    if (busy) return; busy = true;
+    var btn = opt.button; if (btn) { btn.dataset.txt = btn.innerHTML; btn.innerHTML = "Opening secure payment…"; btn.disabled = true; }
+    function reset() { busy = false; if (btn) { btn.innerHTML = btn.dataset.txt; btn.disabled = false; } }
+    askBuyer(typeof opt.pitch === "function" ? opt.pitch() : opt.pitch).then(function (by) {
+      return Promise.all([loadRzp(), post("/order", { items: items, coupon: opt.coupon || "", page: location.href.split("?")[0], fbp: cookie("_fbp"), fbc: cookie("_fbc"), attr: savedAttr(), buyer: by })]).then(function (r) { r.push(by); return r; });
+    })
+      .then(function (r) {
+        var o = r[1], by = r[2];
+        fb("track", "InitiateCheckout", { value: o.amount, currency: "INR", content_ids: items, content_type: "product", num_items: items.length });
+        var rz = new Razorpay({
+          key: o.key_id, order_id: o.order_id, amount: o.amount * 100, currency: "INR",
+          name: opt.brand || "PropertyKit", description: o.lines.map(function (l) { return l.name; }).join(" + "),
+          theme: { color: "#FFB800" }, prefill: { name: by.name, email: by.email, contact: by.phone }, notes: { name: by.name },
+          handler: function (res) {
+            post("/verify", { order_id: res.razorpay_order_id, payment_id: res.razorpay_payment_id, signature: res.razorpay_signature })
+              .then(function (v) {
+                if (v.ok) fb("track", "Purchase", { value: v.amount, currency: "INR", content_ids: v.items, content_type: "product" }, res.razorpay_payment_id);
+              })
+              .catch(function () {})
+              .then(function () {
+                var next = opt.next || o.thanks || "thank-you.html";
+                location.href = next + (next.indexOf("?") < 0 ? "?" : "&") + "pid=" + encodeURIComponent(res.razorpay_payment_id);
+              });
+          },
+          modal: { ondismiss: function () { reset(); fb("trackCustom", "CheckoutClosed", { value: o.amount, currency: "INR" }); } },
+        });
+        rz.on("payment.failed", function (e) { fb("trackCustom", "PaymentFailed", { value: o.amount, currency: "INR", reason: (e.error && e.error.reason) || "" }); });
+        rz.open();
+      })
+      .catch(function (e) { reset(); if (e && e.message === "cancelled") return; alert("Sorry, payment could not start: " + e.message + "\nPlease try again."); });
+  }
+  window.PK = { buy: buy };
+  /* auto-wire: <button data-pk-buy="kit,leads100" data-pk-next="upsell.html">  (+ checkboxes data-pk-addon="leads100") */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pk-buy]"); if (!b) return;
+    e.preventDefault();
+    var items = b.getAttribute("data-pk-buy").split(",").filter(Boolean);
+    document.querySelectorAll("[data-pk-addon]:checked").forEach(function (c) { items.push(c.getAttribute("data-pk-addon")); });
+    var cp = document.querySelector("[data-pk-coupon]");
+    buy(items, { next: b.getAttribute("data-pk-next"), coupon: cp ? cp.value.trim() : "", button: b });
+  });
+})();
+
+</script>
+<script>
+document.querySelectorAll('a.btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('last_product','3d-guide')}catch(x){}PK.buy([window.G3D_LATE?'guide3d-late':'guide3d'],{next:'Learn-3DScroll-Thanks.html',button:b,brand:'LeadROI',pitch:function(){var L=!!window.G3D_LATE;return{title:L?'3D Website Guide':'3D Website Guide + 6 Bonuses',regular:1999,price:487,priceNote:'One-time · lifetime access',cta:'Continue to Secure Payment →',timerText:'🎁 Free bonuses end in',timerEnd:function(){try{return L?0:+localStorage.getItem('g3d_end')}catch(x){return 0}},bullets:['Step-by-step course to build 3D scroll websites with AI','50 ready prompts + 3 templates','Vault opens instantly + emailed · 30 days help'],bonus:L?'':'🎁 <b>6 bonuses worth ₹6,294 FREE</b> if you buy before the timer ends'}}});});});
+var hb=document.querySelector('.hero .btn'),br=document.querySelector('.bar');addEventListener('scroll',function(){br.classList.toggle('on',hb.getBoundingClientRect().bottom<0);var t=document.querySelector('.top'),o=document.querySelector('.hero .of .bz');t&&o&&t.classList.toggle('on',o.getBoundingClientRect().bottom<0)},{passive:true});
+</script>
+<script>
+/* 15-minute bonus offer: same price and button after it ends, but no free bonuses. g3d_late tells the success page. */
+(function(){var end,now=Date.now();
+try{end=+localStorage.getItem('g3d_end');if(/[?&]timerreset=1/.test(location.search)){end=0;localStorage.removeItem('g3d_late')}if(!end){end=now+9e5;localStorage.setItem('g3d_end',end)}}catch(e){end=now+9e5}
+function late(){window.G3D_LATE=1;try{localStorage.setItem('g3d_late','1')}catch(e){}
+var h=document.querySelector('.hero .of .bz');if(h){var m=document.createElement('div');m.className='miss';m.textContent='⏰ You missed the free bonuses. Guide still ₹487.';h.parentNode.appendChild(m)}
+document.querySelectorAll('.bz,[data-bz]').forEach(function(x){x.remove()});
+var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace('Get Guide + 6 Bonuses','Get the Guide')}
+function tick(){var t=Math.ceil((end-Date.now())/1000);if(t<=0){clearInterval(iv);late();return}document.querySelectorAll('.tm').forEach(function(x){x.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2)})}
+var iv=setInterval(tick,1000);tick()})();
+</script>
+<script>
+/* ViewContent when the price offer is seen; ScrollDepth 50/90 */
+(function(){var C={content_category:'3d-scroll-guide'},o=document.getElementById('buy'),done={};
+if(o&&window.IntersectionObserver){var io=new IntersectionObserver(function(l){if(l[0].isIntersecting){io.disconnect();window.fbq&&fbq('track','ViewContent',{content_category:C.content_category,value:487,currency:'INR'})}},{threshold:.25});io.observe(o)}
+addEventListener('scroll',function(){var p=(scrollY+innerHeight)/document.body.scrollHeight*100;[50,90].forEach(function(d){if(p>=d&&!done[d]){done[d]=1;window.fbq&&fbq('trackCustom','ScrollDepth',{depth:d,content_category:C.content_category})}})},{passive:true})})();
+</script>
+</body></html>
