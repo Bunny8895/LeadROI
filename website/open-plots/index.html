@@ -316,7 +316,7 @@
 <dialog id="zoom"><img alt=""><button class="btn">Close</button></dialog>
 
 <script>
-  const WA_NUMBER = '919876543210'; // placeholder: confirm with client
+  const WA_NUMBER = '918121197099'; 
   const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   document.querySelectorAll('.wa-link').forEach((a) => (a.href = waLink('Hi, I am interested in an open plot at Sive Estates.')));
 
@@ -4639,5 +4639,20 @@ three/build/three.module.js:
    *)
 */
 </script>
-</body>
+<!--ENQ--><style>
+#enq{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;padding:20px;background:#000a;font-family:system-ui,sans-serif}
+#enq.on{display:grid}
+#enq div{background:#fff;color:#1d1d1f;border-radius:20px;max-width:380px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px #0006}
+#enq h3{font:700 21px/1.35 system-ui,sans-serif;margin:0 0 8px;color:#1d1d1f}
+#enq p{font:400 14px/1.5 system-ui,sans-serif;margin:0 0 18px;color:#555}
+#enq a,#enq button{display:block;width:100%;box-sizing:border-box;border:0;border-radius:40px;padding:13px;font:700 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#enq a{background:#1faf54;color:#fff;margin-bottom:8px}#enq button{background:#eee;color:#333}
+#enqFab{position:fixed;right:16px;bottom:16px;z-index:2147482000;width:56px;height:56px;border:0;border-radius:50%;background:#1faf54;font-size:26px;cursor:pointer;box-shadow:0 8px 24px #0005}
+</style>
+
+<div id="enq" role="dialog" aria-modal="true"><div><h3>Do you want a website like this for your business?</h3><p>This is a sample website. Tap yes to message us on WhatsApp.</p><a id="enqYes" href="https://wa.me/918121197099?text=Hi%2C%20I%20saw%20your%20Open%20Plots%20sample%20website%20and%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Yes, I want one</a><button type="button">Just looking</button></div></div>
+<script>(()=>{const box=document.getElementById('enq'),open=(e)=>{e.preventDefault();e.stopImmediatePropagation();box.classList.add('on')};
+addEventListener('click',(e)=>{const t=e.target.closest&&e.target.closest('a[href*="wa.me"],a.wa,.wa-link,#send,#enqFab');if(t&&t.id!=='enqYes')open(e)},true);
+addEventListener('submit',open,true);
+box.addEventListener('click',(e)=>{if(e.target===box||e.target.closest('button,a'))box.classList.remove('on')});})();</script><!--/ENQ--></body>
 </html>
