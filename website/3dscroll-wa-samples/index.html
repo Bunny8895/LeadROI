@@ -134,20 +134,20 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 </main>
 <div class="bar"><p>From <b>₹29,876</b> · 50% to start</p><a class="cta" data-wa><svg><use href="#chat"/></svg>Get my price on WhatsApp</a></div>
 <dialog id="ask" aria-label="Choose your plan"><button class="x" aria-label="Close">×</button>
-<h3>Get your price</h3>
+<h3>Schedule a meeting</h3>
 <p class="lab" data-g="plan">1. Choose your plan</p><div class="opts plans" data-k="plan">
 <button class="pm" data-v="Premium (₹49,876)"><small>★ RECOMMENDED</small>Premium<b>₹49,876</b><span>8 scenes · booking or payment · 3 change rounds</span></button>
 <button data-v="3D Scroll (₹29,876)">3D Scroll<b>₹29,876</b><span>4 scenes · WhatsApp button · 2 change rounds</span></button></div>
 <p class="lab" data-g="when">2. When do you want it?</p><div class="opts when" data-k="when"><button class="hot" data-v="This week">This week</button><button data-v="This month">This month</button><button class="meh" data-v="Just exploring">Just exploring</button></div>
 <p class="lab" data-g="ok">3. Payment</p><label class="tick"><input type="checkbox" id="agree"><span>I agree: 50% before work starts, 50% after the website goes live</span></label>
-<a class="cta" id="go" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>Continue to WhatsApp</a></dialog>
+<a class="cta" id="go" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>Schedule a meeting</a></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const car=$('.car'),slides=$$('.sl'),label=$('.nav span'),bar=$('.bar'),NUM='918121197099';
 const REF='W'+Math.random().toString(36).slice(2,6).toUpperCase();
 let cur=0,biz='',tried=false,timer,auto,endSeen=false;
 const A={};
-function wa(){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent('Hi LeadROI, I want a 3D scroll website.'+(biz?'\nMy business: '+biz:'')+(A.plan?'\nPlan: '+A.plan:'')+(A.when?'\nWhen: '+A.when:'')+(A.ok?'\nPayment: 50% before work, 50% after launch - Agreed':'')+'\nRef: '+REF)}
+function wa(){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent('Hi LeadROI, I want to schedule a meeting for a 3D scroll website.'+(biz?'\nMy business: '+biz:'')+(A.plan?'\nPlan: '+A.plan:'')+(A.when?'\nWhen: '+A.when:'')+(A.ok?'\nPayment: 50% before work, 50% after launch - Agreed':'')+'\nRef: '+REF)}
 function links(){$$('[data-wa]').forEach(a=>a.href=wa());const g=$('#go');if(g)g.href=wa()}
 const ask=$('#ask'),go=$('#go');
 $$('.bar [data-wa],#end [data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ask.showModal();lgEv('QuestionsOpened')}));
@@ -161,13 +161,13 @@ function barState(){bar.classList.toggle('on',(tried||scrollY>260)&&!endSeen)}
 function size(){const wide=innerWidth>=900,h=Math.round(Math.max(380,Math.min(innerHeight*(wide?.72:.55),600))),w=Math.round(Math.min(h*.5,innerWidth*.74,300));
  document.documentElement.style.setProperty('--w',w+'px');document.documentElement.style.setProperty('--h',h+'px');$$('.scr iframe').forEach(fit)}
 function fit(f){const b=f.parentNode,k=Math.min(1,b.clientWidth/390)||1,wide=b.clientWidth>390;f.style.width=wide?'100%':'390px';f.style.height=wide?'100%':b.clientHeight/k+'px';f.style.transform=wide?'none':'scale('+k+')'}
-function stop(sl){clearInterval(auto);sl.wanted=false;sl.go=null;const c=sl.querySelector('.cover');c.classList.remove('gone','live');c.querySelector('.tap span').textContent='Tap & scroll';const m=sl.querySelector('.mob');m.classList.remove('max');m.querySelector('.scr').innerHTML='';m.querySelectorAll('.full,.hint').forEach(x=>x.remove())}
-function start(sl){const m=sl.querySelector('.mob'),box=m.querySelector('.scr');if(box.firstChild)return;slides.forEach(x=>x!==sl&&stop(x));
+function stop(sl){clearInterval(auto);sl.wanted=false;sl.go=null;const c=sl.querySelector('.cover');c.classList.remove('gone','live');c.querySelector('.tap span').textContent='Tap & scroll';const m=sl.querySelector('.mob');m.classList.remove('max');document.body.style.overflow='';m.querySelectorAll('.full,.hint').forEach(x=>x.remove());if(sl.arm){c.classList.add('live');sl.arm()}}
+function start(sl){const m=sl.querySelector('.mob'),box=m.querySelector('.scr');if(box.firstChild)return;
  box.innerHTML='<div class="wait"><i></i>Opening live website…</div>';
  const f=document.createElement('iframe');f.title=sl.querySelector('h3').textContent;f.style.opacity=0;
  f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms');
  f.src=(location.pathname.startsWith('/site/')?'/site':'')+'/website/'+sl.dataset.demo+'/index.html';
- f.onload=()=>{f.style.opacity=1;box.querySelector('.wait')?.remove();const cover=m.querySelector('.cover');cover.classList.add('live');sl.go=()=>{sl.go=null;cover.classList.add('gone');
+ f.onload=()=>{f.style.opacity=1;box.querySelector('.wait')?.remove();const cover=m.querySelector('.cover');cover.classList.add('live');sl.arm=()=>{sl.go=()=>{sl.go=null;cover.classList.add('gone');
   const hint=document.createElement('span');hint.className='hint';hint.textContent='👆 Swipe up inside';
   const full=document.createElement('button');full.className='full';
   const label_=()=>full.textContent=m.classList.contains('max')?'✓ Done':'⛶ Full screen';label_();
@@ -176,9 +176,10 @@ function start(sl){const m=sl.querySelector('.mob'),box=m.querySelector('.scr');
   const win=f.contentWindow,quit=()=>{clearInterval(auto);hint.remove();};
   try{['touchstart','pointerdown','wheel'].forEach(n=>win.addEventListener(n,quit,{passive:true,once:true}));
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let n=0;auto=setInterval(()=>{win.scrollBy({top:3,behavior:'instant'});if(++n>220)clearInterval(auto)},30)}}catch(e){}
-  if(!tried){tried=true;barState();lgEv('ViewContent',{content_name:'sample-'+sl.dataset.demo})}};
-  if(sl.wanted)sl.go()};
+  if(!tried){tried=true;barState();lgEv('ViewContent',{content_name:'sample-'+sl.dataset.demo})}}};
+  sl.arm();if(sl.wanted)sl.go();next()};
  box.append(f);fit(f)}
+function next(){if(navigator.connection?.saveData)return;const n=slides.find(x=>!x.querySelector('.scr').firstChild);if(n)start(n)}
 slides.forEach((sl,i)=>sl.querySelector('.cover').onclick=()=>{if(i!==cur){centre(i);return}sl.wanted=true;if(sl.go)return sl.go();sl.querySelector('.tap span').textContent='Opening…';start(sl)});
 function centre(i,smooth=true){const x=slides[i];car.scrollTo({left:x.offsetLeft-(car.clientWidth-x.offsetWidth)/2,behavior:smooth?'smooth':'auto'});pick(i)}
 function pick(i){label.textContent='Sample '+(i+1)+' of '+slides.length;if(i===cur)return;stop(slides[cur]);cur=i;clearTimeout(timer);timer=setTimeout(()=>start(slides[cur]),350)}
