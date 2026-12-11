@@ -9,26 +9,349 @@ details{border:1px solid #E4E8F2;border-radius:12px;padding:12px;margin:8px 0}su
 .cp button{position:absolute;right:8px;top:8px}button{background:#FFC21A;border:0;border-radius:8px;padding:6px 14px;font-weight:800;cursor:pointer}.dl{display:block;width:100%;padding:13px;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #E4E8F2;padding:8px;text-align:left;vertical-align:top}.ck{list-style:none}
 @media print{header,nav,button,section{display:none}section.pr{display:block;border:0}}
+
+nav a{font-size:13px;padding:5px 10px}small{font-weight:400;color:#5B6478;font-size:13px}
+.see{background:#E8F7EE;border:1px solid #B6E3C7;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.stuck{background:#FFF4D6;border:1px solid #F0D58A;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.steps{list-style:none;counter-reset:s;padding:6px 0 0 0}.steps li{counter-increment:s;position:relative;padding:8px 8px 8px 44px;margin:6px 0;border-radius:10px;background:#F6F8FD}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:#0A1128;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.steps li.done{opacity:.55;text-decoration:line-through}.steps li input{position:absolute;right:10px;top:12px;width:18px;height:18px}
+.steps li{padding-right:38px}.steps li .cp{margin-right:-30px}
+code{background:#EEF1F8;padding:1px 6px;border-radius:5px;font-size:13px}
+#pg{position:sticky;top:0;height:4px;background:#1c2a5c;z-index:5}#pg i{display:block;height:100%;width:0;background:#FFC21A;transition:width .3s}
+a.dl{text-decoration:none}a.dl button{pointer-events:none}
 </style></head><body>
-<header><h1>📦 3D Website Vault</h1><p>Open → Learn → <b>Copy → Launch</b></p></header>
-<nav><a href="#course">Course</a><a href="#prompts">Prompts</a><a href="#templates">Templates</a><a href="#scripts">Scripts</a><a href="#pricing">Pricing</a><a href="#checklist">Checklist</a><a href="#support">Support</a></nav><main><section id=course><h3>⭐ Main course</h3><details><summary>Lesson 1 · Setup (about 20 minutes)</summary><ol><li>Take a Claude paid plan at claude.ai (Claude Code needs it). This cost is not part of your purchase.</li><li>Download the Claude desktop app from claude.ai/download and sign in. Open the <b>Code</b> tab.</li><li>Create a free account at github.com and install Git from git-scm.com.</li><li>Make a folder called <b>my-3d-site</b> on your laptop and open it in the Code tab.</li></ol></details><details><summary>Lesson 2 · Make the scenes (Google Flow / Higgsfield)</summary><ol><li>Generate 1 still image first, using an image prompt from the prompt library.</li><li>Open Google Flow (labs.google/flow) or Higgsfield, upload the image and use it as the first frame.</li><li>Paste a camera-move prompt. Ask for a slow, steady forward move with no cuts.</li><li>Make 2 or 3 clips; use the last frame of one as the first frame of the next so they join.</li><li>Download, join them in any free editor and save as <b>scene.mp4</b> in your folder.</li></ol><p class=m>Tool plans, credits and screens change often. Check the price on the tool before generating.</p></details><details><summary>Lesson 3 · Build it with Claude Code</summary><ol><li>Copy the master prompt below, fill the [brackets] and paste it into the Code tab.</li><li>Open the preview. Ask for changes in plain English, one at a time.</li><li>Check it at phone size before you show anyone.</li></ol><div class="cp"><button onclick="cp(this)">Copy</button><pre>Build a one-page 3D scroll website for my business.
-Business: [NAME], [what you do], [city].
-WhatsApp number: [91XXXXXXXXXX].
-I have a video file called scene.mp4 in this folder (a slow camera walk through the space).
-Requirements:
-- The video stays full screen and plays forward and backward as the visitor scrolls (not autoplay).
-- 5 short text sections appear over it, one at a time: [list your 5 headings].
-- A WhatsApp button that is always visible.
-- Works smoothly on mobile. Re-encode the video with a keyframe on every frame, 720p, under 8 MB, so scrolling is smooth.
-- Show a poster image while the video loads.
-Make index.html and show me the preview.</pre></div></details><details><summary>Lesson 4 · Save and publish with Git</summary><ol><li>Paste the first prompt below. Claude creates the repository and pushes your files (approve the GitHub sign-in yourself).</li><li>In GitHub: repository &gt; Settings &gt; Pages &gt; Branch: main &gt; Save. Your site gets a free link in a few minutes.</li><li>To use your own domain, buy it from any registrar and paste the second prompt.</li></ol><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make this folder a git repository, create a public GitHub repository called my-3d-site and push everything. Tell me each step I must do myself.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Connect my domain [yourdomain.com] to this GitHub Pages site. Give me the exact DNS records to add, then check they work.</pre></div></details><details><summary>Lesson 5 · Claude Skills (better design)</summary><ol><li>A skill is a saved instruction Claude follows every time. Paste the prompt below to create your own.</li><li>Next time, just say: use my premium-3d-site skill for a new client.</li></ol><div class="cp"><button onclick="cp(this)">Copy</button><pre>Create a Claude skill called premium-3d-site from how we built this website: the folder structure, video scroll technique, mobile rules, fonts, spacing and a final quality checklist.</pre></div></details><details><summary>Lesson 6 · Claude Connectors</summary><ol><li>In Claude: Settings &gt; Connectors. Connect only what you need (for example Google Drive for client photos).</li><li>Review what each connector can access before approving.</li><li>Then ask: <i>Get the client photos from my Drive folder [name] and use them on the site.</i></li></ol></details><details><summary>Lesson 7 · Get your first client</summary><ol><li>Pick one niche: interior designers, builders or resorts.</li><li>Make one demo for a business like theirs.</li><li>Send a screen recording of the demo on WhatsApp, with a short message from the pitch scripts.</li><li>Agree the price and take an advance before starting. Results depend on your effort; no income is guaranteed.</li></ol></details></section><section id=prompts><h3>Bonus 1 · 50 AI prompts</h3><details><summary>Image prompts (12)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a luxury living room with a travertine wall, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a modern modular kitchen with a marble island, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a calm master bedroom with warm cove lights, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a spa bathroom with an onyx wall and stone tub, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a villa entrance with tall wooden doors at dusk, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a resort infinity pool facing green hills, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a farmhouse verandah in morning mist, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a premium apartment balcony over a city at sunset, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a jewellery showroom with glass displays, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a boutique cafe with plants and soft daylight, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a modern gym with dramatic strip lights, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a dental clinic reception in white and oak, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div></details><details><summary>Camera-move prompts for video (8)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow steady dolly forward into the room, level horizon, no cuts, no people.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Smooth walk through the doorway into the next space, constant speed, no cuts.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Gentle orbit 30 degrees to the right around the centre of the room.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow crane up from floor level to eye level, revealing the whole space.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Push in slowly toward the main feature wall until it fills the frame.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Glide sideways left, foreground objects passing for depth.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Drone-style descent from above the property down to the entrance.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow pull back from a detail to reveal the full room.</pre></div></details><details><summary>Look and mood add-ons (8)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: warm golden hour light. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: soft overcast daylight. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: moody evening lamps. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: bright airy morning. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: dark luxury with gold accents. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: minimal Japanese calm. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: tropical resort feel. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: Indian contemporary with brass and teak. Keep the same layout and materials in every shot.</pre></div></details><details><summary>Website polish prompts for Claude (10)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the headings fade and rise as each section enters.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the hero text bigger and keep it readable on bright frames.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a thin progress bar at the top that follows scrolling.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the WhatsApp message prefilled with the business name.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Check the page at 360px width and fix anything that overflows.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the first screen load in under 2 seconds on mobile data.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a simple enquiry section with name, phone and a WhatsApp send button.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add Open Graph title and image so WhatsApp shows a nice preview.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a gallery section with 6 photos that load only when needed.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Review this page like a picky client and fix the 5 weakest things.</pre></div></details><details><summary>Niche starter prompts (12)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a interior design studio website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a builder website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a resort website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a farmhouse venue website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a architect website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a furniture store website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a modular kitchen maker website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a jewellery shop website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a cafe website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a gym website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a dental clinic website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a wedding planner website, plain English, with a WhatsApp call to action.</pre></div></details></section><section id=templates><h3>Bonus 2 · 3 website templates</h3><button class=dl onclick="dl('real-estate')">⬇ Real estate template</button><button class=dl onclick="dl('interiors')">⬇ Interiors template</button><button class=dl onclick="dl('resort')">⬇ Resort template</button><p class=m>Open the file in the Code tab, add your scene.mp4 beside it, then ask Claude to change names, text and colours. Without a video it shows colour scenes.</p></section><section id=scripts><h3>Bonus 3 · WhatsApp pitch scripts</h3><h4>First message</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], I saw [Business] and your work looks great. I made a short sample of how your website could feel when someone scrolls through your space. May I send it?</pre></div><h4>After they say yes</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Here is the sample (video). It works on mobile and has a WhatsApp button for enquiries. Would you like one with your own photos?</pre></div><h4>Price question</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>It is Rs [amount] for the full website with your photos. 50% to start, 50% after launch. Delivery in [days] days.</pre></div><h4>Too expensive</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>I understand. I can do a smaller version with 3 scenes for Rs [amount] and add more later.</pre></div><h4>Follow-up after 2 days</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], just checking if you saw the sample. Happy to answer any questions.</pre></div><h4>Last follow-up</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], I will close this for now. Message me any time you want your website upgraded.</pre></div></section><section id=pricing><h3>Bonus 4 · Pricing sheet</h3><table><tr><th>Package</th><th>Includes</th><th>Suggested start</th></tr>
+<header><h1>📦 3D Website Vault</h1><p>Install → Build → <b>Publish → Get clients</b></p></header>
+<nav><a href="#start">Start</a><a href="#m1">1 Install</a><a href="#m2">2 First chat</a><a href="#m3">3 Go live</a><a href="#m4">4 Project 1</a><a href="#m5">5 Project 2</a><a href="#m6">6 Project 3</a><a href="#m7">7 Client-ready</a><a href="#m8">8 Client</a><a href="#templates">Templates</a><a href="#prompts">Prompts</a><a href="#scripts">Pitch</a><a href="#pricing">Pricing</a><a href="#checklist">Checklist</a><a href="#support">Support</a></nav><div id=pg><i></i></div><main><section id=start>
+<h3>👋 Start here</h3>
+<p><b>Goal:</b> by the end you will have <b>your own animated website live on the internet</b>, and you will know how to make more for clients. You do not need to know coding. You do not need to know anything about "the cloud". Claude writes the code. You follow the steps, copy the prompts and check the pictures.</p>
+<table>
+<tr><th>Module</th><th>You will</th><th>Time</th></tr>
+<tr><td><a href="#m1">1 · Install</a></td><td>Set up Claude, Git and GitHub</td><td>45 min</td></tr>
+<tr><td><a href="#m2">2 · First chat</a></td><td>Make a simple page and change it by talking</td><td>20 min</td></tr>
+<tr><td><a href="#m3">3 · Go live</a></td><td>Put it on the internet. <b>Your first link</b></td><td>20 min</td></tr>
+<tr><td><a href="#m4">4 · Project 1</a></td><td>Scroll-video website (Plot to Home)</td><td>1–2 hrs</td></tr>
+<tr><td><a href="#m5">5 · Project 2</a></td><td>3D website with enquiry form (Open Plots)</td><td>1–2 hrs</td></tr>
+<tr><td><a href="#m6">6 · Project 3</a></td><td>3D walk-in store (Jewellery)</td><td>2–3 hrs</td></tr>
+<tr><td><a href="#m7">7 · Client-ready</a></td><td>Phone check, own domain, updating the live link</td><td>1 hr</td></tr>
+<tr><td><a href="#m8">8 · First client</a></td><td>Who to message, what to say, what to charge</td><td>30 min</td></tr>
+</table>
+<p class=m>Do the modules in order. Tick each step as you finish it (your ticks are saved on this device).</p>
+<div class=see><b>See our three finished samples first</b> (this is what you will learn to build):<br>
+<a href="https://leadroi.in/website/plot-to-home/" target=_blank rel=noopener>Plot to Home</a> · <a href="https://leadroi.in/website/open-plots/" target=_blank rel=noopener>Open Plots</a> · <a href="https://leadroi.in/website/jewellery-store/" target=_blank rel=noopener>Jewellery Store</a><br>
+Open them on your phone and scroll. In the 3D store, scroll to walk in, tap a "+" on a product, and press "Paid".</div>
+<h4>What it costs you (not included in your purchase)</h4>
+<ul>
+<li><b>Claude paid plan</b> (needed for Claude Code). Check the price at claude.ai/pricing.</li>
+<li><b>GitHub, Git</b>: free.</li>
+<li><b>Video tools</b> (only for Project 1 with your own video): may charge credits. You can finish the whole course with our ready video first.</li>
+<li><b>Own domain</b> (optional): about one year's fee from any registrar. A free link works without it.</li>
+</ul>
+<h4>3 safety rules</h4>
+<ul>
+<li>Never type your passwords or card numbers into the Claude chat. Sign-in screens open in your browser; you type there.</li>
+<li>Claude asks permission before it does things. Read the question, then approve only what makes sense. If unsure, ask Claude: "What will this do?"</li>
+<li>Your first projects use made-up names. Never invent reviews or prices for a real client.</li>
+</ul>
+</section>
+
+<section id=m1>
+<h3>Module 1 · Install everything <small>(Windows and Mac)</small></h3>
+<p>You install four free or paid things, once. After this you never repeat it.</p>
+
+<details open><summary>1.1 · Claude account and plan</summary>
+<ol class=steps>
+<li>Open <b>claude.ai</b> in your browser and sign up with your email or Google account.</li>
+<li>Choose a paid plan from the pricing page (Claude Code needs one). Pay on the page. Do not share card details with anyone else.</li>
+</ol>
+<div class=see>✅ You should see: the Claude chat screen with your name at the bottom left.</div>
+</details>
+
+<details><summary>1.2 · Claude desktop app and the Code tab</summary>
+<ol class=steps>
+<li>Go to <b>claude.ai/download</b>. Download the app for your laptop (Windows or Mac) and install it like any other app.</li>
+<li>Open the app and sign in with the same account.</li>
+<li>At the top you will see tabs. Click <b>Code</b>. This is where you will build websites.</li>
+</ol>
+<div class=see>✅ You should see: a screen asking you to choose a folder to work in.</div>
+<div class=stuck>🛠 Stuck? Windows asks "Do you want to allow this app to make changes?" Click <b>Yes</b>. If the Code tab is missing, update the app (menu → check for updates) and confirm your plan is paid.</div>
+</details>
+
+<details><summary>1.3 · Git (saves your work and sends it to the internet)</summary>
+<p>Git is a free helper program. You install it and then never open it yourself. Claude uses it for you.</p>
+<ol class=steps>
+<li><b>Windows:</b> go to <b>git-scm.com</b>, click Download for Windows, open the file and keep clicking <b>Next</b> (leave every default), then <b>Install</b>, then <b>Finish</b>.</li>
+<li><b>Mac:</b> open the app called Terminal, type <code>git --version</code> and press Enter. If a box offers to install developer tools, click Install.</li>
+<li>Close and reopen the Claude app so it finds Git.</li>
+</ol>
+<div class=see>✅ Check: in the Code tab, type <i>"Is Git installed? Tell me the version."</i> Claude answers with a version number.</div>
+</details>
+
+<details><summary>1.4 · GitHub account (your free website home)</summary>
+<p>GitHub is a free website that stores your work and can show it as a live website.</p>
+<ol class=steps>
+<li>Go to <b>github.com</b> and click Sign up. Use your email, a password you will remember and a username. <b>Your username becomes part of your website link</b>, so choose something simple (for example <i>ravi-designs</i>).</li>
+<li>Check your email, type the code GitHub sends and finish the sign-up.</li>
+<li>Write down your username and password in a safe place.</li>
+</ol>
+<div class=see>✅ You should see: your GitHub home screen with your username at the top right.</div>
+</details>
+
+<details><summary>1.5 · Your work folder</summary>
+<ol class=steps>
+<li>On your laptop, open Documents and make a new folder called <b>my-websites</b>.</li>
+<li>In the Claude app, open the <b>Code</b> tab and choose this folder.</li>
+<li>Inside it, you will keep one folder for each website.</li>
+</ol>
+</details>
+<div class=see>🎉 Module 1 done. You now have everything installed.</div>
+</section>
+
+<section id=m2>
+<h3>Module 2 · Your first 20 minutes with Claude</h3>
+<p>You will talk to Claude in plain English and watch it build a page. This is the whole skill: <b>ask clearly, look, ask for a change</b>.</p>
+<details open><summary>2.1 · Make a simple page</summary>
+<ol class=steps>
+<li>In the Code tab, with the <b>my-websites</b> folder chosen, copy the prompt below and paste it into the message box. Press Enter.</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Make a folder called first-site. Inside it make index.html: a simple one-page website for a made-up business called "Sunrise Interiors" in Hyderabad. It needs a big heading, 3 short sections (what we do, our work, contact), a green WhatsApp button that is always visible (use the number 91XXXXXXXXXX for now) and a clean modern look. Then show me a preview.</pre></div>
+<ol class=steps start=2>
+<li>Claude will ask permission to create files. Read it and click <b>Allow</b>.</li>
+<li>A preview of your page opens beside the chat.</li>
+</ol>
+<div class=see>✅ You should see: your page with the heading, three sections and a green button.</div>
+</details>
+<details><summary>2.2 · Change it by talking</summary>
+<p>Try these one at a time. Look at the preview after each.</p>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the main colour to deep green and gold.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the heading bigger and add a short line under it: "Homes that feel like you".</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Check this page at phone size and fix anything that looks wrong.</pre></div>
+<div class=stuck>🛠 Not what you wanted? Say what is wrong in plain words, for example "the text is too small" or "undo the last change". Claude can undo.</div>
+</details>
+<details><summary>2.3 · The 4 habits of a good prompt</summary>
+<table>
+<tr><th>Habit</th><th>Example</th></tr>
+<tr><td>Say <b>what</b> and <b>for whom</b></td><td>"A website for a jewellery shop in Hyderabad"</td></tr>
+<tr><td>Say <b>what must be there</b></td><td>"WhatsApp button, 5 sections, works on phone"</td></tr>
+<tr><td><b>One change</b> at a time</td><td>"Make the heading bigger" (not 10 changes together)</td></tr>
+<tr><td>Ask Claude to <b>check</b></td><td>"Check at phone size and fix problems"</td></tr>
+</table>
+</details>
+<div class=see>🎉 Module 2 done. You can now build and change a page by talking.</div>
+</section>
+
+<section id=m3>
+<h3>Module 3 · Put it on the internet (your first live link)</h3>
+<p>Your page is only on your laptop. Now we send it to GitHub, which shows it to the world for free. A page on the internet is called "live".</p>
+<details open><summary>3.1 · Send your page to GitHub</summary>
+<ol class=steps>
+<li>Paste this prompt in the Code tab:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Turn the first-site folder into a git repository, create a public GitHub repository called first-site, and push everything to it. Tell me each step I have to do myself.</pre></div>
+<ol class=steps start=2>
+<li>Claude will say it needs you to sign in to GitHub. A browser window opens. <b>Sign in there yourself</b> and click Authorize. Never type your password into the Claude chat.</li>
+<li>Claude will confirm the files are pushed.</li>
+</ol>
+<div class=see>✅ You should see: on github.com, a repository called <b>first-site</b> with your index.html inside.</div>
+<div class=stuck>🛠 Stuck? Paste the red error text into Claude and write: "Fix this and continue."</div>
+</details>
+<details><summary>3.2 · Turn on the live link (GitHub Pages)</summary>
+<ol class=steps>
+<li>On github.com open your <b>first-site</b> repository.</li>
+<li>Click <b>Settings</b> (top menu) → <b>Pages</b> (left menu).</li>
+<li>Under "Branch" choose <b>main</b> and the folder <b>/ (root)</b>. Click <b>Save</b>.</li>
+<li>Wait 2 minutes, refresh the Pages screen. A box appears: "Your site is live at …".</li>
+<li>Click the link. <b>This is your first live website.</b> Open it on your phone too.</li>
+</ol>
+<p class=m>Your link looks like <code>https://yourusername.github.io/first-site/</code>.</p>
+<div class=see>✅ You should see: your Sunrise Interiors page on the internet.</div>
+<div class=stuck>🛠 "404 not found"? Wait 5 more minutes. Make sure the file is called exactly <b>index.html</b> and the branch is <b>main</b>.</div>
+</details>
+<details><summary>3.3 · Change it and update the same link</summary>
+<ol class=steps>
+<li>Ask Claude for a change, for example: <i>Change the heading to "Interiors for modern homes".</i></li>
+<li>Then paste: </li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Save this change and push it to GitHub so the live website updates.</pre></div>
+<ol class=steps start=3>
+<li>Wait 1–2 minutes and refresh your live link. The change is there. <b>The link never changes</b>, so anyone who has it always sees the newest version.</li>
+</ol>
+</details>
+<div class=see>🎉 Module 3 done. You can build, publish and update. Everything after this is just better websites.</div>
+</section>
+
+<section id=m4>
+<h3>Module 4 · Project 1: Scroll-video website (Plot to Home)</h3>
+<p><b>What you build:</b> a website where a video plays forward and backward as the visitor scrolls: an empty plot slowly becomes a finished home. <a href="https://leadroi.in/website/plot-to-home/" target=_blank rel=noopener>See the finished sample</a>.</p>
+<p class=m>Level: easy. You start from our template, so you do not begin from nothing.</p>
+<details open><summary>4.1 · Get the template</summary>
+<ol class=steps>
+<li>Go to the <a href="#templates">Templates</a> section below and download <b>plot-to-home.zip</b>.</li>
+<li>Right-click the file → <b>Extract All</b>. Move the <b>plot-to-home</b> folder into your <b>my-websites</b> folder.</li>
+<li>In the Code tab, paste:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Read the CLAUDE.md in the plot-to-home folder. Then show me a preview of this website.</pre></div>
+<div class=see>✅ You should see: the scroll website. Scroll and the home is built.</div>
+</details>
+<details><summary>4.2 · Make it yours (a made-up business first)</summary>
+<p>Change the business, text and colours. One prompt each:</p>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>In plot-to-home, change the business name from "Aurelia Homes" to "[YOUR NAME] Builders" everywhere, including the footer. Keep the made-up demo note in the footer.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the 8 scroll captions to suit a [builder / interior designer / farmhouse developer]. Keep each caption to one short heading and one line.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the gold accent colour to [your colour]. Check phone size.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Set the WhatsApp number to [91 + your 10 digit number].</pre></div>
+</details>
+<details><summary>4.3 · Use your own video (optional, after you are comfortable)</summary>
+<p>The template comes with our video. To use your own you make a video of a space, then Claude turns it into the scroll pictures.</p>
+<ol class=steps>
+<li><b>Make one still image.</b> Open Google Flow (labs.google/flow) or Higgsfield. Paste an image prompt from the <a href="#prompts">Prompt library</a>.</li>
+<li><b>Make the clip.</b> Use the image as the first frame and paste a camera-move prompt ("slow steady forward move, no cuts"). Make 2–3 clips and use the last frame of each as the first frame of the next.</li>
+<li>Join the clips in a free editor (for example CapCut or Clipchamp). Save as <b>scene.mp4</b>, upright (9:16), about 20–30 seconds.</li>
+<li>Put it in the plot-to-home folder (replace our scene.mp4). Then paste:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>I replaced scene.mp4 in plot-to-home with my own video. Read CLAUDE.md. Install ffmpeg if needed (tell me the command and wait for my OK), turn the video into the numbered pictures in the frames folder at 18 per second, 720 wide, update FRAME_COUNT, set CUTS to empty, and set each caption time (data-t) to fit my video. Then preview.</pre></div>
+<p class=m>Tool plans, credits and screens change often. Check the price on the tool before generating.</p>
+<div class=stuck>🛠 Page stays on 0%? Ask Claude: "The loading screen is stuck. Check that the frames folder matches FRAME_COUNT."</div>
+</details>
+<details><summary>4.4 · Publish it</summary>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Make plot-to-home a git repository, create a public GitHub repository called plot-to-home, push it, and tell me exactly what to click to switch on GitHub Pages.</pre></div>
+<p>Then do Module 3.2 for this repository. Your link: <code>https://yourusername.github.io/plot-to-home/</code></p>
+</details>
+<div class=see>🎉 Project 1 done. Website no. 1 is live.</div>
+</section>
+
+<section id=m5>
+<h3>Module 5 · Project 2: 3D website with enquiry form (Open Plots)</h3>
+<p><b>What you build:</b> a real 3D world (plots, roads, a moving camera) with sections, details and a form that sends the visitor's enquiry to WhatsApp. <a href="https://leadroi.in/website/open-plots/" target=_blank rel=noopener>See the finished sample</a>.</p>
+<p class=m>Level: medium. No video needed: the 3D scene is made in code.</p>
+<details open><summary>5.1 · Get the template and preview it</summary>
+<ol class=steps>
+<li>Download <b>open-plots.zip</b> from <a href="#templates">Templates</a>, extract it and move the folder into <b>my-websites</b>.</li>
+<li>Paste in the Code tab:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Read the CLAUDE.md in the open-plots folder, then preview the website. Do not read the whole scene.js file; search inside it.</pre></div>
+<div class=see>✅ You should see: a 3D layout of plots. Scroll to move through it.</div>
+</details>
+<details><summary>5.2 · Make it a real business site</summary>
+<p>Use your own made-up project, or a real client's with their approval.</p>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>In open-plots, change the project name, the city, the number of plots, the plot sizes and the price lines to these (made-up) details: [write your details]. Do not change any 3D code.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Set the WhatsApp number to [91XXXXXXXXXX]. Make the enquiry form send name, phone and plot size in the WhatsApp message.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Add an "About us" section and a "Why us" section with 3 points, in the same style as the other sections.</pre></div>
+<div class=stuck>🛠 Something broke? Say: "Undo your last change" or "The page is blank, find the error and fix it."</div>
+</details>
+<details><summary>5.3 · Publish it</summary>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Make open-plots a git repository, create a public GitHub repository called open-plots, push it, and tell me what to click to switch on GitHub Pages.</pre></div>
+</details>
+<div class=see>🎉 Project 2 done. Website no. 2 is live.</div>
+</section>
+
+<section id=m6>
+<h3>Module 6 · Project 3: 3D walk-in store (Jewellery)</h3>
+<p><b>What you build:</b> a 3D shop. The visitor scrolls and walks in; a guide welcomes them and shows designs; they tap products, see details, add to cart and press "Paid"; the guide thanks them and they walk out. Below it is a normal website with shop and visit form. <a href="https://leadroi.in/website/jewellery-store/" target=_blank rel=noopener>See the finished sample</a>.</p>
+<p class=m>Level: advanced. You do not build the 3D shop from nothing: you start from ours and change it into <b>your client's store</b>. This is exactly what clients pay most for.</p>
+<details open><summary>6.1 · Get the template and preview it</summary>
+<ol class=steps>
+<li>Download <b>jewellery-store.zip</b> from <a href="#templates">Templates</a>, extract it, move it into <b>my-websites</b>.</li>
+<li>Paste:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Read the CLAUDE.md in the jewellery-store folder, then preview the website. Do not read the whole assets/app.js; search inside it.</pre></div>
+<div class=see>✅ You should see: a brand cover and a progress bar, then the store. Scroll to walk in.</div>
+<div class=stuck>🛠 Loading takes a while the first time (about 3 MB). Wait for the cover to finish.</div>
+</details>
+<details><summary>6.2 · Change the brand and products</summary>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>In jewellery-store, change the brand name from "Mutyala House" to "[NAME]" everywhere (page title, header, 3D sign boards, footer). Keep the "sample website" note.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the six products in the 3D store and in the shop section to these made-up items: [name, price, weight for each]. Keep the same photos for now.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the guide's spoken lines to suit [a saree shop / a furniture store / a sweet shop]. Keep them short and warm.</pre></div>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Change the colours of the store wall and the website gold to [colours]. Check phone size.</pre></div>
+</details>
+<details><summary>6.3 · Use your client's product photos</summary>
+<ol class=steps>
+<li>Ask the client for clear photos on a plain background. Make sure they allow you to use them.</li>
+<li>Put the photos in a folder called <b>new-photos</b> inside jewellery-store.</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Replace the product photos in jewellery-store/assets with the photos in the new-photos folder, in this order: [list]. Keep the same file names, resize them to about 700 pixels wide, and keep them sharp.</pre></div>
+<p class=m>If the client has no photos, create them with an AI image tool and write "concept images" in the footer.</p>
+</details>
+<details><summary>6.4 · Payment: what is real and what is a demo</summary>
+<p>The "Paid" button is a <b>demo</b>: it shows the thank-you scene but takes no money. When a client wants real payment, use a payment link from Razorpay (the client creates it in their own account) and ask Claude: <i>"Make the Pay button open this Razorpay payment link: [link]."</i> Never paste secret keys into the chat.</p>
+</details>
+<details><summary>6.5 · Publish it</summary>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Make jewellery-store a git repository, create a public GitHub repository called jewellery-store, push it, and tell me what to click to switch on GitHub Pages.</pre></div>
+<div class=stuck>🛠 Slow on a phone? Ask: "Make the page load faster on phones without making the picture worse."</div>
+</details>
+<p class=m>The 3D people in this template are Microsoft Rocketbox avatars (MIT licence). Keep the PEOPLE-LICENSE.md file in the folder.</p>
+<div class=see>🎉 Project 3 done. You can now build a 3D walk-in store.</div>
+</section>
+
+<section id=m7>
+<h3>Module 7 · Make it ready for a client</h3>
+<details open><summary>7.1 · The 5 checks before you send a link</summary>
+<ol class=steps>
+<li>Open it on a real phone, on mobile data (not only Wi-Fi). Does it open in a few seconds?</li>
+<li>Scroll the whole page. Does it stay smooth?</li>
+<li>Tap every button, especially WhatsApp. Does it open the <b>client's</b> number?</li>
+<li>Read every word. Is the name, address and spelling correct?</li>
+<li>Ask Claude: <i>"Review this page like a picky client and fix the 5 weakest things."</i></li>
+</ol>
+</details>
+<details><summary>7.2 · Give it the client's own name (domain)</summary>
+<ol class=steps>
+<li>Buy a domain (for example clientname.in) from any registrar. The client should own it in their name.</li>
+<li>Paste this prompt. Claude gives you the exact settings to add at the registrar:</li>
+</ol>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Connect my domain [yourdomain.com] to this GitHub Pages site. Give me the exact DNS records to add at my registrar, click by click, then check they work and that https is on.</pre></div>
+<p class=m>A domain can take from minutes to a day to start working.</p>
+</details>
+<details><summary>7.3 · Update the same link later</summary>
+<p>A client will ask for changes. Ask Claude, preview, then paste: <i>"Save this change and push it to GitHub so the live website updates."</i> The link stays the same, so the client never has to change it on cards or ads.</p>
+</details>
+<details><summary>7.4 · Save your method as a skill</summary>
+<p>A skill is a saved instruction that Claude follows every time. After your first project paste this once:</p>
+<div class="cp"><button onclick="cp(this)">Copy</button><pre>Create a Claude skill called premium-3d-site from how we built this website: the folder structure, scroll technique, mobile rules, fonts, spacing and a final quality checklist.</pre></div>
+<p>Next time say: <i>use my premium-3d-site skill for a new client.</i></p>
+</details>
+<details><summary>7.5 · Connectors (use the client's files)</summary>
+<p>In Claude, open Settings → Connectors. Connect only what you need, for example Google Drive for client photos, and review what each connector can see before you approve. Then ask: <i>"Get the client photos from my Drive folder [name] and use them on the site."</i></p>
+</details>
+<div class=see>🎉 Module 7 done. Your work now looks professional.</div>
+</section>
+
+<section id=m8>
+<h3>Module 8 · Get your first client</h3>
+<ol class=steps>
+<li><b>Pick one niche</b> you understand: builders, interior designers, jewellers, resorts or clinics.</li>
+<li><b>Use the matching project as your sample</b>: plots and builders → Projects 1 and 2; shops → Project 3. Change the name to a business like theirs.</li>
+<li><b>Find 20 businesses</b> in that niche in your city (Instagram and Google Maps). Look for ones with weak websites.</li>
+<li><b>Send the first message</b> from <a href="#scripts">Pitch scripts</a>, then a screen recording of your sample. Do not send 10 links.</li>
+<li><b>Agree the price</b> using the <a href="#pricing">Pricing sheet</a>, take 50% advance, and then build.</li>
+<li><b>Deliver with the checklist</b>, take the final payment and hand over the files.</li>
+</ol>
+<p class=m>This course teaches a skill. We do not promise income; results depend on your effort, your city and your clients.</p>
+</section>
+
+<section id=templates>
+<h3>⬇ Templates (3 ready websites)</h3>
+<p>Each is a complete website, made-up names, with a CLAUDE.md that tells Claude how to edit it. Our enquiry pop-up and WhatsApp number are removed; add your own.</p>
+<table>
+<tr><th>Template</th><th>Used in</th><th>Size</th></tr>
+<tr><td>Plot to Home (scroll video)</td><td>Module 4</td><td>27 MB</td></tr>
+<tr><td>Open Plots (3D + enquiry form)</td><td>Module 5</td><td>4 MB</td></tr>
+<tr><td>Jewellery Store (3D walk-in)</td><td>Module 6</td><td>3 MB</td></tr>
+</table>
+<a class=dl href="DL/plot-to-home.zip" download><button class=dl type=button>⬇ plot-to-home.zip</button></a>
+<a class=dl href="DL/open-plots.zip" download><button class=dl type=button>⬇ open-plots.zip</button></a>
+<a class=dl href="DL/jewellery-store.zip" download><button class=dl type=button>⬇ jewellery-store.zip</button></a>
+<p class=m>Free to use for your own and your clients' websites. Please do not resell the templates or this Vault as they are.</p>
+</section>
+<section id=prompts><h3>Bonus 1 · 50 AI prompts</h3><details><summary>Image prompts (12)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a luxury living room with a travertine wall, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a modern modular kitchen with a marble island, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a calm master bedroom with warm cove lights, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a spa bathroom with an onyx wall and stone tub, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a villa entrance with tall wooden doors at dusk, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a resort infinity pool facing green hills, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a farmhouse verandah in morning mist, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a premium apartment balcony over a city at sunset, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a jewellery showroom with glass displays, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a boutique cafe with plants and soft daylight, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a modern gym with dramatic strip lights, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Photorealistic wide shot of a dental clinic reception in white and oak, eye level, 24mm lens, natural light, rich materials, no people, no text, 16:9.</pre></div></details><details><summary>Camera-move prompts for video (8)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow steady dolly forward into the room, level horizon, no cuts, no people.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Smooth walk through the doorway into the next space, constant speed, no cuts.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Gentle orbit 30 degrees to the right around the centre of the room.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow crane up from floor level to eye level, revealing the whole space.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Push in slowly toward the main feature wall until it fills the frame.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Glide sideways left, foreground objects passing for depth.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Drone-style descent from above the property down to the entrance.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Slow pull back from a detail to reveal the full room.</pre></div></details><details><summary>Look and mood add-ons (8)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: warm golden hour light. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: soft overcast daylight. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: moody evening lamps. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: bright airy morning. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: dark luxury with gold accents. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: minimal Japanese calm. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: tropical resort feel. Keep the same layout and materials in every shot.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Style: Indian contemporary with brass and teak. Keep the same layout and materials in every shot.</pre></div></details><details><summary>Website polish prompts for Claude (10)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the headings fade and rise as each section enters.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the hero text bigger and keep it readable on bright frames.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a thin progress bar at the top that follows scrolling.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the WhatsApp message prefilled with the business name.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Check the page at 360px width and fix anything that overflows.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Make the first screen load in under 2 seconds on mobile data.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a simple enquiry section with name, phone and a WhatsApp send button.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add Open Graph title and image so WhatsApp shows a nice preview.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Add a gallery section with 6 photos that load only when needed.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Review this page like a picky client and fix the 5 weakest things.</pre></div></details><details><summary>Niche starter prompts (12)</summary><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a interior design studio website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a builder website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a resort website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a farmhouse venue website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a architect website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a furniture store website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a modular kitchen maker website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a jewellery shop website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a cafe website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a gym website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a dental clinic website, plain English, with a WhatsApp call to action.</pre></div><div class="cp"><button onclick="cp(this)">Copy</button><pre>Write 5 scroll section headings and one-line texts for a wedding planner website, plain English, with a WhatsApp call to action.</pre></div></details></section><section id=scripts><h3>Bonus 3 · WhatsApp pitch scripts</h3><h4>First message</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], I saw [Business] and your work looks great. I made a short sample of how your website could feel when someone scrolls through your space. May I send it?</pre></div><h4>After they say yes</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Here is the sample (video). It works on mobile and has a WhatsApp button for enquiries. Would you like one with your own photos?</pre></div><h4>Price question</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>It is Rs [amount] for the full website with your photos. 50% to start, 50% after launch. Delivery in [days] days.</pre></div><h4>Too expensive</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>I understand. I can do a smaller version with 3 scenes for Rs [amount] and add more later.</pre></div><h4>Follow-up after 2 days</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], just checking if you saw the sample. Happy to answer any questions.</pre></div><h4>Last follow-up</h4><div class="cp"><button onclick="cp(this)">Copy</button><pre>Hi [Name], I will close this for now. Message me any time you want your website upgraded.</pre></div></section><section id=pricing><h3>Bonus 4 · Pricing sheet</h3><table><tr><th>Package</th><th>Includes</th><th>Suggested start</th></tr>
 <tr><td>Starter</td><td>3 scenes, 1 page, WhatsApp button</td><td>₹9,000 – 15,000</td></tr>
 <tr><td>Standard</td><td>5 scenes, gallery, enquiry form</td><td>₹20,000 – 35,000</td></tr>
 <tr><td>Premium</td><td>Custom scenes, several pages, domain setup</td><td>₹40,000+</td></tr></table>
-<p class=m>Starting suggestions only. Charge by your skill, your city and the client. Count your tool costs and add 1 year of domain separately.</p><button class=dl onclick="pdf('pricing')">Save as PDF</button></section><section id=checklist><h3>Bonus 5 · Launch checklist</h3><ul class=ck><li><label><input type=checkbox> Opens fast on mobile data</label></li><li><label><input type=checkbox> Scroll is smooth on an Android phone and an iPhone</label></li><li><label><input type=checkbox> No text goes off screen</label></li><li><label><input type=checkbox> WhatsApp button opens the right number</label></li><li><label><input type=checkbox> Spelling checked, business name and address correct</label></li><li><label><input type=checkbox> Client has rights to every photo and video used</label></li><li><label><input type=checkbox> AI-made scenes are labelled as concepts if they are not the real property</label></li><li><label><input type=checkbox> Domain connected and https works</label></li><li><label><input type=checkbox> Page title and WhatsApp preview image set</label></li><li><label><input type=checkbox> Final payment received and files handed over</label></li></ul><button class=dl onclick="pdf('checklist')">Save as PDF</button></section><section id=support><h3>Bonus 6 · 30 days email support</h3><p>Email <a href=mailto:support@leadroi.in>support@leadroi.in</a> with your payment ID and your question, within 30 days of purchase.</p></section></main>
-<script>
-var T={"real-estate": "<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title><\/title>\n<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111;color:#fff}\n#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:background .6s}\nsection{position:relative;min-height:130vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}\n.box{background:rgba(0,0,0,.45);padding:24px;border-radius:18px;max-width:520px;opacity:0;transform:translateY(40px) scale(.96);transition:.7s}\n.in .box{opacity:1;transform:none}h2{font-size:34px;margin-bottom:8px}\n#wa{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;background:#25D366;color:#042;font-weight:800;text-align:center;padding:15px;border-radius:14px;text-decoration:none}<\/style><\/head><body>\n<video id=bg src=scene.mp4 muted playsinline preload=auto><\/video><main><\/main><a id=wa>Enquire on WhatsApp<\/a>\n<script>\n// EDIT ONLY THIS BLOCK. Put your video next to this file as scene.mp4\nvar SITE={\n \"name\": \"Your Properties\",\n \"whatsapp\": \"910000000000\",\n \"colors\": [\n  \"#0b1d3a\",\n  \"#2f6f8f\"\n ],\n \"scenes\": [\n  [\n   \"Find your next home\",\n   \"Premium villas and plots\"\n  ],\n  [\n   \"Step inside\",\n   \"Spacious, bright living\"\n  ],\n  [\n   \"Built to last\",\n   \"Quality you can see\"\n  ],\n  [\n   \"Great location\",\n   \"Close to what matters\"\n  ],\n  [\n   \"Visit this week\",\n   \"Message us to book a site visit\"\n  ]\n ]\n};\ndocument.title=SITE.name;\nwa.href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent('Hi '+SITE.name+', I saw your website');\nvar m=document.querySelector('main');\nSITE.scenes.forEach(function(s){m.insertAdjacentHTML('beforeend','<section><div class=box><h2>'+s[0]+'<\/h2><p>'+s[1]+'<\/p><\/div><\/section>')});\nvar noVideo=false;bg.onerror=function(){noVideo=true;tick()};\nfunction tick(){var p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);\nif(noVideo){bg.style.background='linear-gradient('+(p*360)+'deg,'+SITE.colors[0]+','+SITE.colors[1]+')'}\nelse if(bg.duration){bg.currentTime=p*(bg.duration-0.05)}}\naddEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});bg.onloadedmetadata=tick;\nvar io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.35});\ndocument.querySelectorAll('section').forEach(function(s){io.observe(s)});\n<\/script><\/body><\/html>", "interiors": "<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title><\/title>\n<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111;color:#fff}\n#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:background .6s}\nsection{position:relative;min-height:130vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}\n.box{background:rgba(0,0,0,.45);padding:24px;border-radius:18px;max-width:520px;opacity:0;transform:translateY(40px) scale(.96);transition:.7s}\n.in .box{opacity:1;transform:none}h2{font-size:34px;margin-bottom:8px}\n#wa{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;background:#25D366;color:#042;font-weight:800;text-align:center;padding:15px;border-radius:14px;text-decoration:none}<\/style><\/head><body>\n<video id=bg src=scene.mp4 muted playsinline preload=auto><\/video><main><\/main><a id=wa>Enquire on WhatsApp<\/a>\n<script>\n// EDIT ONLY THIS BLOCK. Put your video next to this file as scene.mp4\nvar SITE={\n \"name\": \"Your Interiors\",\n \"whatsapp\": \"910000000000\",\n \"colors\": [\n  \"#2b1a12\",\n  \"#a9713f\"\n ],\n \"scenes\": [\n  [\n   \"Rooms that feel like you\",\n   \"Interior design and execution\"\n  ],\n  [\n   \"Living spaces\",\n   \"Warm and practical\"\n  ],\n  [\n   \"Kitchens\",\n   \"Made for daily cooking\"\n  ],\n  [\n   \"Bedrooms\",\n   \"Calm and comfortable\"\n  ],\n  [\n   \"Plan your home\",\n   \"Message us for a consultation\"\n  ]\n ]\n};\ndocument.title=SITE.name;\nwa.href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent('Hi '+SITE.name+', I saw your website');\nvar m=document.querySelector('main');\nSITE.scenes.forEach(function(s){m.insertAdjacentHTML('beforeend','<section><div class=box><h2>'+s[0]+'<\/h2><p>'+s[1]+'<\/p><\/div><\/section>')});\nvar noVideo=false;bg.onerror=function(){noVideo=true;tick()};\nfunction tick(){var p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);\nif(noVideo){bg.style.background='linear-gradient('+(p*360)+'deg,'+SITE.colors[0]+','+SITE.colors[1]+')'}\nelse if(bg.duration){bg.currentTime=p*(bg.duration-0.05)}}\naddEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});bg.onloadedmetadata=tick;\nvar io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.35});\ndocument.querySelectorAll('section').forEach(function(s){io.observe(s)});\n<\/script><\/body><\/html>", "resort": "<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title><\/title>\n<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111;color:#fff}\n#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:background .6s}\nsection{position:relative;min-height:130vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}\n.box{background:rgba(0,0,0,.45);padding:24px;border-radius:18px;max-width:520px;opacity:0;transform:translateY(40px) scale(.96);transition:.7s}\n.in .box{opacity:1;transform:none}h2{font-size:34px;margin-bottom:8px}\n#wa{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;background:#25D366;color:#042;font-weight:800;text-align:center;padding:15px;border-radius:14px;text-decoration:none}<\/style><\/head><body>\n<video id=bg src=scene.mp4 muted playsinline preload=auto><\/video><main><\/main><a id=wa>Enquire on WhatsApp<\/a>\n<script>\n// EDIT ONLY THIS BLOCK. Put your video next to this file as scene.mp4\nvar SITE={\n \"name\": \"Your Resort\",\n \"whatsapp\": \"910000000000\",\n \"colors\": [\n  \"#06302b\",\n  \"#c98a3c\"\n ],\n \"scenes\": [\n  [\n   \"Slow down here\",\n   \"A stay surrounded by nature\"\n  ],\n  [\n   \"Wake to views\",\n   \"Comfortable private rooms\"\n  ],\n  [\n   \"Pool and lawns\",\n   \"Space to relax\"\n  ],\n  [\n   \"Good food\",\n   \"Fresh, local flavours\"\n  ],\n  [\n   \"Book your dates\",\n   \"Message us on WhatsApp\"\n  ]\n ]\n};\ndocument.title=SITE.name;\nwa.href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent('Hi '+SITE.name+', I saw your website');\nvar m=document.querySelector('main');\nSITE.scenes.forEach(function(s){m.insertAdjacentHTML('beforeend','<section><div class=box><h2>'+s[0]+'<\/h2><p>'+s[1]+'<\/p><\/div><\/section>')});\nvar noVideo=false;bg.onerror=function(){noVideo=true;tick()};\nfunction tick(){var p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);\nif(noVideo){bg.style.background='linear-gradient('+(p*360)+'deg,'+SITE.colors[0]+','+SITE.colors[1]+')'}\nelse if(bg.duration){bg.currentTime=p*(bg.duration-0.05)}}\naddEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});bg.onloadedmetadata=tick;\nvar io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.35});\ndocument.querySelectorAll('section').forEach(function(s){io.observe(s)});\n<\/script><\/body><\/html>"};
-function cp(b){var t=b.nextElementSibling.textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)})}
-function dl(k){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([T[k]],{type:'text/html'}));a.download=k+'-3d-template.html';a.click()}
+<p class=m>Starting suggestions only. Charge by your skill, your city and the client. Count your tool costs and add 1 year of domain separately.</p><button class=dl onclick="pdf('pricing')">Save as PDF</button></section><section id=checklist><h3>Bonus 5 · Launch checklist</h3><ul class=ck><li><label><input type=checkbox> Opens fast on mobile data</label></li><li><label><input type=checkbox> Scroll is smooth on an Android phone and an iPhone</label></li><li><label><input type=checkbox> No text goes off screen</label></li><li><label><input type=checkbox> WhatsApp button opens the right number</label></li><li><label><input type=checkbox> Spelling checked, business name and address correct</label></li><li><label><input type=checkbox> Client has rights to every photo and video used</label></li><li><label><input type=checkbox> AI-made scenes are labelled as concepts if they are not the real property</label></li><li><label><input type=checkbox> Domain connected and https works</label></li><li><label><input type=checkbox> Page title and WhatsApp preview image set</label></li><li><label><input type=checkbox> Final payment received and files handed over</label></li></ul><button class=dl onclick="pdf('checklist')">Save as PDF</button></section><section id=support><h3>Bonus 6 · 30 days email support</h3><p>Email <a href=mailto:support@leadroi.in>support@leadroi.in</a> with your payment ID and your question, within 30 days of purchase.</p></section></main><script>
+function cp(b){const t=b.nextElementSibling.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()});b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)}
+const DL=location.pathname.startsWith('/site/')?'/site/PropertyKit/v3d-49b1dad816/dl/':'dl/';
+document.querySelectorAll('a[href^="DL/"]').forEach(a=>a.href=DL+a.getAttribute('href').slice(3));
+const K='v3dcourse',got=JSON.parse(localStorage.getItem(K)||'{}'),all=[...document.querySelectorAll('.steps li')];
+all.forEach((li,i)=>{const c=document.createElement('input');c.type='checkbox';c.checked=!!got[i];li.classList.toggle('done',c.checked);c.onchange=()=>{got[i]=c.checked;li.classList.toggle('done',c.checked);localStorage.setItem(K,JSON.stringify(got));bar()};li.appendChild(c)});
 function pdf(i){var s=document.getElementById(i);s.classList.add('pr');print();s.classList.remove('pr')}
+function bar(){document.querySelector('#pg i').style.width=(all.filter((l,i)=>got[i]).length/all.length*100)+'%'}bar();
 </script></body></html>
