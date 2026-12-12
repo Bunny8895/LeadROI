@@ -321,8 +321,32 @@ if(o&&window.IntersectionObserver){var io=new IntersectionObserver(function(l){i
 addEventListener('scroll',function(){var p=(scrollY+innerHeight)/document.body.scrollHeight*100;[50,90].forEach(function(d){if(p>=d&&!done[d]){done[d]=1;window.fbq&&fbq('trackCustom','ScrollDepth',{depth:d,content_category:C.content_category})}})},{passive:true})})();
 </script>
 <script>
+/* CMS preview: load the samples from the same server so they can be auto-scrolled. */
+if(location.pathname.indexOf('/site/')===0){[].forEach.call(document.querySelectorAll('.ph'),function(p){p.setAttribute('data-u',p.getAttribute('data-u').replace('https://leadroi.in/','/site/')+'index.html')})}
+</script>
+<script>
 (function(){var ph=[].slice.call(document.querySelectorAll('.ph'));function load(p){if(p.dataset.l)return;p.dataset.l=1;var f=document.createElement('iframe');f.src=p.getAttribute('data-u');f.setAttribute('allow','fullscreen');p.querySelector('.scr').appendChild(f);try{window.fbq&&fbq('trackCustom','SampleView',{content_category:'3d-scroll-guide',sample:p.getAttribute('data-u')})}catch(e){}}
 if(!window.IntersectionObserver){ph.forEach(load);return}
 var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 120px',threshold:.3});ph.forEach(function(p){io.observe(p)})})();
+</script>
+<script>
+/* Auto movement for the samples: the row slides very slowly and each live sample scrolls itself.
+   A touch/click/wheel hands control to the visitor. Sample scrolling needs the samples on the same domain (leadroi.in). */
+(function(){var c=document.getElementById('car');if(!c)return;
+var slide=true,x=0,last=0,SLIDE=0.008,SCROLL=0.09,EV=['touchstart','pointerdown','wheel','keydown'];
+var ph=[].slice.call(c.querySelectorAll('.ph'));
+c.style.scrollSnapType='none';
+function stopSlide(){slide=false}
+EV.forEach(function(e){c.addEventListener(e,stopSlide,{passive:true})});
+function seen(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>60&&r.left<innerWidth-60}
+function scrollSample(p,dt){var f=p.querySelector('iframe');if(!f||!seen(f))return;
+try{var w=f.contentWindow,d=w.document,el=d.scrollingElement;if(!el||d.readyState==='loading')return;
+if(p._doc!==d){p._doc=d;p._y=0;p._stop=false;EV.forEach(function(e){w.addEventListener(e,function(){p._stop=true;slide=false},{passive:true,capture:true})})}
+if(p._stop)return;var max=el.scrollHeight-w.innerHeight;if(max<=0)return;
+p._y+=dt*SCROLL;if(p._y>max+120)p._y=0;w.scrollTo({top:Math.min(p._y,max),behavior:'instant'})}catch(e){}}
+function step(t){var dt=last?Math.min(t-last,50):0;last=t;
+if(slide&&seen(c)){var max=c.scrollWidth-c.clientWidth;if(max>0){x+=dt*SLIDE;if(x>=max)x=0;c.scrollLeft=x}}
+ph.forEach(function(p){scrollSample(p,dt)});requestAnimationFrame(step)}
+requestAnimationFrame(step)})();
 </script>
 </body></html>
