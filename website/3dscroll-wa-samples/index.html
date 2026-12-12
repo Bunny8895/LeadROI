@@ -56,13 +56,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 @media(min-width:900px){#ask{margin:auto;border-radius:24px}}
 #ask{max-height:92dvh;overflow-y:auto}.opts.plans{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 .opts.plans button{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:14px 8px 10px;position:relative}.opts.plans b{display:block;font-size:1.3rem;margin:2px 0 4px}.opts.plans span{font-weight:400;font-size:.72rem;color:var(--mut);line-height:1.4}
-.opts.plans .pm{border:2px solid var(--acc);background:linear-gradient(160deg,#f1edff,#fff);box-shadow:0 8px 20px #5b3df52e}.opts.plans small{position:absolute;top:-10px;left:50%;translate:-50% 0;white-space:nowrap;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-size:.62rem;font-weight:800}
-.opts.plans button.on{border:2px solid var(--wa);background:#e8f8ef;color:var(--ink)}.opts.plans button.on b::after{content:" ✓";color:var(--wa)}
+.opts.plans small{position:absolute;top:-10px;left:50%;translate:-50% 0;white-space:nowrap;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-size:.62rem;font-weight:800}
+.opts.plans button.on{border:2px solid var(--acc);background:var(--soft);color:var(--ink)}.opts.plans button.on b::after{content:" ✓";color:var(--acc)}
 .tick{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:.85rem;font-weight:600;cursor:pointer}.tick input{width:20px;height:20px;flex-shrink:0;accent-color:var(--wa)}.lab.err+.tick{border-color:#d93025}
 .opts.when{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts.when button{padding:11px 4px;font-size:.82rem;white-space:nowrap}
-.opts.when .hot{border-color:#8fd3ab;background:#f4fbf6}.opts.when .hot::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wa);margin-left:5px;vertical-align:middle}
-.opts.when .meh{color:#9a98ad}
-.opts.when button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}.opts.when button.on::after{content:"✓";display:inline;width:auto;height:auto;background:none;margin-left:4px;color:var(--acc)}
+
+
+.opts.when button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}.opts.when button.on::after{content:"✓";margin-left:4px}
 .vids video{display:block;width:100%;border-radius:14px;margin-top:10px;background:#000}
 .head{text-align:center}.vids{max-width:520px;margin:0 auto}
 </style>
@@ -81,8 +81,8 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 
 <main class="w">
 <section class="rv"><h2>Simple <em>pricing</em></h2><div class="grid g2">
-<div class="card"><h3>3D Scroll</h3><div class="price">₹29,876</div><ul><li><svg><use href="#ok"/></svg>4 3D scroll scenes</li><li><svg><use href="#ok"/></svg>Mobile-friendly sales page</li><li><svg><use href="#ok"/></svg>Enquiry / WhatsApp button</li><li><svg><use href="#ok"/></svg>2 change rounds</li></ul></div>
 <div class="card best"><small>RECOMMENDED</small><h3>Premium</h3><div class="price">₹49,876</div><ul><li><svg><use href="#ok"/></svg>8 3D scroll scenes</li><li><svg><use href="#ok"/></svg>Everything in 3D Scroll</li><li><svg><use href="#ok"/></svg>Booking or payment on your site</li><li><svg><use href="#ok"/></svg>3 change rounds</li></ul></div>
+<div class="card"><h3>3D Scroll</h3><div class="price">₹29,876</div><ul><li><svg><use href="#ok"/></svg>4 3D scroll scenes</li><li><svg><use href="#ok"/></svg>Mobile-friendly sales page</li><li><svg><use href="#ok"/></svg>Enquiry / WhatsApp button</li><li><svg><use href="#ok"/></svg>2 change rounds</li></ul></div>
 </div><p class="note">50% to start, 50% after launch. Domain, hosting and extra scenes billed separately.</p></section>
 
 <section><h2>Try our <em>samples</em></h2>
