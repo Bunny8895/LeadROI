@@ -88,31 +88,41 @@ ul.no{list-style:none}ul.no li{padding:7px 0 7px 28px;position:relative}ul.no li
 .hero h1{font-size:23px!important}.hero h1 .lime{font-size:28px!important;display:inline}
 body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}.bar .btn{min-height:52px}
 .vids{max-width:520px;margin:14px auto 0}.vids video{display:block;width:100%;border-radius:14px;margin-top:10px;background:#000}.explore{margin-top:22px;text-align:center}
+.hero .main{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:12px auto 0;background:#000;border:1px solid rgba(255,255,255,.18)}
+section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
+.tl{margin:14px 0 18px}.tl p{font-size:15px;margin-bottom:10px}.tl p b{color:var(--gold)}
+.tl ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.tl li{position:relative;padding-top:20px;text-align:center}
+.tl li i{position:absolute;left:50%;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#33437f;z-index:1;transition:background .3s,box-shadow .3s}
+.tl li+li::before,.tl li+li::after{content:"";position:absolute;right:50%;top:5px;width:100%;height:4px;background:#33437f}
+.tl li+li::after{background:linear-gradient(90deg,#FFD34D,var(--gold-2));transform:scaleX(0);transform-origin:0 50%;transition:transform .6s linear}
+.tl li.on+li.on::after,.tl li.on::after{transform:scaleX(1)!important}
+.tl li.on i{background:var(--gold);box-shadow:0 0 0 4px rgba(255,194,26,.25)}
+.tl li b{display:block;font-size:13px;line-height:1.25;color:#fff}.tl li span{display:block;font-size:11.5px;line-height:1.25;color:#C9D2F0;padding:2px 2px 0}
+.peek{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 20px 8px;scrollbar-width:none}.peek::-webkit-scrollbar{display:none}
+.peek figure{flex:0 0 250px;scroll-snap-align:center;text-align:center}.peek img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 30px -14px rgba(15,23,42,.35)}.peek figcaption{font-size:13.5px;font-weight:700;margin-top:8px}
+@media(min-width:850px){.peek{justify-content:center}}
+.vids video{height:auto}
+.bar .btn{font-size:15px;padding:0 10px}
+.tl ol{margin-top:34px}.tl .here em{position:absolute;left:50%;top:-27px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#1B1300;background:var(--gold);border-radius:20px;padding:4px 8px;animation:bob 1.4s ease-in-out infinite}
+.tl .here em::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.tl .here i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);z-index:-1;animation:ping 1.4s ease-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-3px)}}@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(2.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tl .here em,.tl .here i::after{animation:none}.tl li::after,.tl li i{transition:none!important}}
 </style></head><body>
-<div class="bz top">🎁 <b>₹6,294 bonuses FREE</b> ends in <b class="tm">15:00</b></div>
-
 <section class="dark hero"><div class="w">
-<span class="tag">New · Learn 3D scroll websites with AI</span>
+<span class="tag">Learn 3D scroll websites with AI</span>
 <h1>Build the 3D websites businesses pay <span class="lime">₹50,000+ for.</span></h1>
-<div class="vids"><video src="tower-hd.mp4" autoplay muted loop playsinline></video><video src="villa-hd.mp4" autoplay muted loop playsinline></video></div>
-<p class="swipe">What 3D websites can look like</p>
-<p class="sub">Start with <b>zero coding</b>. Finish with <b>your own live website</b>, and a skill you can sell.</p>
-<h2 class="explore">Explore what you’ll <span class="lime">build</span></h2>
-<div class="car" id="car">
-<div class="ph" data-u="https://leadroi.in/website/open-plots/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/open-plots/" target="_blank" rel="noopener">3D plots + enquiry form · Full screen ↗</a></div>
-<div class="ph" data-u="https://leadroi.in/website/plot-to-home/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/plot-to-home/" target="_blank" rel="noopener">Scroll-video site · Full screen ↗</a></div>
-<div class="ph" data-u="https://leadroi.in/website/jewellery-store/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/jewellery-store/" target="_blank" rel="noopener">Walk-in 3D store · Full screen ↗</a></div>
-</div>
-<p class="swipe">← Swipe: these 3 are made in this course →</p>
-<ul class="hk"><li>Your first live link in about <b>90 minutes</b></li><li><b>3 ready templates</b> you edit by talking to Claude</li><li>Every step <b>click by click</b>, with copy-paste prompts</li></ul>
+<video class="main" src="sample-plot-to-home.mp4" poster="sample-plot-to-home.webp" width="1080" height="810" autoplay muted loop playsinline aria-label="Plot to Home, a sample project from the course"></video>
+<p class="cap">Sample project from the course</p>
+<div class="tl" id="tl"><p>Your first page live in about <b>90 minutes</b></p><ol><li class="on here"><em>You are here</em><i></i><b>Pay</b><span>Course opens</span></li><li><i></i><b>45 min</b><span>Tools ready</span></li><li><i></i><b>65 min</b><span>First page made</span></li><li><i></i><b>90 min</b><span>Page is live</span></li><li><i></i><b>+1–2 hrs</b><span>First 3D website</span></li></ol></div>
 <p class="pl">Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></p>
-<a class="btn" href="#buy">Yes, Teach Me – ₹487 →</a>
-<p class="trust" style="margin:8px 0 0">🔒 Secure Razorpay · UPI / Card · Opens instantly on phone and laptop</p>
-<div class="of"><div class="bz">🎁 Buy in <b class="tm">15:00</b> and get <b>₹6,294 bonuses FREE</b></div></div>
+<a class="btn" href="#buy">Get the Course – ₹487</a>
+<p class="trust">🔒 Secure Razorpay · UPI / Card · Opens instantly on phone and laptop</p>
 </div></section>
 
 <section class="dark"><div class="w">
-<span class="tag">Your path</span>
+<span class="tag">What you get</span>
 <h2 style="margin-top:12px">From nothing to <span class="lime">live website</span> in 8 modules</h2>
 <ol class="mods">
 <li><b>Install everything</b><span>Claude, Git and GitHub, click by click</span></li>
@@ -124,8 +134,21 @@ body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}
 <li><b>Make it client-ready</b><span>Phone checks, own domain, same-link updates</span></li>
 <li><b>Get your first client</b><span>Who to message, what to say, what to charge</span></li>
 </ol>
-<a class="btn" href="#buy" style="margin-top:18px">Yes, Teach Me – ₹487 →</a>
 </div></section>
+
+<section><div class="w">
+<div class="card" style="border:2px solid var(--gold)"><b>⬇ 3 ready website templates</b><p class="mut">The 3 sample projects shown below. Change the name, products and colours by talking to Claude.</p></div>
+<ul class="t"><li>Copy-paste prompts for every step</li><li>Opens instantly after payment, and is emailed to you</li><li>Yours for life</li></ul>
+<h2 style="margin-top:26px">🎁 5 bonuses worth <span style="color:#C2410C">₹3,295</span>, included free</h2>
+<div class="card"><div class="row"><span>50 AI prompts for 3D scenes and websites</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>WhatsApp client pitch scripts</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>Pricing sheet: what to charge</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>Launch checklist</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹299</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>30 days email support</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s> <b style="color:var(--green)">FREE</b></span></div></div>
+<div style="margin-top:18px"><a class="btn" href="#buy">Get the Course – ₹487</a></div>
+</div></section>
+
+<section><div class="w">
+<h2>Look inside the <span style="color:#C2410C">course</span></h2>
+<p class="mut">Real screens from the course you open after payment.</p></div>
+<div class="peek"><figure><img src="course-1.webp" width="640" height="922" loading="lazy" alt="Course start page with the module list and the time for each module"><figcaption>See every module and its time</figcaption></figure><figure><img src="course-2.webp" width="640" height="922" loading="lazy" alt="A numbered step with a copy-paste prompt"><figcaption>Copy the prompt, paste it in Claude</figcaption></figure><figure><img src="course-3.webp" width="640" height="922" loading="lazy" alt="Click by click steps to put the website online"><figcaption>Click-by-click steps to go live</figcaption></figure></div>
+</section>
 
 <section class="dark"><div class="w">
 <span class="tag">No coding</span>
@@ -134,6 +157,23 @@ body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}
 <div class="step"><span class="n">2</span><div><b>GitHub</b><span class="d" style="color:#B8C2E6">Free. Publishes your website with its own link.</span></div></div>
 <div class="step"><span class="n">3</span><div><b>Our templates</b><span class="d" style="color:#B8C2E6">Start from a finished website, not from a blank page.</span></div></div>
 <p class="small" style="color:#B8C2E6;margin-top:10px">Costs not included in ₹487: a Claude paid plan (needed for Claude Code). AI video tools only if you make your own video, and an own domain is optional.</p>
+</div></section>
+
+<section class="dark" style="text-align:center"><div class="w">
+<h2>Sample <span class="lime">projects</span></h2>
+<p class="mut">You’ll make these 3 in the course.</p>
+<div class="car" id="car">
+<div class="ph" data-u="https://leadroi.in/website/open-plots/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/open-plots/" target="_blank" rel="noopener">3D plots + enquiry form · Full screen ↗</a></div>
+<div class="ph" data-u="https://leadroi.in/website/plot-to-home/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/plot-to-home/" target="_blank" rel="noopener">Scroll-video site · Full screen ↗</a></div>
+<div class="ph" data-u="https://leadroi.in/website/jewellery-store/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/jewellery-store/" target="_blank" rel="noopener">Walk-in 3D store · Full screen ↗</a></div>
+</div>
+<p class="swipe">← Swipe to see all 3 →</p>
+</div></section>
+
+<section class="dark" style="text-align:center"><div class="w">
+<h2>More 3D website <span class="lime">ideas</span></h2>
+<p class="mut">For inspiration. These two are not course projects.</p>
+<div class="vids"><video class="lz" src="idea-tower.mp4" poster="idea-tower.webp" width="1080" height="996" preload="none" muted loop playsinline></video><video class="lz" src="idea-villa.mp4" poster="idea-villa.webp" width="1080" height="608" preload="none" muted loop playsinline></video></div>
 </div></section>
 
 <section><div class="w">
@@ -145,24 +185,12 @@ body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}
 <p class="mut" style="margin-top:12px">Until now it needed a developer. Now Claude writes the code. <b>You only need the steps.</b></p>
 </div></section>
 
-<section><div class="w">
-<h2>Everything inside your <span style="color:#C2410C">private Vault</span></h2>
-<div class="card" style="border:2px solid var(--gold)"><b>⭐ The full course</b><p class="mut">8 modules, numbered steps, a "you should see this" check and a "stuck? paste this" fix for every part.</p></div>
-<div class="card"><b>⬇ 3 ready website templates</b><p class="mut">The same samples you saw above (scroll-video, 3D plots, 3D store). Change the name, products and colours by talking to Claude.</p></div>
-<ul class="t"><li>Copy-paste prompts for every step</li><li>Works on phone and laptop</li><li>Opens instantly after payment, and is emailed to you</li><li>Yours for life</li></ul>
-<div class="card bz" style="margin-top:14px"><b>🎁 Plus 6 free bonuses</b><p class="mut">See the list below. They are free only while the timer runs.</p></div>
-</div></section>
-
-<section data-bz><div class="w">
-<h2>🎁 6 bonuses worth <span style="color:#C2410C">₹6,294</span> – FREE today</h2>
-<p class="mut">You get the full course, plus all of these with your purchase.</p><div class="card"><div class="row"><span><b style="color:#C2410C">Bonus 1</b><br>50 AI prompts for 3D scenes and websites</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 2</b><br>3 ready website templates (scroll-video, 3D plots, 3D store)</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹2,999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 3</b><br>WhatsApp client pitch scripts</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 4</b><br>Pricing sheet: what to charge</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 5</b><br>Launch checklist</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹299</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row"><span><b style="color:#C2410C">Bonus 6</b><br>30 days email support</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s><br><b style="color:var(--green)">FREE</b></span></div><div class="row" style="border:0;font-size:18px"><b>Total bonus value</b><span><s class="mut">₹6,294</s> <b style="color:var(--green)">FREE</b></span></div></div><a class="btn" href="#buy">Yes, Teach Me – ₹487 →</a></div></section>
-
 <section id="buy" class="dark price"><div class="w">
-<h2>Pre-launch offer</h2>
+<h2>Get the full course</h2>
 <div class="hl"><b>₹50,000+</b><span>is what one such website can cost a business</span></div><p class="mut">Learn to make it for just ₹487</p>
 <div class="of"><div>Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></div>
-<div class="bz">🎁 Buy in <b class="tm">15:00</b> and get <b>₹6,294 bonuses FREE</b></div></div>
-<a class="btn" href="#buy">Yes, Teach Me – ₹487 →</a><p class="small mut" style="margin-top:10px">🔒 Secure Razorpay payment · UPI / Card · Vault opens instantly</p>
+<div>🎁 <b>₹3,295 bonuses</b> included free</div></div>
+<div style="margin-top:14px"><a class="btn" href="#buy">Get the Course – ₹487</a></div><p class="small mut" style="margin-top:10px">🔒 Secure Razorpay payment · UPI / Card · Opens instantly</p>
 </div></section>
 
 <section><div class="w">
@@ -184,11 +212,11 @@ body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}
 <section class="price" style="padding-bottom:40px"><div class="w">
 <h2>Your first 3D website starts here</h2>
 <div class="hl"><b>₹487</b><span>one-time · lifetime access</span></div>
-<p class="bz" style="margin-bottom:12px">🎁 Bonuses FREE for <b class="tm">15:00</b></p><a class="btn" href="#buy">Yes, Teach Me – ₹487 →</a>
+<a class="btn" href="#buy">Get the Course – ₹487</a>
 <p class="small mut" style="margin-top:10px">🔒 Secure Razorpay payment · UPI / Card</p>
 </div></section>
 
-<div class="bar"><div class="w"><div><s>₹1,999</s> <b class="lime" style="font-size:22px">₹487</b><div class="small" style="color:#4ADE80;font-weight:800">You save ₹1,512</div></div><a class="btn" href="#buy">Show Me How →</a></div></div>
+<div class="bar"><div class="w"><div><s>₹1,999</s> <b class="lime" style="font-size:22px">₹487</b><div class="small" style="color:#4ADE80;font-weight:800">You save ₹1,512</div></div><a class="btn" href="#buy">Get the Course – ₹487</a></div></div>
 <script>window.PK_API="https://propertykit-pay.balasaiande.workers.dev";</script>
 <script>
 /* PropertyKit checkout: any cart -> exact Razorpay amount, no payment buttons.
@@ -304,19 +332,23 @@ body{padding-bottom:84px}.bar{box-shadow:0 -8px 24px rgba(0,0,0,.35);z-index:15}
 
 </script>
 <script>
-document.querySelectorAll('a.btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();try{localStorage.setItem('last_product','3d-guide')}catch(x){}PK.buy([window.G3D_LATE?'guide3d-late':'guide3d'],{next:'Learn-3DScroll-Thanks.html',button:b,brand:'LeadROI',pitch:function(){var L=!!window.G3D_LATE;return{title:L?'3D Website Guide':'3D Website Guide + 6 Bonuses',regular:1999,price:487,priceNote:'One-time · lifetime access',cta:'Unlock My Vault – Pay ₹487 →',timerText:'⏱ Free bonuses end in',timerEnd:function(){try{return L?0:+localStorage.getItem('g3d_end')}catch(x){return 0}},bullets:['8-module course: install Claude to your own live 3D website','3 ready website templates + 50 copy-paste prompts','Vault opens instantly + emailed · 30 days help'],step:'Step 1 of 2 · Enter 3 details to unlock access',bonus:L?'':'🎁 <b>6 bonuses worth ₹6,294 FREE</b> today'}}});});});
-var br=document.querySelector('.bar');br.classList.add('on');addEventListener('scroll',function(){var t=document.querySelector('.top'),o=document.querySelector('.hero .of .bz');t&&o&&t.classList.toggle('on',o.getBoundingClientRect().bottom<0)},{passive:true});
+/* one offer for everyone: no countdown. Clears the old "late" mark so returning buyers also get the full course. */
+function full(){try{localStorage.removeItem('g3d_late');localStorage.removeItem('g3d_end')}catch(x){}}full();
+document.querySelectorAll('a.btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();full();try{localStorage.setItem('last_product','3d-guide')}catch(x){}PK.buy(['guide3d'],{next:'Learn-3DScroll-Thanks.html',button:b,brand:'LeadROI',pitch:{title:'3D Website Course',regular:1999,price:487,priceNote:'One-time · lifetime access',cta:'Continue to Pay ₹487',bullets:['<b>8 modules + 3 templates + 5 bonuses</b>'],step:'Where should we send your course?'}})})});
+document.querySelector('.bar').classList.add('on');
 </script>
 <script>
-/* 15-minute bonus offer: same price and button after it ends, but no free bonuses. g3d_late tells the success page. */
-(function(){var end,now=Date.now();
-try{end=+localStorage.getItem('g3d_end');if(/[?&]timerreset=1/.test(location.search)){end=0;localStorage.removeItem('g3d_late')}if(!end){end=now+9e5;localStorage.setItem('g3d_end',end)}}catch(e){end=now+9e5}
-function late(){window.G3D_LATE=1;try{localStorage.setItem('g3d_late','1')}catch(e){}
-var h=document.querySelector('.hero .of .bz');if(h){var m=document.createElement('div');m.className='miss';m.textContent='⏰ You missed the free bonuses. Guide still ₹487.';h.parentNode.appendChild(m)}
-document.querySelectorAll('.bz,[data-bz]').forEach(function(x){x.remove()});
-var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())if(!/SCRIPT/.test(n.parentNode.nodeName))n.nodeValue=n.nodeValue.replace('Get Guide + 6 Bonuses','Get the Guide')}
-function tick(){var t=Math.ceil((end-Date.now())/1000);if(t<=0){clearInterval(iv);late();return}document.querySelectorAll('.tm').forEach(function(x){x.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2)})}
-var iv=setInterval(tick,1000);tick()})();
+/* timeline fills step by step; the idea videos load and play only when they are on screen */
+(function(){var li=[].slice.call(document.querySelectorAll('#tl li')),vs=[].slice.call(document.querySelectorAll('video.lz'));
+var n=0,tm=null,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function all(k){li.forEach(function(x,i){x.classList.toggle('on',i<=k)})}
+/* step 1 pulses, line fills to the end, waits, then starts again; stops while off screen */
+function next(){all(n);var w=n===0?1800:n===li.length-1?2000:750;n=(n+1)%li.length;tm=setTimeout(next,w)}
+function run(){if(still)return all(li.length);if(!tm){n=0;next()}}
+function stop(){clearTimeout(tm);tm=null}
+if(!window.IntersectionObserver){run();vs.forEach(function(v){v.controls=true});return}
+var a=new IntersectionObserver(function(l){l[l.length-1].isIntersecting?run():stop()},{threshold:.4});a.observe(document.getElementById('tl'));
+var b=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){var q=e.target.play();q&&q.catch(function(){})}else e.target.pause()})},{threshold:.25});vs.forEach(function(v){b.observe(v)})})();
 </script>
 <script>
 /* ViewContent when the price offer is seen; ScrollDepth 50/90 */
