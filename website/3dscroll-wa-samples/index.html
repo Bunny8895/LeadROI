@@ -51,6 +51,10 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 #ask{margin:auto auto 0;width:100%;max-width:440px;border:0;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));color:var(--ink);font-family:inherit}#ask::backdrop{background:#17162b99}#ask h3{font-size:1.25rem}
 #ask .x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);font-size:1.3rem;cursor:pointer}
 .lab{font-weight:700;font-size:.9rem;margin:14px 0 8px}.lab.err{color:#d93025}.lab.err::after{content:" · please choose"}
+.lab.err[data-g="biz"]::after{content:" · please write a few words"}
+#q4 .lab{display:block}
+#q4 textarea{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:400 16px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff;resize:none}
+#q4 textarea:focus{outline:0;border-color:var(--acc)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 13px;font:600 .85rem inherit;font-family:inherit;cursor:pointer}.opts button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}
 .low{margin-top:12px;font-size:.82rem;color:var(--mut)}#ask .cta{display:flex;margin-top:18px;cursor:pointer}
 @media(min-width:900px){#ask{margin:auto;border-radius:24px}}
@@ -59,10 +63,10 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .opts.plans small{position:absolute;top:-10px;left:50%;translate:-50% 0;white-space:nowrap;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-size:.62rem;font-weight:800}
 .opts.plans button.on{border:2px solid var(--acc);background:var(--soft);color:var(--ink)}.opts.plans button.on b::after{content:" ✓";color:var(--acc)}
 .tick{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:.85rem;font-weight:600;cursor:pointer}.tick input{width:20px;height:20px;flex-shrink:0;accent-color:var(--wa)}.lab.err+.tick{border-color:#d93025}
-.opts.when{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts.when button{padding:11px 4px;font-size:.82rem;white-space:nowrap}
+.opts.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opts.when button{padding:11px 2px;font-size:clamp(.74rem,3.4vw,.82rem);white-space:nowrap}
 
 
-.opts.when button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}.opts.when button.on::after{content:"✓";margin-left:4px}
+.opts.when button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}
 .vids video{display:block;width:100%;border-radius:14px;margin-top:10px;background:#000}
 .head{text-align:center}.vids{max-width:520px;margin:0 auto}
 .opts.when button.now{grid-column:1/-1}
@@ -96,7 +100,7 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <p class="note">Sample websites made by us. Names and prices inside them are examples.<br>Your website is built around your own business.</p></section>
 
 <section class="rv"><h2>Ready in <em>7 days</em></h2><div class="grid g3">
-<div class="card"><div class="ic"><b>1</b></div><h3>Book a 20-min call</h3><p>Pick a time. We understand your business and share ideas.</p></div>
+<div class="card"><div class="ic"><b>1</b></div><h3>Book a 20-min strategy call</h3><p>Pick a time. We understand your business and share ideas.</p></div>
 <div class="card"><div class="ic"><b>2</b></div><h3>Approve the design</h3><p>You see it before we build.</p></div>
 <div class="card"><div class="ic"><b>3</b></div><h3>Go live</h3><p>7 days from payment and receiving your details.</p></div>
 </div></section>
@@ -109,25 +113,26 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <details><summary>Will it bring me sales?</summary><p>It gives a stronger first impression. Sales also depend on your offer, ads and follow-up, so we do not promise a number.</p></details>
 </section>
 
-<div class="end" id="end"><h2>Imagine this for <em>your business</em></h2><p>Start today and it can be live by <b id="by"></b>.*</p><a class="cta" data-wa><svg><use href="#chat"/></svg><span class="ctat">Book today's 20-min call</span></a><p style="font-size:.72rem;margin-top:12px">*7 days counted from payment and receiving your details.</p></div>
+<div class="end" id="end"><h2>Imagine this for <em>your business</em></h2><p>Start today and it can be live by <b id="by"></b>.*</p><a class="cta" data-wa><svg><use href="#chat"/></svg><span class="ctat">Book 20-min Strategy Call</span></a><p style="font-size:.72rem;margin-top:12px">*7 days counted from payment and receiving your details.</p></div>
 <p class="foot">LeadROI · Hyderabad</p>
 </main>
-<div class="bar"><p>From <b>₹29,876</b> · Ready in 7 days</p><a class="cta" data-wa><svg><use href="#chat"/></svg><span class="ctat">Book today's 20-min call</span></a></div>
+<div class="bar"><p>From <b>₹29,876</b> · Ready in 7 days</p><a class="cta" data-wa><svg><use href="#chat"/></svg><span class="ctat">Book 20-min Strategy Call</span></a></div>
 <dialog id="ask" aria-label="Choose your plan"><button class="x" aria-label="Close">×</button>
-<h3>Book your 20-minute call</h3>
+<h3>Book 20-min Strategy Call</h3>
 <p class="lab" data-g="plan">1. Choose your plan</p><div class="opts plans" data-k="plan">
 <button class="pm" data-v="Premium (₹49,876)"><small>★ RECOMMENDED</small>Premium<b>₹49,876</b><span>8 scenes · booking or payment · 3 change rounds</span></button>
 <button data-v="3D Scroll (₹29,876)">3D Scroll<b>₹29,876</b><span>4 scenes · WhatsApp button · 2 change rounds</span></button></div>
 <p class="lab" data-g="when">2. When can we call you?</p><div class="opts when" data-k="when"></div>
 <p class="lab" data-g="ok">3. Payment</p><label class="tick"><input type="checkbox" id="agree"><span>I agree: 50% before work starts, 50% after the website goes live</span></label>
-<a class="cta" id="go" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>Book my call</a></dialog>
+<div id="q4" hidden><label class="lab" data-g="biz" for="biz">4. What is your business?</label><textarea id="biz" rows="3" maxlength="300" placeholder="Tell us what you do and what you need"></textarea></div>
+<a class="cta" id="go" target="_blank" rel="noopener"><svg><use href="#chat"/></svg>Book 20-min Strategy Call</a></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const car=$('.car'),slides=$$('.sl'),label=$('.nav span'),bar=$('.bar'),NUM='918121197099';
 const REF='W'+Math.random().toString(36).slice(2,6).toUpperCase();
 let cur=0,biz='',tried=false,timer,auto,endSeen=false;
 const A={};
-function wa(){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent('Hi LeadROI, I want to book a 20-minute call for a 3D scroll website.'+(biz?'\nMy business: '+biz:'')+(A.plan?'\nPlan: '+A.plan:'')+(A.when?'\nCall time: '+A.when:'')+(A.ok?'\nPayment: 50% before work, 50% after launch - Agreed':'')+'\nRef: '+REF)}
+function wa(){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent('Hi LeadROI, I want to book a 20-min strategy call for a 3D scroll website.'+(biz?'\nMy business: '+biz:'')+(A.plan?'\nPlan: '+A.plan:'')+(A.when?'\nCall time: '+A.when:'')+(A.ok?'\nPayment: 50% before work, 50% after launch - Agreed':'')+'\nRef: '+REF)}
 function links(){$$('[data-wa]').forEach(a=>a.href=wa());const g=$('#go');if(g)g.href=wa()}
 const ask=$('#ask'),go=$('#go');
 $$('.bar [data-wa],#end [data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();slots();bind();go.href=wa();ask.showModal();lgEv('QuestionsOpened')}));
@@ -139,12 +144,17 @@ function slots(){const t=new Date(Date.now()+19800000),m=t.getUTCHours()*60+t.ge
  ['Tomorrow 11 AM','Tomorrow 4 PM','Tomorrow 7 PM'].slice(0,3-s.filter(x=>!x[0]).length).forEach(x=>s.push(['',x]));
  const d=n=>new Date(t.getTime()+n*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
  $('.opts.when').innerHTML=s.map(([c,l,v])=>{v=v||l;const day=v.startsWith('Tomorrow')?d(1):d(0);return '<button type="button" class="'+c+'" data-v="'+v+', '+day+'">'+l+'</button>'}).join('');
- $$('.ctat').forEach(x=>x.textContent=m<1110?"Book today's 20-min call":'Book my 20-min call');delete A.when}
+ delete A.when}
 slots();
 const bind=()=>ask.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const g=b.parentNode;[...g.children].forEach(x=>x.classList.toggle('on',x===b));A[g.dataset.k]=b.dataset.v;ask.querySelector('[data-g="'+g.dataset.k+'"]').classList.remove('err');go.href=wa()});
 bind();
 $('#agree').onchange=e=>{A.ok=e.target.checked;if(A.ok)ask.querySelector('[data-g="ok"]').classList.remove('err');go.href=wa()};
-go.addEventListener('click',e=>{const miss=['plan','when','ok'].filter(k=>!A[k]);if(miss.length){e.preventDefault();miss.forEach(k=>ask.querySelector('[data-g="'+k+'"]').classList.add('err'));return}
+const q4=$('#q4'),bizBox=$('#biz');
+bizBox.oninput=()=>{biz=bizBox.value.trim();if(biz.length>2)ask.querySelector('[data-g="biz"]').classList.remove('err');go.href=wa()};
+go.addEventListener('click',e=>{const miss=['plan','when','ok'].filter(k=>!A[k]);if(miss.length){e.preventDefault();miss.forEach(k=>ask.querySelector('[data-g="'+k+'"]').classList.add('err'));ask.querySelector('[data-g="'+miss[0]+'"]').scrollIntoView({block:'center',behavior:'smooth'});return}
+ /* first press shows question 4; second press (answered) sends the Lead and opens WhatsApp */
+ if(q4.hidden){e.preventDefault();q4.hidden=false;lgEv('BusinessAsked');bizBox.focus({preventScroll:true});go.scrollIntoView({block:'end',behavior:'smooth'});return}
+ if(biz.length<3){e.preventDefault();ask.querySelector('[data-g="biz"]').classList.add('err');bizBox.focus();return}
  go.href=wa();const good=true;let sent;try{sent=sessionStorage.getItem('lg_lead');if(good)sessionStorage.setItem('lg_lead',1)}catch(e){}
  if(good&&!sent)lgEv('Lead',{value:A.plan.startsWith('Premium')?49876:29876,currency:'INR'});lgEv('WhatsAppTap',{ref:REF,plan:A.plan,when:A.when,quality:good?'good':'low'})});
 function barState(){bar.classList.toggle('on',!endSeen)}
