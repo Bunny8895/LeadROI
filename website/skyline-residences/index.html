@@ -56,7 +56,8 @@ body.giro180{cursor:grab;touch-action:pan-y}body.giro180.trascina{cursor:grabbin
 /* the «Get this for your project» label sits top right here: the floor card and its button take the bottom */
 .oc{top:max(14px,env(safe-area-inset-top,0px))!important;bottom:auto!important}
 /* screens wider than 19:10 (phones sideways, 21:9): the whole picture and its card, black bands at the sides (engine toCanvas does the same) */
-@media (min-aspect-ratio: 5/2){ #c3,#ui,#reale>*{object-fit:contain!important} }
+@media (min-aspect-ratio: 19/10){ #c3,#ui,#reale>*{object-fit:contain!important} }
+#reale::before{content:"";position:absolute;inset:-60px;background:url(assets/reale/torre-golf-b/2k/1.jpg) center/cover;filter:blur(40px) brightness(.55);z-index:0}
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>

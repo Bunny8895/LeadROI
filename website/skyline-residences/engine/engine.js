@@ -195,7 +195,7 @@ export async function avvia(S) {
 
   // ---------------- mouse (vero o finto) ----------------
   const mouse = { x: -1, y: -1, vero: !Q.get('auto') }, ray = new THREE.Raycaster();
-  function toCanvas(e) { const r = cv3.getBoundingClientRect(), s = (matchMedia('(min-aspect-ratio: 5/2)').matches ? Math.min : Math.max)(r.width / W, r.height / H),   /* sito 25/11: sugli schermi più larghi di 19:10 (telefoni in orizzontale) tutto intero, bande ai lati */ ox = (r.width - W * s) / 2, oy = (r.height - H * s) / 2; return [(e.clientX - r.left - ox) / s, (e.clientY - r.top - oy) / s]; }
+  function toCanvas(e) { const r = cv3.getBoundingClientRect(), s = (matchMedia('(min-aspect-ratio: 19/10)').matches ? Math.min : Math.max)(r.width / W, r.height / H),   /* sito 25/11: sugli schermi più larghi di 19:10 (telefoni in orizzontale) tutto intero, bande ai lati */ ox = (r.width - W * s) / 2, oy = (r.height - H * s) / 2; return [(e.clientX - r.left - ox) / s, (e.clientY - r.top - oy) / s]; }
   function pickAt(x, y) {
     if (fly.on && !fly.libero) return null; const btn = ui.bottone(x, y); if (btn) return { bottone: btn };   /* durante lo scivolo dopo l'arrivo i bottoni si possono già cliccare */
     if (RE && RE.trovaVip && S.livelli[st.liv].tipo === 'vip') { const k = RE.trovaVip(x, y); if (k !== undefined) return k == null ? null : { id: 'v' + k, k, liv: st.liv, preso: RE.vipPreso(k) }; }   /* versione vera: le poltrone si scelgono sulla foto */
