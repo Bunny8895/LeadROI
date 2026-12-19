@@ -40,6 +40,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--line)}td:last-child{text-align
 .b1{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 10px 28px rgba(16,185,129,.45);animation:pulse 2.2s infinite}.b1:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3s infinite}@keyframes shine{0%{left:-60%}60%,100%{left:130%}}@keyframes pulse{0%,100%{box-shadow:0 10px 28px rgba(16,185,129,.45),0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 10px 28px rgba(16,185,129,.45),0 0 0 10px rgba(16,185,129,0)}}
 .b2{background:rgba(255,255,255,.04);color:#9aa6b4;border:1px solid rgba(255,255,255,.14);cursor:default}
 .offer{display:inline-block;margin-top:6px;background:rgba(16,185,129,.15);color:var(--gold2);border:1px solid rgba(16,185,129,.4);border-radius:14px;padding:3px 10px;font-size:12px;font-weight:600}.offer b{font-variant-numeric:tabular-nums}
+.bill td:first-child{white-space:nowrap;color:var(--mut);width:1%;padding-right:18px}.bill td:last-child{text-align:left}
 .note{font-size:13px;color:#b9c4d0;margin-top:14px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
 @media(max-width:600px){h1{font-size:23px}.grid,.btns{grid-template-columns:1fr}}
@@ -50,7 +51,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
   <div class="brand">LEADROI · PROJECT SCOPE</div>
   <h1>3D Walkthrough Website for Laxmi's Kushi Nagar, Nashik Road</h1>
   <div class="sub">Prepared for Bhavesh Thakkar, Rishi Builders &amp; Developers · based on our strategy call of 19 December 2026</div>
-  <div class="meta"><span class="chip">Premium 3D package</span><span class="chip">2 years hosting FREE if paid today</span><span class="chip">50% / 50% payment</span></div>
+  <div class="meta"><span class="chip">Premium 3D package</span><span class="chip" id="hChip">2 years hosting FREE if paid by 20 Dec</span><span class="chip">50% / 50% payment</span></div>
 </div></header>
 
 <main class="wrap">
@@ -96,20 +97,32 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
 <section><h2><span class="n">5</span>Good to know</h2>
 <ul>
 <li>A unique walkthrough for every single floor makes the site heavy and slow, so we use the shared flat types to keep it fast on mobile.</li>
-<li>2 years of hosting (worth ₹20,000) is FREE when the advance is paid today, 19 December 2026.</li>
+<li id="hNote">2 years of hosting (worth ₹20,000) is FREE when the advance is paid by 20 December 2026.</li>
 <li>Billing: a URD bill (no GST charged). If you need a GST invoice, 18% GST is added.</li>
 </ul></section>
 
-<section class="pay"><h2><span class="n">6</span>Investment &amp; payment terms</h2>
+<section><h2><span class="n">6</span>Billing details</h2>
+<table class="bill">
+<tr><td>Billed by</td><td>Ande Balasai</td></tr>
+<tr><td>Trade name</td><td>LeadROI</td></tr>
+<tr><td>PAN</td><td>BUTPA8684A</td></tr>
+<tr><td>Bill type</td><td>URD bill (not registered under GST, no GST charged)</td></tr>
+</table>
+<p style="margin:14px 0 0;color:var(--mut);font-size:14px">LeadROI is run by Ande Balasai as a sole owner, not as a registered company. Each payment is billed in this name and PAN, and a signed invoice is shared by email or WhatsApp after every payment.</p>
+<p style="margin:8px 0 0;color:var(--mut);font-size:13px;font-style:italic">Need a GST invoice instead? 18% GST will be added to the amount.</p>
+</section>
+
+<section class="pay"><h2><span class="n">7</span>Investment &amp; payment terms</h2>
 <table style="color:#fff">
 <tr><td>Premium 3D walkthrough website</td><td>₹49,876</td></tr>
-<tr><td>Hosting for 2 years<div class="offer" id="offer">Today only · ends in <b id="cd">--</b></div></td><td><s style="color:#8f9bab;font-weight:500">₹20,000</s> <span style="color:#34d399">FREE</span></td></tr>
-<tr><td>50% advance (to start work)</td><td>₹24,938</td></tr>
-<tr><td>50% balance (after launch)</td><td>₹24,938</td></tr>
+<tr><td>Hosting for 2 years<div class="offer" id="offer">Offer ends in <b id="cd">--</b></div></td><td id="hCell"><s style="color:#8f9bab;font-weight:500">₹20,000</s> <span style="color:#34d399">FREE</span></td></tr>
+<tr><td>50% advance (to start work)</td><td class="adv">₹24,938</td></tr>
+<tr><td>50% balance (after launch)</td><td class="adv">₹24,938</td></tr>
+<tr><td><b>Total</b></td><td id="tot">₹49,876</td></tr>
 </table>
 <div class="btns">
-  <a class="btn b1" id="payAdvance" href="https://rzp.io/rzp/SyChidz">Pay 50% Advance · ₹24,938<small>Starts your project today</small></a>
-  <span class="btn b2">50% Balance · ₹24,938<small>Pending · due after launch</small></span>
+  <a class="btn b1" id="payAdvance" href="https://rzp.io/rzp/SyChidz">Pay 50% Advance · <span class="adv">₹24,938</span><small>Starts your project today</small></a>
+  <span class="btn b2">50% Balance · <span class="adv">₹24,938</span><small>Pending · due after launch</small></span>
 </div>
 <p class="note">Secure payment by Razorpay (UPI, card or net banking). After paying, send us the payment screenshot on WhatsApp and we will begin.</p>
 </section>
@@ -122,19 +135,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
   function post(p,b){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   btn.addEventListener("click",function(e){
     e.preventDefault(); if(busy)return; busy=true; var t=btn.innerHTML; btn.innerHTML="Opening secure payment…";
-    Promise.all([load(),post("/order",{items:["scope-kushi50"],page:location.href.split("?")[0],buyer:{name:"Bhavesh Thakkar"}})]).then(function(r){
+    Promise.all([load(),post("/order",{items:[window.SCOPE_LATE?"scope-kushi50-late":"scope-kushi50"],page:location.href.split("?")[0],buyer:{name:"Bhavesh Thakkar"}})]).then(function(r){
       var o=r[1];
       new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount*100,currency:"INR",name:"LeadROI",description:"Kushi Nagar 3D website · 50% advance",
         theme:{color:"#059669"},prefill:{name:"Bhavesh Thakkar"},notes:{name:"Bhavesh Thakkar"},
-        handler:function(res){post("/verify",{order_id:res.razorpay_order_id,payment_id:res.razorpay_payment_id,signature:res.razorpay_signature}).finally(function(){location.href="https://leadroi.in/website/3dscroll/thank-you/?p=24938&payment_id="+res.razorpay_payment_id;});},
+        handler:function(res){post("/verify",{order_id:res.razorpay_order_id,payment_id:res.razorpay_payment_id,signature:res.razorpay_signature}).finally(function(){location.href="https://leadroi.in/website/3dscroll/thank-you/?p="+(window.SCOPE_LATE?34938:24938)+"&payment_id="+res.razorpay_payment_id;});},
         modal:{ondismiss:function(){busy=false;btn.innerHTML=t;}}}).open();
-    }).catch(function(){location.href=btn.href;}); // fallback: Razorpay payment link
+    }).catch(function(){location.href=window.SCOPE_LATE?"https://wa.me/918121197099?text="+encodeURIComponent("Hello, I want to pay the 50% advance for Kushi Nagar 3D website"):btn.href;}); // fallback
   });
 })();
 </script>
 <script>
-(function(){var end=Date.parse("2026-12-19T23:59:59+05:30"),el=document.getElementById("cd"),box=document.getElementById("offer");
-function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){box.textContent="Offer ended";return}var h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;el.textContent=h+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";setTimeout(t,1000)}t();})();
+(function(){var end=Date.parse("2026-12-20T23:59:59+05:30"),el=document.getElementById("cd"),box=document.getElementById("offer");
+function late(){window.SCOPE_LATE=1;box.textContent="Offer ended";document.getElementById("hCell").innerHTML="₹20,000";document.getElementById("hChip").textContent="2 years hosting · ₹20,000";document.getElementById("hNote").textContent="2 years of hosting is ₹20,000 (the free hosting offer ended on 20 December 2026).";document.getElementById("tot").textContent="₹69,876";document.querySelectorAll(".adv").forEach(function(e){e.textContent="₹34,938"});}
+function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){late();return}var dd=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;el.textContent=(dd?dd+"d ":"")+String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";setTimeout(t,1000)}t();})();
 </script>
 <footer>LeadROI · leadroi.in · WhatsApp +91 81211 97099</footer>
 </body>
