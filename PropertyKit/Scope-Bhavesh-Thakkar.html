@@ -128,27 +128,50 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0 40px}
 </section>
 
 </main>
+<style>
+.b1.paid{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(52,211,153,.5);box-shadow:none;animation:none;cursor:default}.b1.paid:after{display:none}
+.b2.on{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;box-shadow:0 10px 28px rgba(16,185,129,.45);animation:pulse 2.2s infinite;cursor:pointer}
+.b2.paid{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(52,211,153,.5);cursor:default}
+</style>
 <script>
 (function(){
-  var API="https://propertykit-pay.balasaiande.workers.dev", btn=document.getElementById("payAdvance"), busy=false;
+  var API="https://propertykit-pay.balasaiande.workers.dev", A=document.getElementById("payAdvance"), B=document.querySelector(".btn.b2");
+  var IDS={adv:"scope-kushi50",advL:"scope-kushi50-late",bal:"scope-kushi50-bal",balL:"scope-kushi50-bal-late"}, st={}, busy=false;
+  var end=Date.parse("2026-12-19T23:59:59+05:30"), cd=document.getElementById("cd"), box=document.getElementById("offer");
+  function rs(n){return "₹"+n.toLocaleString("en-IN")}
+  function when(iso){return new Date(iso).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true})}
+  function advPaid(){return st[IDS.adv]||st[IDS.advL]}
+  function isLate(){var a=advPaid(); return a ? !!st[IDS.advL] : Date.now()>=end}
+  function prices(){
+    var L=isLate();
+    if(L){box.textContent=advPaid()?"Hosting ₹20,000":"Offer ended";document.getElementById("hCell").innerHTML="₹20,000";document.getElementById("hChip").textContent="2 years hosting · ₹20,000";document.getElementById("hNote").textContent="2 years of hosting is ₹20,000 (the free hosting offer ended on 19 December 2026).";document.getElementById("tot").textContent="₹69,876";document.querySelectorAll(".adv").forEach(function(e){e.textContent="₹34,938"});}
+    else if(advPaid()){box.textContent="Offer applied ✓";}
+  }
+  function draw(){
+    prices(); var a=advPaid(), b=st[IDS.bal]||st[IDS.balL];
+    if(a){A.className="btn b1 paid";A.removeAttribute("href");A.innerHTML="✓ Advance Paid · "+rs(a.amount)+"<small>Paid on "+when(a.at)+"</small>";}
+    if(b){B.className="btn b2 paid";B.innerHTML="✓ Balance Paid · "+rs(b.amount)+"<small>Paid on "+when(b.at)+"</small>";}
+    else if(a){B.className="btn b2 on";B.innerHTML="Pay 50% Balance · "+rs(a.amount)+"<small>Due after launch</small>";}
+  }
+  function tick(){if(advPaid())return;var s=Math.floor((end-Date.now())/1000);if(s<=0){draw();return}var dd=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;cd.textContent=(dd?dd+"d ":"")+String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";setTimeout(tick,1000)}
+  function refresh(){return fetch(API+"/scope-status?ids="+[IDS.adv,IDS.advL,IDS.bal,IDS.balL].join(","),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){st=j||{};draw();}).catch(function(){});}
   function load(){return new Promise(function(ok,bad){if(window.Razorpay)return ok();var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=bad;document.head.appendChild(s);});}
   function post(p,b){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-  btn.addEventListener("click",function(e){
-    e.preventDefault(); if(busy)return; busy=true; var t=btn.innerHTML; btn.innerHTML="Opening secure payment…";
-    Promise.all([load(),post("/order",{items:[window.SCOPE_LATE?"scope-kushi50-late":"scope-kushi50"],page:location.href.split("?")[0],buyer:{name:"Bhavesh Thakkar"}})]).then(function(r){
+  function pay(el,item,label,fallback){
+    if(busy)return; busy=true; var t=el.innerHTML; el.innerHTML="Opening secure payment…";
+    Promise.all([load(),post("/order",{items:[item],page:location.href.split("?")[0],buyer:{name:"Bhavesh Thakkar"}})]).then(function(r){
       var o=r[1];
-      new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount*100,currency:"INR",name:"LeadROI",description:"Kushi Nagar 3D website · 50% advance",
+      new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount*100,currency:"INR",name:"LeadROI",description:"Kushi Nagar 3D website · "+label,
         theme:{color:"#059669"},prefill:{name:"Bhavesh Thakkar"},notes:{name:"Bhavesh Thakkar"},
-        handler:function(res){post("/verify",{order_id:res.razorpay_order_id,payment_id:res.razorpay_payment_id,signature:res.razorpay_signature}).finally(function(){location.href="https://leadroi.in/website/3dscroll/thank-you/?p="+(window.SCOPE_LATE?34938:24938)+"&payment_id="+res.razorpay_payment_id;});},
-        modal:{ondismiss:function(){busy=false;btn.innerHTML=t;}}}).open();
-    }).catch(function(){location.href=window.SCOPE_LATE?"https://wa.me/918121197099?text="+encodeURIComponent("Hello, I want to pay the 50% advance for Kushi Nagar 3D website"):btn.href;}); // fallback
-  });
+        handler:function(res){el.innerHTML="Confirming payment…";post("/verify",{order_id:res.razorpay_order_id,payment_id:res.razorpay_payment_id,signature:res.razorpay_signature}).catch(function(){}).then(function(){busy=false;return refresh();});},
+        modal:{ondismiss:function(){busy=false;el.innerHTML=t;}}}).open();
+    }).catch(function(){busy=false;el.innerHTML=t;location.href=fallback;});
+  }
+  var wa=function(w){return "https://wa.me/918121197099?text="+encodeURIComponent("Hello, I want to pay the 50% "+w+" for Kushi Nagar 3D website")};
+  A.addEventListener("click",function(e){e.preventDefault(); if(advPaid())return; var L=isLate(); pay(A,L?IDS.advL:IDS.adv,"50% advance",L?wa("advance"):"https://rzp.io/rzp/SyChidz");});
+  B.addEventListener("click",function(e){e.preventDefault(); var a=advPaid(); if(!a||st[IDS.bal]||st[IDS.balL])return; var L=!!st[IDS.advL]; pay(B,L?IDS.balL:IDS.bal,"50% balance",wa("balance"));});
+  refresh().then(tick);
 })();
-</script>
-<script>
-(function(){var end=Date.parse("2026-12-19T23:59:59+05:30"),el=document.getElementById("cd"),box=document.getElementById("offer");
-function late(){window.SCOPE_LATE=1;box.textContent="Offer ended";document.getElementById("hCell").innerHTML="₹20,000";document.getElementById("hChip").textContent="2 years hosting · ₹20,000";document.getElementById("hNote").textContent="2 years of hosting is ₹20,000 (the free hosting offer ended on 19 December 2026).";document.getElementById("tot").textContent="₹69,876";document.querySelectorAll(".adv").forEach(function(e){e.textContent="₹34,938"});}
-function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){late();return}var dd=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;el.textContent=(dd?dd+"d ":"")+String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(x).padStart(2,"0")+"s";setTimeout(t,1000)}t();})();
 </script>
 <footer>LeadROI · leadroi.in · WhatsApp +91 81211 97099</footer>
 </body>
