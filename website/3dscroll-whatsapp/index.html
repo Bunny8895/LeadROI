@@ -110,9 +110,9 @@ document.addEventListener('click',e=>{const c=e.target.closest('#q .ch button');
  $('#q').showModal()}});
 qm.onkeydown=e=>{if(e.key==='Enter')qg.click()};
 qg.onclick=()=>{const miss=NEED.filter(k=>!QA[k]);miss.forEach(k=>qgrp(k).classList.add('err'));if(miss.length){qgrp(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}const d=(()=>{try{return localStorage.getItem('lg_meet_date')}catch(e){}})();
- const m=`Hi LeadROI, I want a 3D scroll website.\nBusiness: ${QA.biz}\nPlan: ${QA.plan}\nWhen: ${QA.when}\nPayment terms (50% before, 50% after launch): Agreed`+(d&&/Call on/.test(QF)?`\nPreferred call date: ${d}`:'')+(qm.value.trim()?`\nMessage: ${qm.value.trim()}`:'');
+ const m=`Hi LeadROI, I want a 3D scroll website.\nBusiness: ${QA.biz}\nPlan: ${QA.plan}\nWhen: ${QA.when}\nPayment terms (50% before, 50% after launch): Agreed`+(d&&/Call on/.test(QF)?`\nPreferred call date: ${d}`:'')+(qm.value.trim()?`\nMessage: ${qm.value.trim()}`:'')+`\nRef: ${REF}`;
  lgEv('Lead',{value:/Premium/.test(QA.plan)?49876:29876,currency:'INR',content_name:/Premium/.test(QA.plan)?'premium':'3d-scroll'});
- location.href='https://wa.me/918121197099?text='+encodeURIComponent(m)};
+ sendAttr();location.href='https://wa.me/918121197099?text='+encodeURIComponent(m)};
 const M='<button class="btn" data-pay="Quote">Get Quote on WhatsApp</button>';
 const BAR=[
 ['Plans from<span class="pp">₹29,876</span>',M],
@@ -156,4 +156,6 @@ function tick(){const T=clamp(-f.getBoundingClientRect().top/(f.offsetHeight-inn
  requestAnimationFrame(tick)}
 {const c=document.getElementById('cal'),d=new Date(),W='SMTWTFS';let h='';for(let k=0;k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);h+=`<u class="${k?'':'pick'}" data-date="${x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}" data-pay="Call on ${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}"><small>${k?W[x.getDay()]:'TODAY'}</small>${x.getDate()}</u>`}c.innerHTML=h}
 tick();
-</script></body></html>
+</script><script>const REF='W'+Math.random().toString(36).slice(2,6).toUpperCase();
+function sendAttr(){try{if(sessionStorage.getItem('lg_attr_sent')===REF)return;sessionStorage.setItem('lg_attr_sent',REF);const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';let at={};try{at=JSON.parse(localStorage.getItem('lg_attr')||'{}')}catch(e){}const ua=navigator.userAgent,fbc=ck('_fbc')||(at.fbclid?'fb.1.'+(at.at||Date.now())+'.'+at.fbclid:'');const dev=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Other';navigator.sendBeacon('https://propertykit-pay.balasaiande.workers.dev/lead-attr',new Blob([JSON.stringify({ref:REF,attr:at,fbp:ck('_fbp'),fbc,device:dev,mobile:/Mobi|iPhone|Android/.test(ua),inapp:/FBAN|FBAV|Instagram/.test(ua)?(/Instagram/.test(ua)?'Instagram app':'Facebook app'):'',page:location.pathname})],{type:'text/plain'}))}catch(e){}}</script>
+</body></html>
