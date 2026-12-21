@@ -80,7 +80,7 @@ try{const q=new URLSearchParams(location.search),a={};['utm_source','utm_medium'
 <span class="note">LeadROI · Hyderabad · Animations are illustrations.</span>
 </div></div>
 <div class="bar"><div class="t"></div><div class="bs"></div></div>
-<a class="wa" onclick="lgEv('Contact',{content_name:'whatsapp'})" href="https://wa.me/918121197099" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></a>
+<a class="wa" id="waf" onclick="lgEv('Contact',{content_name:'whatsapp'});sendAttr()" href="https://wa.me/918121197099" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></a>
 <div id="rzp" style="position:absolute;left:-9999px;top:0" aria-hidden="true"><form data-amt="48"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84YbCoUQ511GC" async></script></form><form data-amt="2988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84ebR3GjPPm2p" async></script></form><form data-amt="4988"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U84hKjJRzGwXVg" async></script></form></div>
 <dialog id="pay"><h3 id="pt"></h3><p>Preview only: payment is not switched on yet.</p><button class="btn" onclick="this.closest('dialog').close()">Close</button></dialog>
 <script>
@@ -129,4 +129,6 @@ function tick(){const T=clamp(-f.getBoundingClientRect().top/(f.offsetHeight-inn
  requestAnimationFrame(tick)}
 {const c=document.getElementById('cal'),d=new Date(),W='SMTWTFS';let h='';for(let k=0;k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);h+=`<u class="${k?'':'pick'}" data-date="${x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}" data-pay="Meeting on ${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}: ₹48"><small>${k?W[x.getDay()]:'TODAY'}</small>${x.getDate()}</u>`}c.innerHTML=h}
 tick();
-</script></body></html>
+</script><script>const REF='W'+Math.random().toString(36).slice(2,6).toUpperCase();
+function sendAttr(){try{if(sessionStorage.getItem('lg_attr_sent')===REF)return;sessionStorage.setItem('lg_attr_sent',REF);const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';let at={};try{at=JSON.parse(localStorage.getItem('lg_attr')||'{}')}catch(e){}const ua=navigator.userAgent,fbc=ck('_fbc')||(at.fbclid?'fb.1.'+(at.at||Date.now())+'.'+at.fbclid:'');const dev=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Other';navigator.sendBeacon('https://propertykit-pay.balasaiande.workers.dev/lead-attr',new Blob([JSON.stringify({ref:REF,attr:at,fbp:ck('_fbp'),fbc,device:dev,mobile:/Mobi|iPhone|Android/.test(ua),inapp:/FBAN|FBAV|Instagram/.test(ua)?(/Instagram/.test(ua)?'Instagram app':'Facebook app'):'',page:location.pathname})],{type:'text/plain'}))}catch(e){}}document.getElementById('waf').href='https://wa.me/918121197099?text='+encodeURIComponent('Hi LeadROI, I want to know more about a 3D scroll website.\nRef: '+REF);</script>
+</body></html>
