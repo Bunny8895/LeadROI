@@ -17,5 +17,5 @@ if(late)document.getElementById('v').href='https://leadroi.in/PropertyKit/v3d-b7
 var m=location.search.match(/[?&](?:pid|razorpay_payment_id|payment_id)=(pay_[A-Za-z0-9]+)/);
 if(!m){document.getElementById('v').style.display='none';document.getElementById('m').textContent='Open this page right after your payment to see your vault. Your vault link is also in your email.';return}
 document.title+=' ('+m[1]+')';
-try{if(!localStorage.getItem('g3d_buy_'+m[1])){fbq('trackSingle','990285774161974','Purchase',{value:487,currency:'INR',content_category:'3d-scroll-guide'},{eventID:m[1]});localStorage.setItem('g3d_buy_'+m[1],'1')}}catch(e){}
+try{if(!localStorage.getItem('g3d_buy_'+m[1])){fbq('trackSingle','990285774161974','Purchase',{value:+((location.search.match(/[?&]v=(487|876)/)||[])[1]||487),currency:'INR',content_category:'3d-scroll-guide'},{eventID:m[1]});localStorage.setItem('g3d_buy_'+m[1],'1')}}catch(e){}
 })();</script></body></html>
