@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){try{var q=new URLSearchParams(location.search),K=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ad_id","adset_id","campaign_id","placement","site_source","fbclid"],a={},has=false;
-K.forEach(function(k){var v=q.get(k);if(v){a[k]=v.slice(0,200);has=true}});if(!has)return;a.landing=location.pathname;a.at=new Date().toISOString();
+K.forEach(function(k){var v=q.get(k);if(v){a[k]=v.slice(0,200);has=true}});if(!has)return;a.landing=location.pathname;a.at=new Date().toISOString();window.pkAttr=a;try{var c={};Object.keys(a).forEach(function(k){if(k!=="fbclid")c[k]=a[k].slice(0,120)});document.cookie="pk_attr="+encodeURIComponent(JSON.stringify(c))+";path=/;max-age=2592000;SameSite=Lax;Secure"}catch(e){}
 localStorage.setItem("pk_attr",JSON.stringify(a))}catch(e){}})();</script>
 <title>Learn to Edit Videos with AI</title>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'990285774161974');fbq('init','990285774161974');fbq('track','PageView',{content_category:'ai-video-editing'});</script>
@@ -238,7 +238,12 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
     return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || d.error) throw new Error(d.error || "Server error"); return d; }); });
   }
-  function savedAttr() { try { return JSON.parse(localStorage.getItem("pk_attr") || localStorage.getItem("lg_attr") || "{}"); } catch (e) { return {}; } }
+  /* ad details: this visit first, then phone storage, then cookie (some in-app browsers block storage) */
+  function savedAttr() {
+    if (window.pkAttr) return window.pkAttr;
+    try { var s = localStorage.getItem("pk_attr") || localStorage.getItem("lg_attr"); if (s) return JSON.parse(s); } catch (e) {}
+    try { return JSON.parse(cookie("pk_attr") || "{}"); } catch (e) { return {}; }
+  }
   /* pitch sheet: shows what the buyer gets + asks name/email/mobile (Razorpay would otherwise let them skip the email).
      opt.pitch = {title, regular, price, bullets:[], bonus:"", cta, timerEnd: function->ms (0 = no timer), timerText} (all optional) */
   function askBuyer(pitch) {
