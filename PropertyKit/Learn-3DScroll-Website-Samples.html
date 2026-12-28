@@ -109,12 +109,16 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
 .tl .here i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);z-index:-1;animation:ping 1.4s ease-out infinite}
 @keyframes bob{50%{transform:translateX(-50%) translateY(-3px)}}@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(2.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){.tl .here em,.tl .here i::after{animation:none}.tl li::after,.tl li i{transition:none!important}}
+/* first screen: 4 videos side by side, moving by themselves */
+.reel{position:relative;overflow:hidden;margin:12px -20px 0;height:calc(min(76vw,400px)*.75 + 28px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.reel figure{position:absolute;left:0;top:0;width:min(76vw,400px);will-change:transform}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.reel figcaption{font-size:12px;color:#B8C2E6;margin-top:5px;line-height:18px}
 </style><script async src="https://propertykit-pay.balasaiande.workers.dev/v.js"></script></head><body>
 <section class="dark hero"><div class="w">
-<span class="tag">Learn 3D scroll websites with AI</span>
-<h1>Build the 3D websites businesses pay <span class="lime">₹50,000+ for.</span></h1>
-<video class="main" src="sample-plot-to-home.mp4" poster="sample-plot-to-home.webp" width="1080" height="810" autoplay muted loop playsinline aria-label="Plot to Home, a sample project from the course"></video>
-<p class="cap">Sample project from the course</p>
+<span class="tag">Learn 3D walkthrough websites with AI</span>
+<h1>Build 3D walkthrough websites businesses pay <span class="lime">₹1–2 Lakh for.</span></h1>
+<div class="reel" id="reel"><figure><video src="sample-burj-tower.mp4" poster="sample-burj-tower.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Skyline Residences, a 3D tower website"></video><figcaption>Skyline Residences · 3D tower website</figcaption></figure><figure><video src="sample-plot-to-home.mp4" poster="sample-plot-to-home.webp" width="1080" height="810" autoplay muted loop playsinline aria-label="Plot to Home, a sample project from the course"></video><figcaption>Plot to Home · you make this in the course</figcaption></figure><figure><video src="sample-premier-tower.mp4" poster="sample-premier-tower.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Premier Tower, a 3D tower website made with AI"></video><figcaption>Premier Tower · made with AI</figcaption></figure><figure><video src="sample-tower-freeze.mp4" poster="sample-tower-freeze.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Sea Tower, a walk-inside tower website made with AI"></video><figcaption>Sea Tower · made with AI</figcaption></figure></div>
 <div class="tl" id="tl"><p>Your first page live in about <b>90 minutes</b></p><ol><li class="on here"><em>You are here</em><i></i><b>Pay</b><span>Course opens</span></li><li><i></i><b>45 min</b><span>Tools ready</span></li><li><i></i><b>65 min</b><span>First page made</span></li><li><i></i><b>90 min</b><span>Page is live</span></li><li><i></i><b>+1–2 hrs</b><span>First 3D website</span></li></ol></div>
 <p class="pl">Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></p>
 <a class="btn" href="#buy">Get the Course – ₹487</a>
@@ -136,8 +140,19 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
 </ol>
 </div></section>
 
+<section class="dark" style="text-align:center"><div class="w">
+<h2>Sample <span class="lime">projects</span></h2>
+<p class="mut">You’ll make these 3 in the course.</p>
+<div class="car" id="car">
+<div class="ph" data-u="https://leadroi.in/website/open-plots/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/open-plots/" target="_blank" rel="noopener">3D plots + enquiry form · Full screen ↗</a></div>
+<div class="ph" data-u="https://leadroi.in/website/plot-to-home/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/plot-to-home/" target="_blank" rel="noopener">Scroll-video site · Full screen ↗</a></div>
+<div class="ph" data-u="https://leadroi.in/website/jewellery-store/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/jewellery-store/" target="_blank" rel="noopener">Walk-in 3D store · Full screen ↗</a></div>
+</div>
+<p class="swipe">← Swipe to see all 3 →</p>
+</div></section>
+
 <section><div class="w">
-<div class="card" style="border:2px solid var(--gold)"><b>⬇ 3 ready website templates</b><p class="mut">The 3 sample projects shown below. Change the name, products and colours by talking to Claude.</p></div>
+<div class="card" style="border:2px solid var(--gold)"><b>⬇ 3 ready website templates</b><p class="mut">The 3 sample projects shown above. Change the name, products and colours by talking to Claude.</p></div>
 <ul class="t"><li>Copy-paste prompts for every step</li><li>Opens instantly after payment, and is emailed to you</li><li>Yours for life</li></ul>
 <h2 style="margin-top:26px">🎁 5 bonuses worth <span style="color:#C2410C">₹3,295</span>, included free</h2>
 <div class="card"><div class="row"><span>50 AI prompts for 3D scenes and websites</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>WhatsApp client pitch scripts</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>Pricing sheet: what to charge</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹499</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>Launch checklist</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹299</s> <b style="color:var(--green)">FREE</b></span></div><div class="row"><span>30 days email support</span><span style="text-align:right;white-space:nowrap"><s class="mut">₹999</s> <b style="color:var(--green)">FREE</b></span></div></div>
@@ -160,17 +175,6 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
 </div></section>
 
 <section class="dark" style="text-align:center"><div class="w">
-<h2>Sample <span class="lime">projects</span></h2>
-<p class="mut">You’ll make these 3 in the course.</p>
-<div class="car" id="car">
-<div class="ph" data-u="https://leadroi.in/website/open-plots/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/open-plots/" target="_blank" rel="noopener">3D plots + enquiry form · Full screen ↗</a></div>
-<div class="ph" data-u="https://leadroi.in/website/plot-to-home/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/plot-to-home/" target="_blank" rel="noopener">Scroll-video site · Full screen ↗</a></div>
-<div class="ph" data-u="https://leadroi.in/website/jewellery-store/"><div class="scr"></div><a class="fs" href="https://leadroi.in/website/jewellery-store/" target="_blank" rel="noopener">Walk-in 3D store · Full screen ↗</a></div>
-</div>
-<p class="swipe">← Swipe to see all 3 →</p>
-</div></section>
-
-<section class="dark" style="text-align:center"><div class="w">
 <h2>More 3D website <span class="lime">ideas</span></h2>
 <p class="mut">For inspiration. These two are not course projects.</p>
 <div class="vids"><video class="lz" src="idea-tower.mp4" poster="idea-tower.webp" width="1080" height="996" preload="none" muted loop playsinline></video><video class="lz" src="idea-villa.mp4" poster="idea-villa.webp" width="1080" height="608" preload="none" muted loop playsinline></video></div>
@@ -187,7 +191,7 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
 
 <section id="buy" class="dark price"><div class="w">
 <h2>Get the full course</h2>
-<div class="hl"><b>₹50,000+</b><span>is what one such website can cost a business</span></div><p class="mut">Learn to make it for just ₹487</p>
+<div class="hl"><b>₹1 Lakh+</b><span>is what one such website can cost a business</span></div><p class="mut">Learn to make it for just ₹487</p>
 <div class="of"><div>Actual price <s>₹1,999</s> → <b>₹487</b> <em>You save ₹1,512</em></div>
 <div>🎁 <b>₹3,295 bonuses</b> included free</div></div>
 <div style="margin-top:14px"><a class="btn" href="#buy">Get the Course – ₹487</a></div><p class="small mut" style="margin-top:10px">🔒 Secure Razorpay payment · UPI / Card · Opens instantly</p>
@@ -226,6 +230,25 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
   var API = window.PK_API || "";
   function cookie(n) { var m = document.cookie.match("(^|; )" + n + "=([^;]*)"); return m ? decodeURIComponent(m[2]) : ""; }
   function fb(type, name, data, id) { try { if (window.fbq) fbq(type, name, data, id ? { eventID: id } : undefined); } catch (e) {} }
+  /* button taps and the details form: a count for the CMS (User insights) + a custom event for Meta. Never what was typed.
+     Saved as a visit to "<page>/ev-<step>", so the visit counter takes it as it is; the CMS keeps these apart from real visits */
+  function step(name, metaName, data) {
+    fb("trackCustom", metaName, data);
+    try {
+      if (!/(^|\.)leadroi\.in$/.test(location.hostname) || navigator.webdriver) return;
+      var v = ""; try { v = localStorage.getItem("lv_id") || ""; } catch (e) {}
+      if (!v) v = window.pkStepId = window.pkStepId || "s" + Math.random().toString(36).slice(2, 12);
+      var a = savedAttr(), m = JSON.stringify({ k: "open", t: 0, p: location.pathname.replace(/\.html$/, "") + "/ev-" + name, v: v, s: a.utm_source || "", a: a.ad_id || "" });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(API + "/v", m))) fetch(API + "/v", { method: "POST", body: m, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function placeOf(b) {
+    if (!b || !b.closest) return "other";
+    if (b.closest(".bar")) return "bar";
+    if (b.closest(".hero")) return "top";
+    if (b.closest("#buy")) return "price";
+    return b.closest("section.price") ? "bottom" : "middle";
+  }
   function loadRzp() {
     return new Promise(function (ok, bad) {
       if (window.Razorpay) return ok();
@@ -274,8 +297,10 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
       var tm = null, tb = w.querySelector(".pkt");
       function stop() { if (tm) clearInterval(tm); w.remove(); }
       if (tb) { var tick = function () { var t = Math.ceil(((pitch.timerEnd() || 0) - Date.now()) / 1000); if (t <= 0) { tb.style.display = "none"; return; } tb.style.display = "block"; tb.textContent = (pitch.timerText || "🔥 Offer ends in") + " " + Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }; tick(); tm = setInterval(tick, 1000); }
-      w.querySelector(".pkx").onclick = function () { stop(); no(new Error("cancelled")); };
-      w.onclick = function (ev) { if (ev.target === w) { stop(); no(new Error("cancelled")); } };
+      var typed = false; f.addEventListener("input", function () { typed = true; });
+      function left() { step(typed ? "close-typed" : "close-empty", "DetailsFormClosed", { typed: typed }); stop(); no(new Error("cancelled")); }
+      w.querySelector(".pkx").onclick = left;
+      w.onclick = function (ev) { if (ev.target === w) left(); };
       f.onsubmit = function (ev) {
         ev.preventDefault();
         var n = f.n.value.trim(), e = f.e.value.trim(), ph = f.p.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
@@ -285,7 +310,7 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
         if (ph.length !== 10) return er.textContent = "Please enter a 10-digit mobile number";
         var b = { name: n, email: e, phone: ph };
         try { localStorage.setItem("pk_buyer", JSON.stringify(b)); } catch (x) {}
-        stop(); ok(b);
+        step("filled", "DetailsFormFilled", {}); stop(); ok(b);
       };
     });
   }
@@ -293,6 +318,7 @@ section.hero{padding-top:14px}.cap{font-size:12px;color:#B8C2E6;margin:5px 0 0}
   function buy(items, opt) {
     opt = opt || {};
     if (busy) return; busy = true;
+    var pl = placeOf(opt.button); step("tap-" + pl, "BuyButtonTap", { place: pl });
     var btn = opt.button; if (btn) { btn.dataset.txt = btn.innerHTML; btn.innerHTML = "Opening secure payment…"; btn.disabled = true; }
     function reset() { busy = false; if (btn) { btn.innerHTML = btn.dataset.txt; btn.disabled = false; } }
     askBuyer(typeof opt.pitch === "function" ? opt.pitch() : opt.pitch).then(function (by) {
@@ -388,6 +414,20 @@ p._y+=dt*SCROLL;if(p._y>max+120)p._y=0;w.scrollTo({top:Math.min(p._y,max),behavi
 function step(t){var dt=last?Math.min(t-last,50):0;last=t;
 if(slide&&seen(c)){var max=c.scrollWidth-c.clientWidth;if(max>0){x+=dt*SLIDE;if(x>=max)x=0;c.scrollLeft=x}}
 ph.forEach(function(p){scrollSample(p,dt)});requestAnimationFrame(step)}
+requestAnimationFrame(step)})();
+</script>
+<script>
+/* First-screen videos: a ring of 4 cards that slides by itself, all videos playing. Swipe to move it by hand. */
+(function(){var c=document.getElementById('reel');if(!c)return;var f=[].slice.call(c.children),vs=f.map(function(x){return x.firstChild}),GAP=12,SPEED=70,HOLD=1200;
+var x=0,last=0,wait=0,drag=null,on=true,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){vs.forEach(function(v){v.muted=true;var p=v.play();p&&p.catch(function(){})})}
+function draw(){var w=f[0].offsetWidth+GAP,T=w*f.length;x=((x%T)+T)%T;f.forEach(function(e,i){var p=i*w-x+20;if(p<-w)p+=T;e.style.transform='translate3d('+p.toFixed(1)+'px,0,0)'})}
+function step(t){var dt=last?Math.min(t-last,400):0;last=t;if(on){if(!drag&&!still&&t>wait)x+=SPEED*dt/1000;draw()}requestAnimationFrame(step)}
+c.addEventListener('pointerdown',function(e){drag={x:e.clientX,s:x};try{c.setPointerCapture(e.pointerId)}catch(z){}play()});
+c.addEventListener('pointermove',function(e){if(drag)x=drag.s-(e.clientX-drag.x)});
+['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){if(drag){drag=null;wait=performance.now()+HOLD}})});
+wait=performance.now()+HOLD;draw();play();document.addEventListener('touchstart',play,{once:true,passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden&&on)play()});
+if(window.IntersectionObserver)new IntersectionObserver(function(l){on=l[l.length-1].isIntersecting;on?play():vs.forEach(function(v){v.pause()})},{threshold:.05}).observe(c);
 requestAnimationFrame(step)})();
 </script>
 </body></html>
