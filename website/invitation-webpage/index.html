@@ -112,7 +112,7 @@ const ck=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?dec
 function lead(){let was;try{was=sessionStorage.getItem('inv_lead');sessionStorage.setItem('inv_lead',1)}catch(e){}if(!was&&!window.lgL){window.lgL=1;lgEv('Lead',{value:A.p[3],currency:'INR'})}}
 function payBtn(){clear();if(A.pid)return final('Send my details on WhatsApp');const b=el('button','go','Pay '+A.p[1]+' and start');b.onclick=()=>pay(b);add(b);if(LIVE)loadRzp().catch(()=>{})}
 const adOf=()=>{let a=window.lgAttr;if(!a)try{a=JSON.parse(localStorage.getItem('lg_attr'))}catch(e){}if(!a)try{a=JSON.parse(ck('lg_attr'))}catch(e){}return a||{}};
-let paying=0;async function pay(b){if(paying||A.pid)return;paying=1;const my=run,txt=b.textContent,amt=rs(A.p[1]);b.textContent='Opening secure payment…';b.disabled=true;step('pay-tap');lead();
+let paying=0;async function pay(b){if(paying||A.pid)return;paying=1;const my=run,txt=b.textContent,amt=rs(A.p[1]);b.textContent='Opening secure payment…';b.disabled=true;step('pay-tap');/* Pay = InitiateCheckout; Lead = only the WhatsApp button (owner, 1 Jan 2027) */
  const free=()=>{paying=0;b.textContent=txt;b.disabled=false},off=async()=>{free();if(my===run&&await say('The payment is not done yet. You can try again, or ask us on WhatsApp.')){payBtn();askWa()}};
  if(!LIVE){await wait(900);free();mine('(Preview only: pretend payment, no money taken)');return paid('pay_PREVIEW',amt)}
  try{sendAttr()}catch(e){}
